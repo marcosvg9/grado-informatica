@@ -4,12 +4,12 @@ import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples}=new Function(
+const {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples}')()
+  '\nreturn {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,240)
-assert(Object.keys(fichas).length>=150)
+assert(Object.keys(fichas).length>=190)
 for(const [id,[idea,practice,question,opts,index,reason]] of Object.entries(fichas)){
   assert(ids.has(id),id)
   assert([idea,practice,question,reason,...opts].every(x=>x?.trim()),id)
@@ -30,6 +30,21 @@ for(const [source,value] of [['2+3*4',14],['(2+3)*4',20],['8-3-2',3],['8-(3-2)',
 }
 for(const source of ['','2+*4','(3','1 2','(4))'])assert.throws(()=>compileExpression(source))
 
+assert.equal(gridCount(640,200,20),3)
+assert.equal(gridCount(639,200,20),2)
+assert.equal(verdict(60,60,true),false)
+assert.equal(verdict(60,60,false),true)
+assert.equal(balance(8,2,6,false,10).at(-1).queueA,20)
+assert.equal(balance(8,2,6,true,10).at(-1).done,80)
+assert.equal(balance(8,3,3,false,5).at(-1).done,30)
+for(const role of ['propietaria','colaboradora','visitante','desconocido']){
+  for(const shared of [false,true]){
+    assert.equal(routePolicy(role,shared,'eliminar'),role==='propietaria')
+    assert.equal(routePolicy(role,shared,'editar'),['propietaria','colaboradora'].includes(role))
+    assert.equal(routePolicy(role,shared,'leer'),['propietaria','colaboradora'].includes(role)||(role==='visitante'&&shared))
+    assert.equal(routePolicy(role,shared,'otra'),false)
+  }
+}
 const {default:initSqlJs}=await import('./vendor/sql-asm.js')
 let output
 const worker={}

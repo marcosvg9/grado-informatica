@@ -78,6 +78,7 @@ function lesson(id){
   <section class="quiz"><label>Comprueba lo aprendido</label><h3>${question}</h3>
   ${opts.map(o=>`<button>${o}</button>`).join('')}<p role="status">${progress[id]===true?'✓ Ficha completada.':''}</p></section>
   <a class="btn" href="#${next||'repaso'}">${next?'Siguiente · '+title(next):'Ir al repaso'} →</a></article>`
+  if(owasp[id])$('.quiz').insertAdjacentHTML('beforebegin',`<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/${owasp[id]}_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">Guía de OWASP · ${title(id)} ↗</a></p>`)
   if(code)editor(code,id)
   const lab=experimentLinks[id]||{'01.04':'texto','05.03':'lab','12.04':'orden'}[id] ||
     (/^05[.]0[4567]$/.test(id)?'circuitos':/^06[.]0[1-6]$/.test(id)?'cpu':/^11[.]0[24]$/.test(id)?'memoria':null)

@@ -97,3 +97,20 @@ button:disabled{opacity:.55;cursor:default}
 .tape{font:20px monospace;letter-spacing:3px;margin:12px 0}
 #machine th,#machine td{font-size:13px}
 #bytecode{max-height:300px;overflow:auto}
+.adjust{display:grid;grid-template-columns: minmax(110px,1fr) 2fr 44px;align-items:center;gap:12px;margin:12px 0}
+.adjust input{width:100%;accent-color:var(--green);min-width:0}
+.adjust output{margin:0;text-align:right}
+#preview{overflow:hidden;margin:22px 0}
+#tiles{display:grid;transform-origin:top left}
+#tiles b{background:#103b34;color:#b4edcf;padding:18px;text-align:center;border-radius:6px}
+#cssSample{white-space:pre-wrap;overflow-wrap:anywhere}
+.miss{background:#ffe5cf;color:#773415}
+.queueTrack{display:flex;height:110px;gap:3px;align-items:end;border-bottom:1px solid var(--line);margin:23px 0 5px}
+.queueTrack span{position:relative;flex:1;background:var(--green)}
+.queueTrack b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:11px monospace}
+@media(max-width:500px){
+#experiment table:has(+ .actions [data-op]),#experiment #condition+table{font-size:11px}
+#experiment td,#experiment th{padding-inline:3px}
+.queueTrack{gap:1px}
+.queueTrack b{font-size:9px;writing-mode:vertical-rl}
+}

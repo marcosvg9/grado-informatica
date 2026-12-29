@@ -2,9 +2,14 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 240 temas en 24 bloques. Hay 150 fichas disponibles con preguntas explicadas, 12 rutas de aprendizaje y 15 laboratorios. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 240 temas en 24 bloques. Hay 190 fichas disponibles con preguntas explicadas, 12 rutas de aprendizaje y 19 laboratorios. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
+
+- [Diseña una cuadrícula adaptable](https://marcosvg9.github.io/grado-informatica/#diseno).
+- [Prueba los límites de una condición](https://marcosvg9.github.io/grado-informatica/#pruebas).
+- [Compara dos estrategias de balanceo de carga](https://marcosvg9.github.io/grado-informatica/#carga).
+- [Simula permisos de acceso a una ruta](https://marcosvg9.github.io/grado-informatica/#permisos).
 
 - [Compara el orden de las operaciones sobre listas](https://marcosvg9.github.io/grado-informatica/#funciones).
 - [Recorre un autómata paso a paso](https://marcosvg9.github.io/grado-informatica/#automata).
@@ -33,4 +38,4 @@ node build.mjs
 node check.mjs
 ```
 
-El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación y SQL. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.
+El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo y permisos. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.

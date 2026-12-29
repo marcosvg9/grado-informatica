@@ -1,3 +1,4 @@
+const key='grado-informatica-v1'
 let cleanup=()=>{}
 function editor(example,id,sql=false){
   $('#editor').innerHTML=`<label for="source">${sql?'SQL · SQLite':'Python 3 · Skulpt 1.2'}</label>

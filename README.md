@@ -2,7 +2,7 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 240 temas en 24 bloques. Cada tema tiene una ficha con práctica y pregunta explicada. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 300 temas en 30 bloques. Los bloques 01 a 24 tienen ficha con práctica y pregunta explicada, y los bloques 25 a 30 se van publicando completos. Las fichas marcadas como «Ampliada» incluyen desarrollo, ejemplo resuelto, código, ejercicios, reto y test. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
 
@@ -44,4 +44,4 @@ node build.mjs
 node check.mjs
 ```
 
-El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo, permisos, series, entrenamiento, proyección, control y medición cuántica. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.
+El primer comando genera index.html a partir del plan, src y vendor. Las fichas ampliadas están en src/bloques, un archivo por bloque. src/ampliadas.js las muestra y sustituyen en pantalla a la ficha corta con el mismo identificador. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo, permisos, series, entrenamiento, proyección, control y medición cuántica. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.

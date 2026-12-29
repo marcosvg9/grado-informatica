@@ -1,0 +1,72 @@
+/* Fichas ampliadas */
+.fa sub,.fa sup{display:inline;font:inherit;font-size:.72em;line-height:0;margin:0}
+.fa p{margin:14px 0}
+.fa h2{margin:0 0 14px;scroll-margin-top:16px}
+.fa h3{font:600 18px/1.4 system-ui;margin:28px 0 8px}
+.fa section{margin:52px 0 0;scroll-margin-top:16px}
+.fa section>label:first-child{color:#49645f;margin-bottom:6px}
+.fa code{font:.9em ui-monospace,Menlo,monospace;background:#dfe9e4;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.fa pre code{background:none;padding:0;font:inherit}
+.fa pre{font:15px/1.6 ui-monospace,Menlo,monospace}
+.fa .clave{font-size:19px;line-height:1.6;padding:24px 28px;margin:0 0 20px}
+.fa .clave p{margin:8px 0 0}
+.fa .clave label{color:#b4edcf}
+.fa .datos{font-size:15px;line-height:1.7;margin:0 0 4px}
+.fa .indice{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.fa .indice button,.fa .suave{font:14px system-ui;border:1px solid var(--line);background:#fafcfb;border-radius:7px;padding:8px 12px;color:var(--green)}
+.fa .indice button:hover,.fa .suave:hover{background:#e2eee8}
+.fa button:focus-visible,.fa input:focus-visible,.fa textarea:focus-visible,.fa summary:focus-visible{outline:3px solid #4aa88f;outline-offset:2px}
+.fa ul,.fa ol{padding-left:22px}
+.fa li{margin:6px 0}
+.fa .ancho{overflow-x:auto;margin:18px 0}
+.fa table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;background:#fafcfb;border:1px solid var(--line)}
+.fa th,.fa td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.fa th{font:600 13px/1.4 system-ui;background:#e2eee8}
+.fa td{font-variant-numeric:tabular-nums}
+.fa figure{margin:22px 0}
+.fa figure svg{display:block;width:100%;max-width:560px;margin:auto;background:#fafcfb;border:1px solid var(--line);border-radius:10px;font:600 14px system-ui}
+.fa figcaption,.fa .pie{font-size:14px;line-height:1.5;color:#49645f;margin:8px 0 0}
+.fa .nota{background:#e2eee8;border-radius:8px;padding:14px 18px}
+.fa .formal{border-top:1px solid var(--line);padding:14px 0}
+.fa .formal b{display:block}
+.fa .formal div{font:17px/1.6 ui-monospace,Menlo,monospace;margin:4px 0;overflow-wrap:anywhere}
+.fa .formal p{margin:4px 0 0;font-size:16px}
+.fa .pasos{list-style:none;padding:0;counter-reset:p}
+.fa .pasos li{counter-increment:p;position:relative;padding-left:44px;margin:18px 0}
+.fa .pasos li:before{content:counter(p);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:#103b34;color:#b4edcf;font:600 14px/28px system-ui;text-align:center}
+.fa .pasos b{display:block}
+.fa .caja{background:#fafcfb;border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:14px 0}
+.fa .caja>p:first-child{margin-top:0}
+.fa .respuesta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fa .respuesta input{font:16px ui-monospace,Menlo,monospace;width:150px;padding:9px 11px;border:1px solid #8fa8a0;border-radius:7px;background:white}
+.fa .btn{padding:10px 15px}
+.fa .veredicto{margin:10px 0 0;font-size:15px}
+.fa .veredicto:empty{display:none}
+.fa .bien{color:#0b5a4f;font-weight:600}
+.fa .mal{color:#8a3d12;font-weight:600}
+.fa details{margin:10px 0}
+.fa details>:not(summary){margin-left:20px;margin-right:20px}
+.fa summary{font-size:16px;line-height:1.45}
+.fa summary strong{font-weight:600}
+.fa .caja details{border:0;margin:8px 0 0;background:none}
+.fa .caja summary{padding:6px 0;color:var(--green);font-size:15px;justify-content:flex-start;gap:10px}
+.fa .caja details>:not(summary){margin-left:0;margin-right:0}
+.fa .salida{white-space:pre-wrap;overflow-wrap:anywhere;background:#dce9e3;color:#10312b;padding:15px;font-size:14px;margin:12px 0 0}
+.fa .quiz h3{font-size:17px;margin:26px 0 10px}
+.fa .quiz h3:first-of-type{margin-top:12px}
+.fa .quiz .opcion{font-size:16px;line-height:1.45}
+.fa .quiz .opcion[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.fa .quiz button.btn{display:inline-block;width:auto;background:var(--green);border:0;padding:12px 17px}
+.fa .quiz .porque{font-size:15px;margin:8px 0 0}
+.fa .fuentes{font-size:16px}
+.fa-marca{color:#0b5a4f;background:#cfeadd;border-radius:5px;padding:2px 7px;font:600 12px system-ui;white-space:nowrap}
+@media(max-width:800px){
+.fa .clave{font-size:17px;padding:18px}
+.fa section{margin-top:42px}
+.fa .caja{padding:16px}
+.fa table{font-size:14px}
+.fa th,.fa td{padding:8px}
+.fa .respuesta input{width:130px}
+}
+.fa textarea{white-space:pre;overflow-x:auto}
+.fa .actions button.suave{font:14px system-ui;padding:10px 13px}

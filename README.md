@@ -2,9 +2,14 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 240 temas en 24 bloques. Hay 110 fichas disponibles con preguntas explicadas, 12 rutas de aprendizaje y 11 laboratorios. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 240 temas en 24 bloques. Hay 150 fichas disponibles con preguntas explicadas, 12 rutas de aprendizaje y 15 laboratorios. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
+
+- [Compara el orden de las operaciones sobre listas](https://marcosvg9.github.io/grado-informatica/#funciones).
+- [Recorre un autómata paso a paso](https://marcosvg9.github.io/grado-informatica/#automata).
+- [Compila expresiones para una máquina de pila](https://marcosvg9.github.io/grado-informatica/#compilador).
+- [Practica SQL con datos de ciclismo](https://marcosvg9.github.io/grado-informatica/#sql).
 
 - [Compara dos rutas en un grafo](https://marcosvg9.github.io/grado-informatica/#grafos).
 - [Estima π con muestras aleatorias](https://marcosvg9.github.io/grado-informatica/#azar).
@@ -17,6 +22,8 @@ Descarga el archivo index.html y ábrelo en el navegador. El progreso y los borr
 
 El editor utiliza Skulpt 1.2.0 y admite Python básico. Los ejemplos se ejecutan en un trabajador web con tiempo limitado. Consulta la [licencia incluida](vendor/LICENSE-skulpt).
 
+El laboratorio SQL incluye [sql.js 1.13.0](vendor/LICENSE-sql.js.txt). Ejecuta SQLite en memoria con una base nueva por ejecución. Los borradores de las consultas se conservan en el navegador.
+
 ## Desarrollo
 
 Con Node.js 22, ejecuta desde la raíz del proyecto:
@@ -26,4 +33,4 @@ node build.mjs
 node check.mjs
 ```
 
-El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos y planificación. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.
+El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación y SQL. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.

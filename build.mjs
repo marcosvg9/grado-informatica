@@ -20,6 +20,9 @@ ${read('src/fase3.js')}
 ${read('src/hardware.js')}
 ${read('src/fase4.js')}
 ${read('src/experimentos.js')}
+${read('src/fase5.js')}
+${read('src/lenguajes.js')}
+const sqlSource=${JSON.stringify('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js')).replaceAll('<','\\u003c')}
 const workerSource=${JSON.stringify('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js')).replaceAll('<','\\u003c')}
 ${read('src/labs.js')}
 ${read('src/app.js')}</script></body></html>`)

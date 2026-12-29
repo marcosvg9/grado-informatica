@@ -1,10 +1,10 @@
 let cleanup=()=>{}
-function editor(example,id){
-  $('#editor').innerHTML=`<label for="source">Python 3 · Skulpt 1.2</label>
+function editor(example,id,sql=false){
+  $('#editor').innerHTML=`<label for="source">${sql?'SQL · SQLite':'Python 3 · Skulpt 1.2'}</label>
   <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
   <div class="actions"><button id="run" class="btn">▶ Ejecutar</button><button id="restore">Restaurar ejemplo</button></div>
   <pre id="result" aria-live="polite">Pulsa Ejecutar para ver el resultado.</pre>
-  <small>Entorno local limitado a Python básico. Usa variables en lugar de input(). Sin acceso a archivos del equipo ni paquetes externos.</small>`
+  <small>${sql?'Máximo de 100 filas de salida. Los borradores de cada ejemplo se guardan por separado.':'Entorno local limitado a Python básico. Usa variables en lugar de input(). Sin acceso a archivos del equipo ni paquetes externos.'}</small>`
   const field=$('#source'), out=$('#result'),run=$('#run')
   const draft=key+'-codigo-'+id
   field.value=example
@@ -29,14 +29,14 @@ function editor(example,id){
   }
   run.onclick=()=>{
     if(worker)return stop('Ejecución detenida.')
-    const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}))
+    const url=URL.createObjectURL(new Blob([sql?sqlSource:workerSource],{type:'text/javascript'}))
     try{
       worker=new Worker(url)
       run.textContent='Detener'
       out.textContent='Ejecutando…'
       worker.onmessage=({data})=>stop(data.text)
       worker.onerror=e=>stop('Error del intérprete. '+e.message)
-      timer=setTimeout(()=>stop('Tiempo agotado. Comprueba los bucles.'),3500)
+      timer=setTimeout(()=>stop('Tiempo agotado. Revisa el código.'),3500)
       worker.postMessage(field.value)
     }catch(e){stop(e.message)}finally{URL.revokeObjectURL(url)}
   }

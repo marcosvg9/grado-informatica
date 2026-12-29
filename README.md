@@ -2,9 +2,15 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 240 temas en 24 bloques. Hay 190 fichas disponibles con preguntas explicadas, 12 rutas de aprendizaje y 19 laboratorios. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 240 temas en 24 bloques. Cada tema tiene una ficha con práctica y pregunta explicada. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
+
+- [Explora una serie temporal de recorridos](https://marcosvg9.github.io/grado-informatica/#series).
+- [Entrena una neurona lineal](https://marcosvg9.github.io/grado-informatica/#neurona).
+- [Compara dos proyecciones de un cubo](https://marcosvg9.github.io/grado-informatica/#cubo).
+- [Ajusta un controlador de altura virtual](https://marcosvg9.github.io/grado-informatica/#control).
+- [Simula un qubit con amplitudes reales](https://marcosvg9.github.io/grado-informatica/#qubit).
 
 - [Diseña una cuadrícula adaptable](https://marcosvg9.github.io/grado-informatica/#diseno).
 - [Prueba los límites de una condición](https://marcosvg9.github.io/grado-informatica/#pruebas).
@@ -38,4 +44,4 @@ node build.mjs
 node check.mjs
 ```
 
-El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo y permisos. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.
+El primer comando genera index.html a partir del plan, src y vendor. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo, permisos, series, entrenamiento, proyección, control y medición cuántica. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.

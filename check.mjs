@@ -4,12 +4,12 @@ import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy}=new Function(
+const {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy}')()
+  '\nreturn {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,240)
-assert(Object.keys(fichas).length>=190)
+assert.equal(Object.keys(fichas).length,ids.size)
 for(const [id,[idea,practice,question,opts,index,reason]] of Object.entries(fichas)){
   assert(ids.has(id),id)
   assert([idea,practice,question,reason,...opts].every(x=>x?.trim()),id)
@@ -44,6 +44,18 @@ for(const role of ['propietaria','colaboradora','visitante','desconocido']){
     assert.equal(routePolicy(role,shared,'leer'),['propietaria','colaboradora'].includes(role)||(role==='visitante'&&shared))
     assert.equal(routePolicy(role,shared,'otra'),false)
   }
+}
+assert.deepEqual(movingMean([12,18,30,6],3),[null,null,20,18])
+assert.equal(trainLinear(0.1,0).loss,9)
+assert(trainLinear(0.1,40).loss<0.000001)
+assert.equal(trainLinear(0.5,2).w,0)
+assert.deepEqual(projectCube(30,20,6,false).map(p=>p.slice(0,2)),projectCube(30,20,12,false).map(p=>p.slice(0,2)))
+assert(projectCube(0,0,4,true)[7][0]>projectCube(0,0,8,true)[7][0])
+assert(Math.abs(altitude(1,0,1.2).at(-1)-9)<0.001)
+for(const [gates,p] of [['',0],['H',0.5],['HH',0],['XHH',1],['XX',0]]){
+  const {a,b,p1}=qubitState(gates)
+  assert(Math.abs(a*a+b*b-1)<1e-10)
+  assert.equal(p1,p)
 }
 const {default:initSqlJs}=await import('./vendor/sql-asm.js')
 let output

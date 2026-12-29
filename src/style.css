@@ -114,3 +114,7 @@ button:disabled{opacity:.55;cursor:default}
 .queueTrack{gap:1px}
 .queueTrack b{font-size:9px;writing-mode:vertical-rl}
 }
+#chart svg,#cube svg{background:#fff;border:1px solid var(--line);border-radius:10px;margin-block:16px}
+#experiment #cube svg{max-width:360px}
+#probabilities progress{width:55%;height:18px;vertical-align:middle}
+#circuit{font-family:monospace;overflow-wrap:anywhere}

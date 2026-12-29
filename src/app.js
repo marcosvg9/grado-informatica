@@ -4,7 +4,7 @@ const topics=blocks.flatMap(b=>b.topics)
 const ids=Object.keys(fichas).sort()
 const title=id=>topics.find(t=>t.id===id).name
 const key='grado-informatica-v1'
-let progress={}, warning='', query='', published=false
+let progress={}, warning='', query='', pendingOnly=false
 try {progress=JSON.parse(localStorage.getItem(key))||{}}catch{warning='No se pudo leer el progreso.'}
 function save(){
   try{localStorage.setItem(key,JSON.stringify(progress))}
@@ -22,17 +22,18 @@ function list(){
   const q=norm(query.trim())
   let prev='',count=0
   $('#list').innerHTML=blocks.map(b=>{
-    const rows=b.topics.filter(t=>(!published||fichas[t.id])&&norm([b.name,t.id,t.name].join(' ')).includes(q))
+    const rows=b.topics.filter(t=>(!pendingOnly||progress[t.id]!==true)&&norm([b.name,t.id,t.name].join(' ')).includes(q))
     if(!rows.length)return ''
     count+=rows.length
     const heading=prev===b.area?'':`<h2>${b.area}</h2>`
     prev=b.area
-    const available=b.topics.filter(t=>fichas[t.id]).length
-    return heading+`<details id="b${b.id}" ${q||published||b.id==='01'||b.id==='09'?'open':''}>
-    <summary><small>${b.id}</small><strong>${b.name}</strong><span>${available?available+' fichas':'En preparación'}</span></summary>
+    const completed=b.topics.filter(t=>progress[t.id]===true).length
+    return heading+`<details id="b${b.id}" ${q||pendingOnly||b.id==='01'||b.id==='09'?'open':''}>
+    <summary><small>${b.id}</small><strong>${b.name}</strong><span>${completed}/${b.topics.length} completados</span></summary>
     ${rows.map(t=>fichas[t.id]?link(t.id):`<div class="row pending"><small>${t.id}</small>${t.name}<span>Pendiente</span></div>`).join('')}</details>`
   }).join('')||'<p>No hay coincidencias. Prueba otro término o desactiva el filtro.</p>'
-  $('#count').textContent=count+' temas'
+  if(!count&&pendingOnly&&!q)$('#list').innerHTML='<p>Has completado las 240 fichas. <a href="#repaso">Ir al repaso →</a></p>'
+  $('#count').textContent=count+(count===1?' tema':' temas')
 }
 function link(id){
   return `<a class="row" href="#${id}"><small>${id}</small>${title(id)}<span>${progress[id]===true?'✓ Completado':progress[id]===false?'Repasar':'Estudiar'} →</span></a>`
@@ -43,13 +44,13 @@ function plan(){
   <h1>Informática e Ingeniería<br>del Software</h1>
   <a class="btn" href="#${next||'repaso'}">${next?'Estudiar · '+next+' '+title(next):'Repasar las fichas'} →</a></div>
   <aside><label>Laboratorio · Un byte</label><div id="bits"></div><a href="#lab">Experimentar con bits ↗</a></aside></section>
-  <div class="tools"><input type="search" aria-label="Buscar temas" placeholder="Buscar por tema, bloque o código…"><label><input type="checkbox"> Solo fichas disponibles (${ids.length})</label><span id="count" aria-live="polite"></span></div><div id="list"></div>`
+  <div class="tools"><input type="search" aria-label="Buscar temas" placeholder="Buscar por tema, bloque o código…"><label><input type="checkbox"> Solo pendientes</label><span id="count" aria-live="polite"></span></div><div id="list"></div>`
   bits(42)
   const search=$('input[type=search]'),filter=$('input[type=checkbox]')
   search.value=query
-  filter.checked=published
+  filter.checked=pendingOnly
   search.oninput=()=>{query=search.value;list()}
-  filter.onchange=()=>{published=filter.checked;list()}
+  filter.onchange=()=>{pendingOnly=filter.checked;list()}
   list()
 }
 function bits(value){
@@ -78,6 +79,10 @@ function lesson(id){
   <section class="quiz"><label>Comprueba lo aprendido</label><h3>${question}</h3>
   ${opts.map(o=>`<button>${o}</button>`).join('')}<p role="status">${progress[id]===true?'✓ Ficha completada.':''}</p></section>
   <a class="btn" href="#${next||'repaso'}">${next?'Siguiente · '+title(next):'Ir al repaso'} →</a></article>`
+  if(furtherReading[id]){
+    const [label,url]=furtherReading[id]
+    $('.quiz').insertAdjacentHTML('beforebegin',`<p><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></p>`)
+  }
   if(owasp[id])$('.quiz').insertAdjacentHTML('beforebegin',`<p><a href="https://cheatsheetseries.owasp.org/cheatsheets/${owasp[id]}_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">Guía de OWASP · ${title(id)} ↗</a></p>`)
   if(code)editor(code,id)
   const lab=experimentLinks[id]||{'01.04':'texto','05.03':'lab','12.04':'orden'}[id] ||
@@ -108,7 +113,7 @@ function render(){
     }).join('')
   }else{
     const block=blocks.find(b=>'b'+b.id===page)
-    if(block){query='';published=false}
+    if(block){query='';pendingOnly=false}
     plan()
     if(block){
       const el=$('#'+page)

@@ -1,4 +1,5 @@
-import {readFileSync, writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
+import vm from 'node:vm'
 const read = file => readFileSync(file,'utf8')
 const plan=read('PLAN_INFORMATICA.md')
 const blocks=[]
@@ -11,9 +12,21 @@ for(const line of plan.split('\n')){
   if(topic) blocks.at(-1).topics.push({id:topic[1],name:topic[2]})
 }
 const routes=plan.split('## Rutas de aprendizaje')[1].split('## Academia')[0].split('\n').filter(l=>l.startsWith('| ')).slice(1).map(l=>l.split('|').slice(1,4).map(x=>x.trim()))
-if(blocks.length!==24 || blocks.some(b=>b.topics.length!==10)||routes.length!==12) throw Error('Revisa el formato del plan')
+if(blocks.length!==30 || blocks.some(b=>b.topics.length!==10)||routes.length!==12) throw Error('Revisa el formato del plan')
+// Evalúa los bloques ampliados y los convierte en datos. Las figuras quedan ya dibujadas.
+const topics=blocks.flatMap(b=>b.topics)
+const context=vm.createContext({blocks,topics,ids:[]})
+vm.runInContext(read('src/ampliadas.js'),context,{filename:'src/ampliadas.js'})
+context.nuevoBloque=(id,name,area,names)=>{
+  const block=blocks.find(b=>b.id===id)
+  if(block?.name!==name||block.topics.map(t=>t.name).join('|')!==names.join('|'))throw Error('El bloque '+id+' no coincide con el plan')
+}
+for(const file of readdirSync('src/bloques').filter(f=>/^\d\d\.js$/.test(f)).sort())
+  vm.runInContext(read('src/bloques/'+file),context,{filename:'src/bloques/'+file})
+const extended=vm.runInContext('JSON.stringify(ampliadas)',context).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029')
 writeFileSync('index.html',`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informática · Grado autodidacta</title>
-<style>${read('src/style.css')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
+<style>${read('src/style.css')}
+${read('src/ampliadas.css')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
 <script>const {blocks,routes}=${JSON.stringify({blocks,routes})}
 ${read('src/fichas.js')}
 ${read('src/fase3.js')}
@@ -29,4 +42,6 @@ ${read('src/especializacion.js')}
 const sqlSource=${JSON.stringify('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js')).replaceAll('<','\\u003c')}
 const workerSource=${JSON.stringify('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js')).replaceAll('<','\\u003c')}
 ${read('src/labs.js')}
+${read('src/ampliadas.js')}
+Object.assign(ampliadas,${extended})
 ${read('src/app.js')}</script></body></html>`)

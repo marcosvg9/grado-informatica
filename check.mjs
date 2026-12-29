@@ -4,12 +4,25 @@ import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
+const {blocks,routes,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
+  '\nreturn {blocks,routes,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
-assert.equal(ids.size,240)
-assert.equal(Object.keys(fichas).length,ids.size)
+assert.equal(ids.size,300)
+assert.equal(Object.keys(fichas).length,240)
+// Los bloques del 25 en adelante solo tienen formato ampliado y se publican completos.
+for(const b of blocks.filter(b=>b.id>'24'))assert([0,b.topics.length].includes(b.topics.filter(t=>ampliadas[t.id]).length),b.id)
+for(const [id,f] of Object.entries(ampliadas)){
+  assert(ids.has(id),id)
+  for(const k of ['minutos','clave','objetivos','requiere','abre','desarrollo','formal','ejemplo','codigo','ejercicios','reto','practica','errores','test','fuentes'])assert(f[k],id+' sin '+k)
+  for(const other of [...f.requiere,...f.abre,...[...JSON.stringify(f).matchAll(/\[\[(\d\d\.\d\d)\]\]/g)].map(m=>m[1])])assert(ids.has(other),id+' enlaza '+other)
+  assert(f.ejercicios.length>=3&&f.reto.casos.length&&f.test.length>=5,id)
+  for(const [question,options,correct,reason] of f.test){
+    assert(question&&reason&&options[correct],id)
+    assert.equal(new Set(options).size,options.length,id)
+  }
+  for(const [,url] of f.fuentes)assert(url.startsWith('https://'),id+' '+url)
+}
 for(const [id,[idea,practice,question,opts,index,reason]] of Object.entries(fichas)){
   assert(ids.has(id),id)
   assert([idea,practice,question,reason,...opts].every(x=>x?.trim()),id)
@@ -74,4 +87,4 @@ for(const [query,re] of [
   await worker.onmessage({data:query})
   assert.match(output,re)
 }
-console.log(Object.keys(fichas).length,'fichas verificadas. Pruebas de laboratorios superadas.')
+console.log(Object.keys(fichas).length,'fichas y',Object.keys(ampliadas).length,'ampliadas verificadas. Pruebas de laboratorios superadas.')

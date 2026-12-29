@@ -4,7 +4,7 @@ El objetivo es entender cómo se pasa de un transistor a un programa y de un pro
 
 ## Cómo usar el plan
 
-Los 24 bloques se agrupan por área. Para empezar a programar desde el primer día, combina el bloque 01 con el 09. Después de aprender bucles y funciones, crea una calculadora y comprueba qué sucede al introducir datos incorrectos. Marca un tema cuando puedas explicarlo con tus palabras y resolver un ejercicio sin consultar la solución.
+Los 30 bloques se agrupan por área. Para empezar a programar desde el primer día, combina el bloque 01 con el 09. Después de aprender bucles y funciones, crea una calculadora y comprueba qué sucede al introducir datos incorrectos. Marca un tema cuando puedas explicarlo con tus palabras y resolver un ejercicio sin consultar la solución.
 
 Cada tema tiene un identificador estable. Por ejemplo, 09.05 corresponde a bucles. Las rutas del final usan los números de bloque para proponer distintos órdenes de estudio.
 
@@ -330,6 +330,98 @@ Cada tema tiene un identificador estable. Por ejemplo, 09.05 corresponde a bucle
 - [ ] 24.09 Eficiencia energética
 - [ ] 24.10 Evaluación crítica de nuevas tecnologías
 
+## VI. Ampliación y ejercicio profesional
+
+### 25. Algoritmos avanzados y optimización
+
+Conviene estudiar antes los bloques 11 y 12.
+
+- [ ] 25.01 Análisis amortizado
+- [ ] 25.02 Conjuntos disjuntos y árbol de expansión mínima
+- [ ] 25.03 Búsqueda de patrones en texto
+- [ ] 25.04 Tries y arrays de sufijos
+- [ ] 25.05 Flujo máximo y corte mínimo
+- [ ] 25.06 Emparejamientos en grafos bipartitos
+- [ ] 25.07 Algoritmos aleatorizados
+- [ ] 25.08 Aproximación y búsqueda local
+- [ ] 25.09 Programación lineal
+- [ ] 25.10 Programación entera y ramificación y poda
+
+### 26. Criptografía y teoría de la información
+
+Conviene estudiar antes los bloques 03, 04 y 19.
+
+- [ ] 26.01 Información y entropía
+- [ ] 26.02 Códigos de Huffman
+- [ ] 26.03 Compresión con diccionario
+- [ ] 26.04 Canales con ruido y capacidad
+- [ ] 26.05 Detección y corrección de errores
+- [ ] 26.06 Cifrado por bloques y AES
+- [ ] 26.07 Modos de operación y números aleatorios
+- [ ] 26.08 Funciones hash, MAC y contraseñas
+- [ ] 26.09 Diffie-Hellman y RSA
+- [ ] 26.10 Curvas elípticas y criptografía poscuántica
+
+### 27. Modelos de lenguaje y agentes
+
+Conviene estudiar antes los bloques 04 y 21.
+
+- [ ] 27.01 Tokens y vocabulario
+- [ ] 27.02 Embeddings y similitud
+- [ ] 27.03 Preentrenamiento
+- [ ] 27.04 Ajuste fino y preferencias humanas
+- [ ] 27.05 Temperatura y estrategias de muestreo
+- [ ] 27.06 Instrucciones y salidas estructuradas
+- [ ] 27.07 Ventana de contexto, caché y coste
+- [ ] 27.08 Fragmentación y búsqueda híbrida
+- [ ] 27.09 Herramientas y bucle de agente
+- [ ] 27.10 Evaluación e inyección de instrucciones
+
+### 28. Diseño de interfaces y experiencia de usuario
+
+Conviene estudiar antes los bloques 16 y 17.
+
+- [ ] 28.01 Percepción, atención y memoria
+- [ ] 28.02 Investigación con usuarios
+- [ ] 28.03 Personas, escenarios y mapas de recorrido
+- [ ] 28.04 Arquitectura de la información
+- [ ] 28.05 Bocetos, wireframes y prototipos
+- [ ] 28.06 Tipografía, color y jerarquía visual
+- [ ] 28.07 Sistemas de diseño
+- [ ] 28.08 Estados, formularios y mensajes de error
+- [ ] 28.09 Evaluación heurística y pruebas de usabilidad
+- [ ] 28.10 Métricas y experimentos A/B
+
+### 29. Profesión, derecho y empresa
+
+Conviene estudiar antes los bloques 17 y 19.
+
+- [ ] 29.01 Propiedad intelectual del software
+- [ ] 29.02 Licencias de código abierto
+- [ ] 29.03 Protección de datos en la práctica
+- [ ] 29.04 Regulación digital europea
+- [ ] 29.05 Ética y responsabilidad profesional
+- [ ] 29.06 Gestión de producto
+- [ ] 29.07 Estimación, costes y precios
+- [ ] 29.08 Empleo, trabajo autónomo y contratos
+- [ ] 29.09 Comunicación técnica y trabajo en equipo
+- [ ] 29.10 Porfolio y entrevistas técnicas
+
+### 30. Computación científica y simulación
+
+Conviene estudiar antes los bloques 02, 04 y 09.
+
+- [ ] 30.01 Del fenómeno al modelo
+- [ ] 30.02 Condicionamiento y estabilidad
+- [ ] 30.03 Ecuaciones no lineales
+- [ ] 30.04 Interpolación y ajuste de curvas
+- [ ] 30.05 Integración numérica
+- [ ] 30.06 Ecuaciones diferenciales ordinarias
+- [ ] 30.07 Matrices dispersas y métodos iterativos
+- [ ] 30.08 Ecuaciones en derivadas parciales
+- [ ] 30.09 Simulación de eventos discretos
+- [ ] 30.10 Cálculo de alto rendimiento
+
 ## Rutas de aprendizaje
 
 Cada ruta reutiliza las fichas del plan y comparte el progreso con las demás. Los números indican el orden recomendado de los bloques principales.
@@ -436,14 +528,14 @@ Cada entrega incluirá instrucciones de ejecución, datos de ejemplo, pruebas de
 
 ### Hoja de ruta propuesta
 
-1. **Primera versión.** Crear el índice de 240 temas y desarrollar las primeras fichas de 01 y 09. Comprobar que se puede buscar, estudiar, responder un test y recuperar el progreso al volver.
+1. **Primera versión.** Crear el índice de temas y desarrollar las primeras fichas de 01 y 09. Comprobar que se puede buscar, estudiar, responder un test y recuperar el progreso al volver.
 2. **Primera práctica completa.** Conectar el editor de Python, la calculadora científica y sus pruebas con las fichas de programación.
 3. **Ampliación.** Desarrollar los bloques restantes por rutas, empezando por estructuras de datos y algoritmos con los visualizadores de ordenación y grafos.
 4. **Especialización.** Incorporar proyectos integradores, exámenes globales y seguimiento de competencias.
 
 ### Objetivos de cobertura
 
-El índice define 24 bloques, 240 temas, 13 lenguajes y 12 rutas. Los siguientes volúmenes son metas de publicación. Las propuestas anteriores constituyen una selección inicial.
+El índice define 30 bloques, 300 temas, 13 lenguajes y 12 rutas. Los siguientes volúmenes son metas de publicación. Las propuestas anteriores constituyen una selección inicial.
 
 | Recurso | Meta mínima |
 |---|---:|

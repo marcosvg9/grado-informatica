@@ -15,12 +15,12 @@ function nuevoBloque(id,name,area,nombres){
 const faEscapar=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 // Marcas admitidas en el texto: `código`, **negrita**, x^{2}, a_{i} y [[12.03]] para enlazar otra ficha.
 function faTexto(s){
-  return String(s).split(/(`[^`]+`)/).map(parte=>parte.length>2&&parte[0]==='`'
-    ? '<code>'+faEscapar(parte.slice(1,-1))+'</code>'
-    : faEscapar(parte)
-      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-      .replace(/\^\{([^}]+)\}/g,'<sup>$1</sup>').replace(/_\{([^}]+)\}/g,'<sub>$1</sub>')
-      .replace(/\[\[(\d\d\.\d\d)\]\]/g,(_,id)=>faEnlace(id))).join('')
+  const codigos=[]
+  return faEscapar(String(s).replace(/`([^`]+)`/g,(_,c)=>'\u0001'+(codigos.push(c)-1)+'\u0002'))
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\^\{([^}]+)\}/g,'<sup>$1</sup>').replace(/_\{([^}]+)\}/g,'<sub>$1</sub>')
+    .replace(/\[\[(\d\d\.\d\d)\]\]/g,(_,id)=>faEnlace(id))
+    .replace(/\u0001(\d+)\u0002/g,(_,i)=>'<code>'+faEscapar(codigos[i])+'</code>')
 }
 const faEnlace=id=>`<a href="#${id}">${id} ${faEscapar(title(id))}</a>`
 function faTabla({cab,filas,pie}){

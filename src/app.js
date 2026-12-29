@@ -115,11 +115,11 @@ function render(){
       return `<h2>${name} · ${group.length}</h2>${group.map(link).join('')}`
     }).join('')
   }else{
-    const block=blocks.find(b=>'b'+b.id===page)
+    const block=blocks.find(b=>'b'+b.id===page||b.topics.some(t=>t.id===page))
     if(block){query='';pendingOnly=false}
     plan()
     if(block){
-      const el=$('#'+page)
+      const el=$('#b'+block.id)
       el.open=true
       el.scrollIntoView()
       return

@@ -70,7 +70,7 @@ function bits(value){
 }
 const back='<a href="#plan">← Plan de estudios</a>'
 function labFor(id){
-  return experimentLinks[id]||{'01.04':'texto','05.03':'lab','12.04':'orden'}[id]||
+  return experimentLinks[id]||{'01.03':'lab','01.04':'texto','05.03':'lab','12.04':'orden'}[id]||
     (/^05[.]0[4567]$/.test(id)?'circuitos':/^06[.]0[1-6]$/.test(id)?'cpu':/^11[.]0[24]$/.test(id)?'memoria':null)
 }
 function lesson(id){

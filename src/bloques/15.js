@@ -538,7 +538,15 @@ FROM   entreno;`},
 'Para avanzar fila a fila se escribe `ROWS`. Una media móvil de tres entrenamientos es:',
 {codigo:String.raw`AVG(km) OVER (PARTITION BY corredor ORDER BY fecha, id
               ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`},
-'Las dos primeras filas promedian menos de tres valores. Y «tres filas» no es «tres días»: si faltan fechas, la ventana abarca más tiempo del que crees.']}
+'Las dos primeras filas promedian menos de tres valores. Y «tres filas» no es «tres días»: si faltan fechas, la ventana abarca más tiempo del que crees.']},
+{t:'Ventanas sobre grupos y ventanas con nombre',p:[
+'Como las ventanas se calculan después de agrupar, pueden trabajar con el resultado de un `GROUP BY`. Para saber qué parte del total representa cada club:',
+{codigo:String.raw`SELECT club, SUM(km) AS km,
+       100.0 * SUM(km) / SUM(SUM(km)) OVER () AS porcentaje
+FROM   entreno
+GROUP  BY club;`},
+'El `SUM` interior suma los entrenamientos de cada club. El exterior, con `OVER ()`, suma esos totales. Los paréntesis vacíos indican una sola partición con todas las filas.',
+'Si repites la misma ventana en varias columnas, dale nombre al final de la consulta con `WINDOW v AS (PARTITION BY corredor ORDER BY fecha)` y escribe `OVER v`. Un cambio en la definición se hace en un solo lugar.']}
 ],
 formal:[
 {n:'Función de ventana',f:'v(t) = f({ u ∈ partición(t) : u está en el marco de t })',d:'Hay un resultado por cada fila t. El número de filas no cambia.'},

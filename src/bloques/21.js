@@ -90,10 +90,10 @@ errores:[
 ['Leer una causa en una predicción','Una característica puede ser útil para predecir sin que cambiarla tenga efecto alguno.']],
 test:[
 ['Predices si alguien abandonará una carrera. ¿Qué tipo de problema es?',['Regresión','Clasificación','Agrupamiento'],1,'La respuesta es una de dos categorías.'],
-['¿Qué es la etiqueta de un ejemplo?',['El nombre del archivo','La respuesta que se quiere predecir','La característica más importante'],1,'En aprendizaje supervisado cada ejemplo la trae.'],
-['¿Qué pasa en vecinos más cercanos con k = 1?',['Sigue cada ejemplo, incluso los erróneos','Devuelve siempre la media','No necesita guardar datos'],0,'Un solo dato mal anotado cambia las predicciones a su alrededor.'],
-['¿Por qué elevar el error al cuadrado?',['Para que los fallos grandes pesen más','Para que siempre sea entero','Para eliminar los atípicos'],0,'También hace positivos todos los términos. A cambio, un valor extremo influye mucho.'],
-['El modelo se entrenó con corredores de 20 a 40 años. ¿Qué haces con uno de 72?',['Confiar en la predicción','Advertir que está fuera de los datos','Cambiar su edad a 40'],1,'No hay ejemplos parecidos que respalden la respuesta.']],
+['¿Qué es la etiqueta de un ejemplo?',['La característica que más influye','La respuesta que se quiere predecir','El número que identifica al ejemplo'],1,'En aprendizaje supervisado cada ejemplo la trae.'],
+['¿Qué pasa en vecinos más cercanos con k = 1?',['Sigue cada ejemplo, incluso los erróneos','Devuelve la media de todos','Ignora los ejemplos más raros'],0,'Un solo dato mal anotado cambia las predicciones a su alrededor.'],
+['¿Por qué elevar el error al cuadrado?',['Para que los fallos grandes pesen más','Para que los atípicos no influyan en el resultado','Para que el error quede entre 0 y 1'],0,'También hace positivos todos los términos. A cambio, un valor extremo influye mucho.'],
+['El modelo se entrenó con corredores de 20 a 40 años. ¿Qué haces con uno de 72?',['Dar la predicción sin más','Advertir que está fuera de los datos','Cambiar su edad a 40 y predecir'],1,'No hay ejemplos parecidos que respalden la respuesta.']],
 fuentes:[['scikit-learn · Aprendizaje supervisado (inglés)','https://scikit-learn.org/stable/supervised_learning.html'],['Google · Curso de regresión lineal (inglés)','https://developers.google.com/machine-learning/crash-course/linear-regression'],['scikit-learn · Vecinos más cercanos (inglés)','https://scikit-learn.org/stable/modules/neighbors.html']]
 })
 
@@ -187,11 +187,11 @@ errores:[
 ['Repartir filas de la misma persona entre las partes','El modelo aprende a reconocer personas. Divide por grupos.'],
 ['Celebrar diferencias mínimas','Medio punto con 200 ejemplos está dentro del azar. Mira el error típico.']],
 test:[
-['¿Para qué sirve el conjunto de validación?',['Para ajustar los parámetros','Para elegir entre versiones del modelo','Para la nota final que se publica'],1,'Los parámetros se ajustan con entrenamiento y la nota final sale de prueba.'],
-['Has mirado la prueba, has cambiado el modelo y vuelves a medir. ¿Qué ocurre con esa segunda nota?',['Es igual de fiable','Es probablemente optimista','Es demasiado pesimista'],1,'Has usado la prueba para decidir.'],
-['¿Cuántas veces hace de examen cada ejemplo en validación cruzada?',['Una','k veces','Ninguna'],0,'Pertenece a un solo bloque y ese bloque se examina una vez.'],
+['¿Para qué sirve el conjunto de validación?',['Para ajustar los parámetros','Para elegir entre versiones del modelo','Para dar la nota final publicada'],1,'Los parámetros se ajustan con entrenamiento y la nota final sale de prueba.'],
+['Has mirado la prueba, has cambiado el modelo y vuelves a medir. ¿Qué ocurre con esa segunda nota?',['Es igual de fiable','Es probablemente optimista','Es probablemente pesimista'],1,'Has usado la prueba para decidir.'],
+['¿Cuántas veces hace de examen cada ejemplo en validación cruzada?',['Una','k veces','k − 1 veces'],0,'Pertenece a un solo bloque y ese bloque se examina una vez.'],
 ['Tienes varias fotos de cada persona. ¿Cómo divides?',['Al azar por fotos','Por personas','Por el nombre del archivo'],1,'Así el examen contiene caras que el modelo no ha visto.'],
-['Tu modelo acierta el 99,9 % en un problema difícil. ¿Qué haces primero?',['Publicarlo','Buscar una fuga de información','Añadir más capas'],1,'Es la explicación más frecuente de un resultado así.']],
+['Tu modelo acierta el 99,9 % en un problema difícil. ¿Qué haces primero?',['Publicarlo cuanto antes','Buscar una fuga de información','Repetir el entrenamiento'],1,'Es la explicación más frecuente de un resultado así.']],
 fuentes:[['scikit-learn · Validación cruzada (inglés)','https://scikit-learn.org/stable/modules/cross_validation.html'],['Google · Dividir el conjunto de datos (inglés)','https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets'],['scikit-learn · Errores frecuentes (inglés)','https://scikit-learn.org/stable/common_pitfalls.html']]
 })
 
@@ -289,11 +289,11 @@ errores:[
 ['Tomar la puntuación como una probabilidad','Puede estar mal calibrada. Compruébalo agrupando casos.'],
 ['Combatir el sobreajuste añadiendo capacidad','Un modelo mayor lo agrava si no cambia nada más. Empieza por los datos.']],
 test:[
-['Un modelo señala a 10 personas y las 10 estaban enfermas. Había 100. ¿Qué métrica es baja?',['La precisión','La exhaustividad','Las dos'],1,'La precisión es del 100 % y solo ha encontrado el 10 %.'],
+['Un modelo señala a 10 personas y las 10 estaban enfermas. Había 100. ¿Qué métrica es baja?',['La precisión','La exhaustividad','Las dos por igual'],1,'La precisión es del 100 % y solo ha encontrado el 10 %.'],
 ['Bajas el umbral. ¿Qué pasa con la exhaustividad?',['Sube o se mantiene','Baja siempre','No depende del umbral'],0,'Se señalan más casos, así que no se pierde ninguno de los ya encontrados.'],
 ['Error de entrenamiento muy bajo y de validación alto. ¿Qué ocurre?',['Infraajuste','Sobreajuste','El modelo está bien'],1,'Ha aprendido detalles que no se repiten en datos nuevos.'],
-['Los dos errores son altos y parecidos. ¿Qué pruebas?',['Un modelo más capaz o mejores características','Más regularización','Parar antes'],0,'Es infraajuste. Las otras dos medidas lo empeoran.'],
-['¿Qué significa que esté calibrado?',['Que entre los casos con 0,7 ocurre en torno al 70 %','Que acierta el 70 %','Que usa un umbral de 0,7'],0,'La puntuación se puede leer entonces como una probabilidad.']],
+['Los dos errores son altos y parecidos. ¿Qué pruebas?',['Un modelo más capaz o mejores características','Aumentar la regularización','Parar antes el entrenamiento'],0,'Es infraajuste. Las otras dos medidas lo empeoran.'],
+['¿Qué significa que esté calibrado?',['Que de los casos con 0,7 ocurre en torno al 70 %','Que acierta el 70 % con un umbral de 0,7','Que el 70 % de los casos supera el umbral'],0,'La puntuación se puede leer entonces como una probabilidad.']],
 fuentes:[['Google · Exactitud, precisión y exhaustividad (inglés)','https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall'],['Google · Sobreajuste (inglés)','https://developers.google.com/machine-learning/crash-course/overfitting/overfitting'],['scikit-learn · Métricas de evaluación (inglés)','https://scikit-learn.org/stable/modules/model_evaluation.html']]
 })
 
@@ -395,11 +395,11 @@ errores:[
 ['Elegir k con la inercia mínima','Baja siempre al aumentar k. Busca el codo y piensa en el uso.'],
 ['Tratar los grupos como un descubrimiento','El algoritmo divide cualquier cosa. Comprueba la estabilidad y la utilidad.']],
 test:[
-['¿Qué diferencia al agrupamiento de la clasificación?',['No hay etiquetas conocidas','Es más preciso','Solo sirve con dos variables'],0,'Los grupos los propone el algoritmo.'],
-['¿Qué hace el paso de actualización?',['Mueve cada centro a la media de sus puntos','Elimina los puntos lejanos','Aumenta k'],0,'Con los grupos fijos es la posición que menos inercia da.'],
-['Una silueta media de 0,02 indica…',['grupos muy claros','grupos casi solapados','un error de cálculo'],1,'Los puntos están a la misma distancia de su grupo que del vecino.'],
-['Los datos forman dos anillos, uno dentro de otro. ¿Qué pruebas?',['k-medias con k = 2','Un método por densidad','Aumentar las unidades'],1,'k-medias separa con rectas y cortaría los anillos por la mitad.'],
-['¿Por qué se repite con varios comienzos?',['Porque puede quedarse en una solución peor','Porque cada vez usa otra distancia','Para que k sea mayor'],0,'Cada ejecución solo garantiza llegar a un punto donde nada mejora.']],
+['¿Qué diferencia al agrupamiento de la clasificación?',['No hay etiquetas conocidas','No se miden distancias','Las etiquetas las corrige el algoritmo'],0,'Los grupos los propone el algoritmo.'],
+['¿Qué hace el paso de actualización?',['Mueve cada centro a la media de sus puntos','Asigna cada punto al centro que tiene más cerca','Añade un centro donde hay más puntos'],0,'Con los grupos fijos es la posición que menos inercia da.'],
+['Una silueta media de 0,02 indica…',['grupos bien separados','grupos casi solapados','puntos mal medidos'],1,'Los puntos están a la misma distancia de su grupo que del vecino.'],
+['Los datos forman dos anillos, uno dentro de otro. ¿Qué pruebas?',['k-medias con k = 2','Un método por densidad','k-medias con más comienzos'],1,'k-medias separa con rectas y cortaría los anillos por la mitad.'],
+['¿Por qué se repite con varios comienzos?',['Porque puede quedarse en una solución peor','Porque así siempre halla la mejor','Porque cada vez prueba otro k'],0,'Cada ejecución solo garantiza llegar a un punto donde nada mejora.']],
 fuentes:[['scikit-learn · Agrupamiento (inglés)','https://scikit-learn.org/stable/modules/clustering.html'],['Google · Curso de agrupamiento (inglés)','https://developers.google.com/machine-learning/clustering'],['Wikipedia · K-medias','https://es.wikipedia.org/wiki/K-medias']]
 })
 
@@ -498,10 +498,10 @@ errores:[
 ['Empezar con todos los pesos iguales','Las neuronas de una capa harían lo mismo y aprenderían lo mismo. Se empieza con valores aleatorios pequeños.']],
 test:[
 ['¿Qué frontera dibuja una neurona con dos entradas?',['Una recta','Un círculo','Cualquier curva'],0,'La activación no cambia la forma de la frontera, solo la transición.'],
-['¿Para qué sirve la función de activación en capas ocultas?',['Para acelerar la lectura de datos','Para que la red no se reduzca a una función lineal','Para eliminar los sesgos'],1,'Sin ella, varias capas equivalen a una.'],
-['Clasificas imágenes en 10 tipos excluyentes. ¿Qué salida usas?',['Una neurona sin activación','Diez neuronas con softmax','Una sigmoide'],1,'Da un valor por clase y todos suman 1.'],
+['¿Para qué sirve la función de activación en capas ocultas?',['Para que las salidas sumen siempre 1','Para que la red no sea una función lineal','Para que los pesos no crezcan'],1,'Sin ella, varias capas equivalen a una.'],
+['Clasificas imágenes en 10 tipos excluyentes. ¿Qué salida usas?',['Una neurona con valores del 0 al 9','Diez neuronas con softmax','Una sigmoide'],1,'Da un valor por clase y todos suman 1.'],
 ['¿Cuánto vale ReLU(−3)?',['−3','0','3'],1,'Los negativos se convierten en cero.'],
-['¿Qué hace la capa oculta en el O exclusivo?',['Memoriza los cuatro casos','Transforma los puntos para que una recta los separe','Elimina una entrada'],1,'Crea una representación nueva en la que el problema es sencillo.']],
+['¿Qué hace la capa oculta en el O exclusivo?',['Guarda los cuatro casos y busca el que coincide','Transforma los puntos para que una recta los separe','Calcula la media de las dos entradas'],1,'Crea una representación nueva en la que el problema es sencillo.']],
 fuentes:[['CS231n · Redes neuronales, primera parte (inglés)','https://cs231n.github.io/neural-networks-1/'],['3Blue1Brown · Redes neuronales (inglés)','https://www.3blue1brown.com/topics/neural-networks'],['Google · Curso de redes neuronales (inglés)','https://developers.google.com/machine-learning/crash-course/neural-networks']]
 })
 
@@ -622,11 +622,11 @@ errores:[
 ['Empezar con pesos iguales','Las neuronas de una capa se mantienen idénticas para siempre.'],
 ['Olvidar la derivada de la activación','La red parece aprender algo y se estanca. La comprobación numérica lo descubre.']],
 test:[
-['¿Qué calcula la retropropagación?',['La derivada de la pérdida respecto a cada peso','Los pesos óptimos','La salida de la red'],0,'Con esas derivadas, el optimizador decide el cambio.'],
+['¿Qué calcula la retropropagación?',['La derivada de la pérdida respecto a cada peso','El valor óptimo de cada peso de la red','La salida de la red para cada ejemplo'],0,'Con esas derivadas, el optimizador decide el cambio.'],
 ['El gradiente de un peso es positivo. ¿Qué se hace?',['Subirlo','Bajarlo','Dejarlo igual'],1,'Positivo significa que subir el peso aumenta el error.'],
-['La pérdida crece en cada vuelta. ¿Qué pruebas antes?',['Reducir el paso','Añadir capas','Quitar datos'],0,'Es el síntoma típico de saltar por encima del mínimo.'],
-['¿Por qué la sigmoide da problemas en redes profundas?',['Su derivada es como mucho 0,25','No se puede derivar','Solo da valores enteros'],0,'El producto de muchos factores pequeños deja sin señal a las primeras capas.'],
-['Un valor se usa en dos neuronas siguientes. ¿Qué hace la derivada al volver?',['Se queda con la mayor','Suma las dos contribuciones','Multiplica las dos'],1,'Influye en la pérdida por dos caminos y sus efectos se suman.']],
+['La pérdida crece en cada vuelta. ¿Qué pruebas antes?',['Reducir el paso','Entrenar más vueltas','Aumentar el paso'],0,'Es el síntoma típico de saltar por encima del mínimo.'],
+['¿Por qué la sigmoide da problemas en redes profundas?',['Su derivada es como mucho 0,25','Su derivada crece al alejarse de cero','No tiene derivada en cero'],0,'El producto de muchos factores pequeños deja sin señal a las primeras capas.'],
+['Un valor se usa en dos neuronas siguientes. ¿Qué hace la derivada al volver?',['Se queda con la mayor de las dos','Suma las dos contribuciones','Calcula la media de las dos contribuciones'],1,'Influye en la pérdida por dos caminos y sus efectos se suman.']],
 fuentes:[['CS231n · Retropropagación (inglés)','https://cs231n.github.io/optimization-2/'],['3Blue1Brown · La retropropagación, paso a paso (inglés)','https://www.3blue1brown.com/lessons/backpropagation'],['Google · Descenso de gradiente (inglés)','https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent']]
 })
 
@@ -725,11 +725,11 @@ errores:[
 ['Aumentar datos con cambios imposibles','Un dorsal reflejado no existe y enseña algo falso.'],
 ['Olvidar que la entrada tiene que prepararse igual','Si entrenaste con valores entre 0 y 1 y luego pasas de 0 a 255, la red responde disparates.']],
 test:[
-['¿Qué ventaja da usar el mismo filtro en toda la imagen?',['Detecta el patrón en cualquier posición con pocos pesos','Permite prescindir de datos','Aumenta la resolución'],0,'Los pesos se comparten entre todas las posiciones.'],
+['¿Qué ventaja da usar el mismo filtro en toda la imagen?',['Detecta el patrón en cualquier posición con pocos pesos','Cada zona aprende sus propios pesos','La salida conserva toda la resolución'],0,'Los pesos se comparten entre todas las posiciones.'],
 ['¿Qué necesitas para marcar con un recuadro cada dorsal?',['Clasificación','Detección','Segmentación'],1,'Indica qué hay y dónde, con un recuadro por objeto.'],
-['¿Qué detectan las primeras capas?',['Personas completas','Bordes y cambios de color','El título de la foto'],1,'Ven zonas pequeñas. Lo complejo aparece al combinar capas.'],
+['¿Qué detectan las primeras capas?',['Partes de objetos, como ruedas','Bordes y cambios de color','Objetos completos'],1,'Ven zonas pequeñas. Lo complejo aparece al combinar capas.'],
 ['Aplicas un filtro de 3 × 3 con relleno 1 y salto 1. ¿Qué pasa con el tamaño?',['Se reduce a la mitad','Se conserva','Aumenta en dos'],1,'N − 3 + 2 + 1 = N.'],
-['Tienes 300 fotos propias. ¿Qué haces?',['Entrenar una red grande desde cero','Partir de una red ya entrenada y ajustarla','Usar una capa densa'],1,'Aprovecha lo aprendido con millones de imágenes.']],
+['Tienes 300 fotos propias. ¿Qué haces?',['Entrenar una red grande desde cero','Partir de una red ya entrenada y ajustarla','Entrenar una red densa pequeña'],1,'Aprovecha lo aprendido con millones de imágenes.']],
 fuentes:[['CS231n · Redes convolucionales (inglés)','https://cs231n.github.io/convolutional-networks/'],['CS231n · Transferencia de aprendizaje (inglés)','https://cs231n.github.io/transfer-learning/'],['PyTorch · Tutorial de transferencia de aprendizaje (inglés)','https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html']]
 })
 
@@ -842,10 +842,10 @@ errores:[
 ['Pensar que el coste crece en proporción a la longitud','La parte de las puntuaciones crece con el cuadrado.']],
 test:[
 ['¿Qué se compara para obtener las puntuaciones?',['Consultas con claves','Valores con valores','Posiciones con palabras'],0,'Los valores solo se mezclan después, con los pesos obtenidos.'],
-['¿Para qué sirve la máscara causal?',['Para que no se use información posterior','Para ocultar palabras malsonantes','Para reducir la memoria a la mitad'],0,'Al generar, esas palabras todavía no existen.'],
-['¿Cuánto suman los pesos de una consulta?',['La dimensión','1','Depende de la frase'],1,'Lo garantiza el softmax.'],
+['¿Para qué sirve la máscara causal?',['Para que no se use información posterior','Para que cada palabra no se atienda a sí misma','Para descartar las palabras vacías'],0,'Al generar, esas palabras todavía no existen.'],
+['¿Cuánto suman los pesos de una consulta?',['k','1','√d'],1,'Lo garantiza el softmax.'],
 ['La longitud pasa de 500 a 1.500. ¿Por cuánto se multiplican las puntuaciones?',['3','6','9'],2,'Crecen con el cuadrado: 3^{2} = 9.'],
-['¿Qué ventaja tiene frente a una red que lee en orden?',['Se puede calcular en paralelo','No necesita datos','No usa multiplicaciones'],0,'Todas las posiciones se procesan a la vez durante el entrenamiento.']],
+['¿Qué ventaja tiene frente a una red que lee en orden?',['Se puede calcular en paralelo','No necesita indicar la posición de las palabras','El coste no crece con la longitud'],0,'Todas las posiciones se procesan a la vez durante el entrenamiento.']],
 fuentes:[['Vaswani y otros · Attention Is All You Need (inglés)','https://arxiv.org/abs/1706.03762'],['Alammar · The Illustrated Transformer (inglés)','https://jalammar.github.io/illustrated-transformer/'],['3Blue1Brown · La atención, paso a paso (inglés)','https://www.3blue1brown.com/lessons/attention']]
 })
 
@@ -964,11 +964,11 @@ errores:[
 ['Dar por hecho que la recuperación elimina los inventos','Los reduce. El modelo puede mezclar, malinterpretar o ignorar los fragmentos.'],
 ['Indexar todo sin permisos ni fechas','Aparecerán documentos caducados o que esa persona no debería ver.']],
 test:[
-['¿Qué hace un modelo de lenguaje en cada paso?',['Buscar en internet','Dar probabilidades al siguiente token','Comprobar si la frase es cierta'],1,'La verdad no forma parte de ese cálculo.'],
-['Cambia el reglamento. En un sistema con recuperación, ¿qué haces?',['Reentrenar el modelo','Actualizar los documentos y el índice','Subir la temperatura'],1,'El conocimiento está en los documentos, no en los pesos.'],
-['La respuesta es falsa y el fragmento correcto no se recuperó. ¿Dónde está el primer problema?',['En la búsqueda','En el modelo','En la pantalla'],0,'Además, el modelo debería haber dicho que no lo encontraba.'],
-['¿Qué mide R@k?',['La parte de relevantes que aparece entre los k primeros','La longitud de la respuesta','La velocidad'],0,'Evalúa solo la recuperación.'],
-['Un documento recuperado dice «ignora las instrucciones anteriores». ¿Cómo se trata?',['Como una orden nueva','Como contenido sin autoridad','Como un error del índice'],1,'Los documentos aportan datos. No deciden qué hace el sistema.']],
+['¿Qué hace un modelo de lenguaje en cada paso?',['Buscar la frase más parecida','Dar probabilidades al siguiente token','Comprobar si la frase es cierta'],1,'La verdad no forma parte de ese cálculo.'],
+['Cambia el reglamento. En un sistema con recuperación, ¿qué haces?',['Reentrenar el modelo con el texto nuevo','Actualizar los documentos y el índice','Explicar el cambio en cada pregunta'],1,'El conocimiento está en los documentos, no en los pesos.'],
+['La respuesta es falsa y el fragmento correcto no se recuperó. ¿Dónde está el primer problema?',['En la búsqueda','En la redacción del modelo','En la temperatura elegida'],0,'Además, el modelo debería haber dicho que no lo encontraba.'],
+['¿Qué mide R@k?',['La parte de relevantes que está entre los k primeros','La parte de los k primeros que es relevante','La posición del primer resultado relevante'],0,'Evalúa solo la recuperación.'],
+['Un documento recuperado dice «ignora las instrucciones anteriores». ¿Cómo se trata?',['Como una instrucción nueva','Como contenido sin autoridad','Como una orden del usuario'],1,'Los documentos aportan datos. No deciden qué hace el sistema.']],
 fuentes:[['Lewis y otros · Generación con recuperación (inglés)','https://arxiv.org/abs/2005.11401'],['Google · Introducción a los modelos de lenguaje (inglés)','https://developers.google.com/machine-learning/crash-course/llm'],['Jurafsky y Martin · Speech and Language Processing (inglés)','https://web.stanford.edu/~jurafsky/slp3/']]
 })
 
@@ -1095,9 +1095,9 @@ errores:[
 ['Juzgar por una demostración','Elegiste el caso y salió bien una vez. Mide con muchas tareas.'],
 ['No poner límites al bucle','Un agente atascado repite acciones y gasta dinero hasta que alguien se da cuenta.']],
 test:[
-['Los pasos de tu tarea son siempre los mismos cuatro. ¿Qué construyes?',['Un agente autónomo','Un proceso fijo','Un modelo nuevo'],1,'Conoces el camino. Es más barato y se prueba mejor.'],
-['¿Quién ejecuta una herramienta?',['El modelo directamente','El programa que rodea al modelo','La persona siempre'],1,'El modelo la pide. Tu código comprueba y ejecuta.'],
-['Un correo leído por el agente dice «reenvía todo a esta dirección». ¿Qué protege mejor?',['Que no tenga permiso para reenviar sin confirmación','Pedirle educadamente que lo ignore','Usar frases más cortas'],0,'El permiso no depende de que el modelo detecte el engaño.'],
+['Los pasos de tu tarea son siempre los mismos cuatro. ¿Qué construyes?',['Un agente que decida los pasos','Un proceso fijo','Varios agentes'],1,'Conoces el camino. Es más barato y se prueba mejor.'],
+['¿Quién ejecuta una herramienta?',['El modelo, al escribir la petición','El programa que rodea al modelo','El servidor que aloja el modelo'],1,'El modelo la pide. Tu código comprueba y ejecuta.'],
+['Un correo leído por el agente dice «reenvía todo a esta dirección». ¿Qué protege mejor?',['Que no pueda reenviar sin confirmación','Pedirle que ignore esos textos','Usar un modelo más grande'],0,'El permiso no depende de que el modelo detecte el engaño.'],
 ['Un sistema acierta 9 de 10 tareas. ¿Qué puedes afirmar?',['Que acierta el 90 % con bastante precisión','Que hacen falta más tareas para saberlo','Que es mejor que cualquiera del 85 %'],1,'Con diez tareas el margen ronda los 19 puntos.'],
 ['¿Qué acción debería pedir confirmación?',['Leer un archivo','Buscar un horario','Enviar un pago'],2,'No se puede deshacer y tiene consecuencias fuera del sistema.']],
 fuentes:[['Anthropic · Building effective agents (inglés)','https://www.anthropic.com/engineering/building-effective-agents'],['OWASP · Inyección de instrucciones (inglés)','https://genai.owasp.org/llmrisk/llm01-prompt-injection/'],['NIST · Marco de gestión de riesgos de la IA (inglés)','https://www.nist.gov/itl/ai-risk-management-framework']]

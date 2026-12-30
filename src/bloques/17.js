@@ -84,11 +84,11 @@ errores:[
 ['Usar adjetivos en los requisitos de calidad','«Seguro» y «escalable» no se comprueban. Pon una situación, una medida y un límite.'],
 ['Dar por entendido un término','Para el club, «inscrito» puede ser quien ha rellenado el formulario o quien ha pagado. Define las palabras del negocio.']],
 test:[
-['¿Cuál es un requisito comprobable?',['El sistema será intuitivo','El 90 % de los usuarios nuevos se inscribe sin ayuda en menos de 4 minutos','La interfaz será agradable'],1,'Se puede preparar una prueba con personas y decir si se cumple.'],
+['¿Cuál es un requisito comprobable?',['El sistema será muy intuitivo y dará una buena experiencia al inscribirse','El 90 % de los usuarios nuevos se inscribe sin ayuda en menos de 4 minutos','La interfaz será agradable en móviles y ordenadores'],1,'Se puede preparar una prueba con personas y decir si se cumple.'],
 ['¿Qué aporta el «para qué» de una historia de usuario?',['Permite proponer otra solución','Fija el lenguaje de programación','Sustituye a los criterios de aceptación'],0,'Conociendo el objetivo se puede encontrar un camino mejor.'],
-['¿Qué parte de un caso de uso descubre más trabajo oculto?',['El título','Las extensiones','El nombre del actor'],1,'Recogen qué pasa cuando un paso no sale bien.'],
-['«Debe responder en menos de 200 ms» es un requisito…',['funcional','de calidad','sin comprobar'],1,'Describe cómo de bien funciona. Falta añadir con qué carga y en qué porcentaje de casos.'],
-['¿Por qué se usa el percentil 95 y no la media?',['Porque es más fácil de calcular','Porque la media puede ocultar una parte de peticiones muy lentas','Porque siempre es menor'],1,'Unos pocos casos malos se diluyen en la media.']],
+['¿Qué parte de un caso de uso descubre más trabajo oculto?',['El paso principal','Las extensiones','La precondición'],1,'Recogen qué pasa cuando un paso no sale bien.'],
+['«Debe responder en menos de 200 ms» es un requisito…',['funcional','de calidad','de datos'],1,'Describe cómo de bien funciona. Falta añadir con qué carga y en qué porcentaje de casos.'],
+['¿Por qué se usa el percentil 95 y no la media?',['Porque es más fácil de calcular que la media','Porque la media puede ocultar muchas peticiones lentas','Porque descarta los valores raros'],1,'Unos pocos casos malos se diluyen en la media.']],
 fuentes:[['GOV.UK · Writing user stories (inglés)','https://www.gov.uk/service-manual/agile-delivery/writing-user-stories'],['Government Technology Blog · Creating better acceptance criteria (inglés)','https://technology.blog.gov.uk/2015/03/04/creating-better-acceptance-criteria-for-user-stories/'],['Caso de uso · Wikipedia','https://es.wikipedia.org/wiki/Caso_de_uso']]
 })
 ampliar('17.02',{
@@ -215,11 +215,11 @@ errores:[
 ['Resolver conflictos eligiendo siempre lo tuyo','Eliminas el cambio de otra persona sin leerlo. Entiende las dos versiones y ejecuta las pruebas.'],
 ['Creer que borrar un secreto lo elimina','Sigue en el historial. Cámbialo en el servicio que lo emitió.']],
 test:[
-['¿Qué es una rama en Git?',['Una copia de la carpeta','Un nombre que apunta a un commit','Un servidor'],1,'Por eso crear y borrar ramas es inmediato.'],
-['¿Cuándo hay un conflicto?',['Cuando los dos lados cambian la misma zona de forma distinta','Siempre que cambian el mismo archivo','Cuando las ramas tienen distinto número de commits'],0,'Si tocan zonas separadas del mismo archivo, la mezcla es automática.'],
+['¿Qué es una rama en Git?',['Una copia completa de los archivos del proyecto','Un nombre que apunta a un commit','Una lista con las diferencias entre dos versiones'],1,'Por eso crear y borrar ramas es inmediato.'],
+['¿Cuándo hay un conflicto?',['Cuando los dos lados cambian la misma zona de forma distinta','Cuando los dos lados cambian el mismo archivo','Cuando las ramas tienen distinto número de commits'],0,'Si tocan zonas separadas del mismo archivo, la mezcla es automática.'],
 ['Hay que anular un commit que todo el equipo ya tiene. ¿Qué usas?',['`git revert`','`git reset --hard`','`git rebase`'],0,'Añade un cambio contrario sin reescribir la historia común.'],
-['¿Qué riesgo tiene un `rebase` de commits compartidos?',['Crea identificadores nuevos y los demás conservan los antiguos','Borra el repositorio','Ninguno'],0,'Aparecen duplicados y fusiones confusas.'],
-['¿Qué hace más útil una revisión?',['Que el cambio sea pequeño y tenga un solo propósito','Que lo revisen diez personas','Que se revise el formato a mano'],0,'La atención baja mucho cuando hay cientos de líneas.']],
+['¿Qué riesgo tiene un `rebase` de commits compartidos?',['Crea commits nuevos y los demás conservan los antiguos','Borra en el servidor las ramas que salían de esos commits','Une los cambios de todos en un solo commit'],0,'Aparecen duplicados y fusiones confusas.'],
+['¿Qué hace más útil una revisión?',['Que el cambio sea pequeño y tenga un solo propósito','Que participe en ella todo el equipo','Que reúna todos los cambios de la semana'],0,'La atención baja mucho cuando hay cientos de líneas.']],
 fuentes:[['Pro Git · Procedimientos básicos para ramificar y fusionar','https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar'],['Pro Git · Reorganizar el trabajo realizado','https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Reorganizar-el-Trabajo-Realizado'],['Google · What to look for in a code review (inglés)','https://google.github.io/eng-practices/review/reviewer/looking-for.html']]
 })
 ampliar('17.03',{
@@ -356,10 +356,10 @@ errores:[
 ['Compartir una clase entre contextos por ahorrar','Dos equipos quedan atados a un modelo que no le va bien a ninguno.']],
 test:[
 ['¿Cómo se comparan dos objetos valor?',['Por su contenido','Por su identificador','Por su dirección de memoria'],0,'No tienen identidad propia. Si coinciden los datos, son lo mismo.'],
-['¿Qué es un invariante?',['Un valor que nunca cambia','Una regla que se cumple antes y después de cada operación','Una clase sin métodos'],1,'Por ejemplo, que los inscritos no superen el aforo.'],
-['¿Para qué sirve la raíz de un agregado?',['Para que todo cambio pase por un sitio que comprueba las reglas','Para ordenar los objetos','Para heredar de ella'],0,'Sin esa puerta única, cada parte del programa podría romper la regla.'],
-['«Producto» significa cosas distintas para ventas y almacén. ¿Qué haces?',['Una sola clase con todos los campos','Un modelo en cada contexto y una traducción','Prohibir la palabra'],1,'Cada modelo queda pequeño y cambia por sus propios motivos.'],
-['¿Qué caracteriza a un modelo anémico?',['Tiene datos, pero las reglas están fuera','Tiene pocas clases','No usa base de datos'],0,'Las reglas quedan repartidas y es fácil saltarse alguna.']],
+['¿Qué es un invariante?',['Un atributo que no cambia desde que se crea','Una regla que se cumple antes y después de cada operación','Una comprobación que se hace solo al guardar'],1,'Por ejemplo, que los inscritos no superen el aforo.'],
+['¿Para qué sirve la raíz de un agregado?',['Para que todo cambio pase por quien comprueba las reglas','Para que las demás clases hereden de ella sus atributos','Para guardar cada objeto por separado'],0,'Sin esa puerta única, cada parte del programa podría romper la regla.'],
+['«Producto» significa cosas distintas para ventas y almacén. ¿Qué haces?',['Una clase con los campos de los dos','Un modelo en cada contexto y una traducción','Una clase base de la que hereden'],1,'Cada modelo queda pequeño y cambia por sus propios motivos.'],
+['¿Qué caracteriza a un modelo anémico?',['Tiene datos, pero las reglas están fuera','Tiene reglas, pero le faltan datos','Tiene demasiadas clases pequeñas'],0,'Las reglas quedan repartidas y es fácil saltarse alguna.']],
 fuentes:[['Martin Fowler · Bounded Context (inglés)','https://martinfowler.com/bliki/BoundedContext.html'],['Martin Fowler · Value Object (inglés)','https://martinfowler.com/bliki/ValueObject.html'],['Diseño guiado por el dominio · Wikipedia','https://es.wikipedia.org/wiki/Dise%C3%B1o_guiado_por_el_dominio']]
 })
 ampliar('17.04',{
@@ -503,11 +503,11 @@ errores:[
 ['Heredar para reutilizar tres líneas','Heredas también las promesas. Si no puedes cumplirlas, usa composición.'],
 ['Generalizar por si acaso','Un punto de ampliación en el sitio equivocado estorba más que un `if`. Espera a ver cómo cambia de verdad.']],
 test:[
-['¿Cuándo tiene una clase demasiadas responsabilidades?',['Cuando la modifican por motivos sin relación entre sí','Cuando pasa de 50 líneas','Cuando tiene más de un método'],0,'El tamaño puede ser una señal, pero lo que cuenta es quién pide los cambios.'],
+['¿Cuándo tiene una clase demasiadas responsabilidades?',['Cuando la modifican por motivos sin relación entre sí','Cuando pasa de 200 líneas o de diez métodos','Cuando la usan muchas partes del programa'],0,'El tamaño puede ser una señal, pero lo que cuenta es quién pide los cambios.'],
 ['Una derivada lanza un error donde la base no lo hacía. ¿Qué principio falla?',['Abierto-cerrado','Sustitución de Liskov','Segregación de interfaces'],1,'El código que usaba la base puede dejar de funcionar.'],
-['En la inversión de dependencias, ¿a quién pertenece la interfaz?',['A las reglas del negocio','A la base de datos','A la biblioteca de pruebas'],0,'Las reglas dicen qué necesitan y el detalle se adapta.'],
-['Una función solo lee, pero recibe un objeto con veinte operaciones. ¿Qué propone la I?',['Darle un tipo pequeño con lo que usa','Añadirle las que faltan','Heredar de ese objeto'],0,'Se reduce lo que hay que conocer y lo que hay que imitar en una prueba.'],
-['Tienes un `if` con dos casos estables desde hace años. ¿Qué haces?',['Convertirlo en una jerarquía de clases','Dejarlo como está','Moverlo a una base de datos'],1,'La indirección no aporta nada si no hay variación.']],
+['En la inversión de dependencias, ¿a quién pertenece la interfaz?',['A las reglas del negocio','Al adaptador de la base de datos','A la biblioteca externa'],0,'Las reglas dicen qué necesitan y el detalle se adapta.'],
+['Una función solo lee, pero recibe un objeto con veinte operaciones. ¿Qué propone la I?',['Darle un tipo pequeño con lo que usa','Dividir la función en veinte, una por operación','Hacer que herede de ese objeto'],0,'Se reduce lo que hay que conocer y lo que hay que imitar en una prueba.'],
+['Tienes un `if` con dos casos estables desde hace años. ¿Qué haces?',['Convertirlo en varias clases','Dejarlo como está','Aplicar el patrón estrategia'],1,'La indirección no aporta nada si no hay variación.']],
 fuentes:[['Martin Fowler · DIP in the Wild (inglés)','https://martinfowler.com/articles/dipInTheWild.html'],['SOLID · Wikipedia','https://es.wikipedia.org/wiki/SOLID'],['Principio de sustitución de Liskov · Wikipedia','https://es.wikipedia.org/wiki/Principio_de_sustituci%C3%B3n_de_Liskov']]
 })
 ampliar('17.05',{
@@ -641,8 +641,8 @@ errores:[
 test:[
 ['Una API devuelve datos con otros nombres y unidades. ¿Qué aplicas?',['Observador','Adaptador','Estrategia'],1,'Se traduce en un único lugar y el resto del código no se entera.'],
 ['¿Qué patrón hay detrás de `sorted(xs, key=f)`?',['Estrategia','Fachada','Instancia única'],0,'El criterio de ordenación se elige desde fuera.'],
-['¿Qué desventaja tiene un observador?',['Al leer el emisor no se ve qué ocurrirá','Solo admite un suscriptor','Obliga a usar herencia'],0,'Se gana independencia y se pierde visibilidad del flujo.'],
-['¿Por qué se pueden encadenar decoradores?',['Porque devuelven algo con la misma firma','Porque son rápidos','Porque no tienen estado'],0,'Quien llama no distingue la función original de la decorada.'],
+['¿Qué desventaja tiene un observador?',['Al leer el emisor no se ve qué ocurrirá','Hay que conocer la clase del suscriptor','Solo admite un suscriptor por suceso'],0,'Se gana independencia y se pierde visibilidad del flujo.'],
+['¿Por qué se pueden encadenar decoradores?',['Porque devuelven algo con la misma firma','Porque modifican la función original','Porque el orden no importa nunca'],0,'Quien llama no distingue la función original de la decorada.'],
 ['Dos páginas usan el mismo formato de fecha. ¿Qué necesitas?',['Una fábrica abstracta','Una función','Un observador'],1,'Una función compartida elimina la duplicación sin más piezas.']],
 fuentes:[['Refactoring Guru · Sumérgete en los patrones de diseño, muestra gratuita (PDF)','https://refactoring.guru/files/design-patterns-es-demo.pdf'],['freeCodeCamp · 4 patrones de diseño que deberías saber para desarrollo web','https://www.freecodecamp.org/espanol/news/4-patrones-de-diseno-que-deberias-saber-para-desarrollo-web-observador-singleton-estrategia-y-decorador/'],['Patrón de diseño · Wikipedia','https://es.wikipedia.org/wiki/Patr%C3%B3n_de_dise%C3%B1o']]
 })
@@ -739,11 +739,11 @@ errores:[
 ['Pensar que las capas garantizan orden','Si un cambio pequeño atraviesa siempre las cuatro, la división no sigue los motivos de cambio.'],
 ['Eliminar duplicación entre módulos a cualquier precio','Dos funciones iguales por casualidad pueden evolucionar por separado. Unirlas crea una dependencia.']],
 test:[
-['¿Qué combinación se busca?',['Alta cohesión y bajo acoplamiento','Baja cohesión y alto acoplamiento','Bajo todo'],0,'Lo relacionado, junto. Entre módulos, el mínimo conocimiento.'],
-['Dos módulos dependen el uno del otro. ¿Qué solución es razonable?',['Que uno publique un suceso y no conozca al otro','Copiar todo el código','Ignorarlo si compila'],0,'Invierte una de las flechas y desaparece el ciclo.'],
-['En la arquitectura hexagonal, ¿de qué dependen las reglas?',['De la base de datos','De puertos definidos por ellas mismas','Del marco web'],1,'Los detalles se adaptan a esos puertos.'],
-['¿Qué coste añade pasar una llamada interna a la red?',['Latencia y nuevos modos de fallo','Ninguno','Solo más memoria'],0,'La otra parte puede tardar, no responder o responder dos veces.'],
-['Un equipo de tres personas empieza un producto. ¿Qué arquitectura es prudente?',['Quince microservicios','Un monolito con módulos claros','Un archivo único'],1,'Permite descubrir las fronteras antes de fijarlas en la red.']],
+['¿Qué combinación se busca?',['Alta cohesión y bajo acoplamiento','Baja cohesión y alto acoplamiento','Alta cohesión y alto acoplamiento'],0,'Lo relacionado, junto. Entre módulos, el mínimo conocimiento.'],
+['Dos módulos dependen el uno del otro. ¿Qué solución es razonable?',['Que uno publique un suceso y no conozca al otro','Que cada uno importe al otro más tarde','Que compartan una variable global'],0,'Invierte una de las flechas y desaparece el ciclo.'],
+['En la arquitectura hexagonal, ¿de qué dependen las reglas?',['De los adaptadores del exterior','De puertos definidos por ellas mismas','Del marco web que recibe la petición'],1,'Los detalles se adaptan a esos puertos.'],
+['¿Qué coste añade pasar una llamada interna a la red?',['Latencia y nuevos modos de fallo','Solo el tiempo de leer el JSON','Solo más memoria por llamada'],0,'La otra parte puede tardar, no responder o responder dos veces.'],
+['Un equipo de tres personas empieza un producto. ¿Qué arquitectura es prudente?',['Un microservicio por cada entidad del dominio','Un monolito con módulos claros','Un servicio por cada persona del equipo'],1,'Permite descubrir las fronteras antes de fijarlas en la red.']],
 fuentes:[['Martin Fowler · Monolith First (inglés)','https://martinfowler.com/bliki/MonolithFirst.html'],['Architectural Decision Records (inglés)','https://adr.github.io/'],['Acoplamiento · Wikipedia','https://es.wikipedia.org/wiki/Acoplamiento_(inform%C3%A1tica)'],['Cohesión · Wikipedia','https://es.wikipedia.org/wiki/Cohesi%C3%B3n_(inform%C3%A1tica)']]
 })
 ampliar('17.07',{
@@ -844,10 +844,10 @@ errores:[
 ['Perseguir el 100 % de cobertura','Lleva a pruebas que ejecutan sin comprobar. Prioriza lo que haría daño si fallara.']],
 test:[
 ['Una regla cambia a los 18. ¿Qué dos valores son imprescindibles?',['10 y 40','17 y 18','18 y 65'],1,'Son los que distinguen `<` de `<=`.'],
-['¿Qué demuestra una cobertura del 100 %?',['Que no hay errores','Que todas las líneas se han ejecutado','Que todos los casos están comprobados'],1,'No dice si alguien ha comprobado el resultado.'],
+['¿Qué demuestra una cobertura del 100 %?',['Que el programa no tiene errores','Que todas las líneas se han ejecutado','Que todos los casos están comprobados'],1,'No dice si alguien ha comprobado el resultado.'],
 ['Una función usa la fecha de hoy. ¿Cómo la pruebas?',['Pasándole la fecha como argumento','Ejecutando la prueba solo ese día','Cambiando el reloj del ordenador'],0,'Al recibirla, la prueba elige el día que necesita.'],
-['¿Qué es un falso (fake)?',['Una versión simplificada que funciona','Una prueba que siempre pasa','Un mutante'],0,'Por ejemplo, un almacén en memoria en lugar de una base de datos.'],
-['Vas a corregir un fallo. ¿Qué haces primero?',['Una prueba que lo reproduzca y falle','Subir la cobertura','Borrar la prueba antigua'],0,'Así confirmas que has entendido el fallo y que el arreglo funciona.']],
+['¿Qué es un falso (fake)?',['Una versión simplificada que funciona','Un objeto que solo anota llamadas','Una prueba que pasa aunque el código esté mal'],0,'Por ejemplo, un almacén en memoria en lugar de una base de datos.'],
+['Vas a corregir un fallo. ¿Qué haces primero?',['Una prueba que lo reproduzca y falle','Corregirlo y después escribir la prueba','Subir la cobertura del archivo donde aparece'],0,'Así confirmas que has entendido el fallo y que el arreglo funciona.']],
 fuentes:[['pytest · Fixtures (inglés)','https://docs.pytest.org/en/stable/how-to/fixtures.html'],['Martin Fowler · Mocks Aren\'t Stubs (inglés)','https://martinfowler.com/articles/mocksArentStubs.html'],['Mike Bland · Unit Testing Culture, dos fallos célebres que una prueba habría visto (inglés)','https://martinfowler.com/articles/testing-culture.html']]
 })
 ampliar('17.08',{
@@ -972,10 +972,10 @@ errores:[
 ['Esperar un tiempo fijo','Es corto en un servidor cargado y largo en todos los demás casos. Espera a una condición con un límite.'],
 ['Reintentar hasta que salga verde','Oculta fallos reales que dependen del momento. Mide cuáles son inestables y arréglalas.']],
 test:[
-['¿Qué detecta una prueba de integración que no ve una unitaria?',['Suposiciones distintas entre dos piezas','Un error de cálculo interno','Una falta de ortografía'],0,'Los tipos, los formatos y las consultas reales aparecen al unirlas.'],
-['¿Por qué se tienen pocas pruebas de extremo a extremo?',['Porque no sirven','Porque son lentas, frágiles y localizan mal el fallo','Porque necesitan cobertura'],1,'Se reservan para los recorridos más importantes.'],
-['El código que pruebas hace sus propios `COMMIT`. ¿Cómo limpias?',['Con un `ROLLBACK` al final','Vaciando las tablas antes de cada prueba','No hace falta'],1,'Lo que ya se ha confirmado no se deshace.'],
-['En una prueba de contrato, el proveedor añade un campo. ¿Qué pasa?',['Sigue siendo compatible','Se rompe','Hay que cambiar el consumidor'],0,'Solo se comprueba lo que el consumidor ha dicho que usa.'],
+['¿Qué detecta una prueba de integración que no ve una unitaria?',['Suposiciones distintas entre dos piezas','Errores de cálculo dentro de una función','Líneas de código que no se ejecutan nunca'],0,'Los tipos, los formatos y las consultas reales aparecen al unirlas.'],
+['¿Por qué se tienen pocas pruebas de extremo a extremo?',['Porque solo prueban una función cada vez','Porque son lentas, frágiles y localizan mal el fallo','Porque usan dobles en lugar del sistema'],1,'Se reservan para los recorridos más importantes.'],
+['El código que pruebas hace sus propios `COMMIT`. ¿Cómo limpias?',['Con un `ROLLBACK` al terminar cada una','Vaciando las tablas antes de cada prueba','Cerrando la conexión sin confirmar'],1,'Lo que ya se ha confirmado no se deshace.'],
+['En una prueba de contrato, el proveedor añade un campo. ¿Qué pasa?',['Sigue siendo compatible','Falla hasta que el consumidor lo use','Hay que publicar otra versión de la API'],0,'Solo se comprueba lo que el consumidor ha dicho que usa.'],
 ['Una prueba falla a veces. ¿Qué es lo peor que puedes hacer?',['Investigar el orden y el reloj','Acostumbrarte a ignorarla','Apartarla con una nota y un responsable'],1,'Se deja de prestar atención también a los fallos de verdad.']],
 fuentes:[['Testcontainers · Primeros pasos con Python (inglés)','https://testcontainers.com/guides/getting-started-with-testcontainers-for-python/'],['pytest · Fixtures (inglés)','https://docs.pytest.org/en/stable/how-to/fixtures.html'],['Prueba de integración · Wikipedia','https://es.wikipedia.org/wiki/Prueba_de_integraci%C3%B3n']]
 })
@@ -1136,11 +1136,11 @@ errores:[
 ['Arreglar los errores que encuentras por el camino','Cambias el comportamiento sin que nadie lo haya pedido ni revisado. Anótalos.'],
 ['Reescribirlo todo','El código antiguo contiene años de casos raros resueltos. La reescritura tiene que volver a descubrirlos.']],
 test:[
-['¿Qué debe conservar una refactorización?',['El comportamiento observable','El número de líneas','Los nombres de las variables'],0,'Lo que se ve desde fuera no cambia. Todo lo demás puede cambiar.'],
-['Vas a ordenar un código sin pruebas. ¿Qué haces primero?',['Guardar sus resultados actuales como referencia','Reescribirlo','Corregir los errores que veas'],0,'Las pruebas de caracterización avisan si algo cambia sin querer.'],
-['¿Qué arregla una cláusula de guarda?',['El anidamiento del caso normal','La lentitud','La duplicación entre archivos'],0,'Los casos especiales salen al principio y el cuerpo queda sin sangrar.'],
-['¿Dónde compensa más refactorizar?',['En el código más antiguo','En el código complejo que cambia a menudo','En el que tiene más comentarios'],1,'El ahorro se repite en cada cambio.'],
-['Hay que sustituir una biblioteca usada en 80 sitios. ¿Qué camino es más seguro?',['Una rama de dos meses','Una capa intermedia y mover las llamadas poco a poco','Cambiar los 80 en una noche'],1,'El programa sigue publicable durante todo el proceso.']],
+['¿Qué debe conservar una refactorización?',['El comportamiento observable','El nombre de las funciones internas','Los nombres de las variables'],0,'Lo que se ve desde fuera no cambia. Todo lo demás puede cambiar.'],
+['Vas a ordenar un código sin pruebas. ¿Qué haces primero?',['Guardar sus resultados actuales como referencia','Corregir los errores mientras lo ordenas','Dividirlo en funciones pequeñas'],0,'Las pruebas de caracterización avisan si algo cambia sin querer.'],
+['¿Qué arregla una cláusula de guarda?',['El anidamiento del caso normal','La repetición de código en varios archivos','La lentitud de los bucles'],0,'Los casos especiales salen al principio y el cuerpo queda sin sangrar.'],
+['¿Dónde compensa más refactorizar?',['En el código más antiguo, aunque nadie lo toque','En el código complejo que cambia a menudo','En el código que tiene menos comentarios'],1,'El ahorro se repite en cada cambio.'],
+['Hay que sustituir una biblioteca usada en 80 sitios. ¿Qué camino es más seguro?',['Una rama aparte durante dos meses y una única fusión al final','Una capa intermedia y mover las llamadas poco a poco','Cambiar los 80 sitios en un solo commit'],1,'El programa sigue publicable durante todo el proceso.']],
 fuentes:[['Martin Fowler · Definition of Refactoring (inglés)','https://martinfowler.com/bliki/DefinitionOfRefactoring.html'],['Martin Fowler · Branch by Abstraction (inglés)','https://martinfowler.com/bliki/BranchByAbstraction.html'],['Refactorización · Wikipedia','https://es.wikipedia.org/wiki/Refactorizaci%C3%B3n']]
 })
 ampliar('17.10',{
@@ -1230,10 +1230,10 @@ errores:[
 ['Empezar todo para que avance','Con más tareas abiertas, cada una tarda más. Limita las abiertas.'],
 ['Escribir documentación que nadie mantiene','Elige pocos documentos, ponlos junto al código y borra lo que ya no sea cierto.']],
 test:[
-['¿Qué división entrega valor antes?',['Primero toda la base de datos','Una porción fina que alguien ya puede usar','Primero todas las pantallas'],1,'Se obtiene uso real y opinión desde la primera entrega.'],
+['¿Qué división entrega valor antes?',['Primero toda la base de datos','Una porción fina que alguien ya puede usar','Todas las pantallas con datos inventados'],1,'Se obtiene uso real y opinión desde la primera entrega.'],
 ['Se terminan 5 tareas por semana y hay 20 abiertas. ¿Cuánto tarda de media cada una?',['4 semanas','5 semanas','1 semana'],0,'Por la ley de Little, 20 / 5.'],
-['¿Por qué es arriesgado prometer la fecha que sale con la media?',['Porque se incumple en muchos de los casos','Porque la media no se puede calcular','Porque siempre sobra tiempo'],0,'La variación importa. Un percentil 85 deja margen.'],
-['¿Qué contiene un ADR?',['El contexto, la decisión y sus consecuencias','La lista de tareas de la semana','El manual de usuario'],0,'Sirve para saber por qué se eligió algo cuando ya nadie lo recuerda.'],
-['¿Qué diferencia a Kanban de Scrum?',['Kanban limita el trabajo en curso y no exige ciclos fijos','Kanban no mide nada','Scrum prohíbe cambiar prioridades'],0,'Scrum organiza el trabajo en sprints de duración fija.']],
+['¿Por qué es arriesgado prometer la fecha que sale con la media?',['Porque se incumple en muchos de los casos','Porque la media siempre da una fecha demasiado lejana','Porque hacen falta años de datos'],0,'La variación importa. Un percentil 85 deja margen.'],
+['¿Qué contiene un ADR?',['El contexto, la decisión y sus consecuencias','El diseño detallado de cada clase y sus métodos','Las tareas pendientes y quién las hace'],0,'Sirve para saber por qué se eligió algo cuando ya nadie lo recuerda.'],
+['¿Qué diferencia a Kanban de Scrum?',['Limita el trabajo en curso y no exige ciclos fijos','Organiza el trabajo en sprints','No mide el tiempo de las tareas'],0,'Scrum organiza el trabajo en sprints de duración fija.']],
 fuentes:[['La Guía de Scrum 2020 en español (PDF)','https://www.Scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-European.pdf'],['Manifiesto ágil · Wikipedia','https://es.wikipedia.org/wiki/Manifiesto_%C3%A1gil'],['Plantillas de registros de decisiones (inglés)','https://adr.github.io/adr-templates/']]
 })

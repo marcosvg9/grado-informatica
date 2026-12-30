@@ -101,11 +101,11 @@ errores:[
 ['Abrir y guardar un CSV en una hoja de cálculo sin mirar','El programa puede cambiar fechas, quitar ceros o redondear identificadores largos.'],
 ['Elegir Parquet para editar registro a registro','Cambiar una fila obliga a reescribir. Para eso está una base de datos.']],
 test:[
-['¿Cómo se escribe en CSV un campo que contiene una coma?',['Entre comillas dobles','Con una barra invertida delante','No se puede'],0,'Las comillas indican que la coma forma parte del valor.'],
-['¿Qué consulta aprovecha mejor un formato por columnas?',['Recuperar un registro completo','Calcular la media de una columna de muchas','Modificar un teléfono'],1,'Solo lee los bytes de esa columna.'],
-['¿Para qué guarda Parquet el mínimo y el máximo de cada trozo?',['Para saltarse trozos que no pueden cumplir el filtro','Para detectar errores de disco','Para ordenar las filas'],0,'Si el máximo es menor que lo buscado, no hace falta leerlo.'],
-['Un código postal aparece como 8001. ¿Qué ha pasado?',['Se leyó como número','El archivo está cifrado','Falta una fila'],0,'Al convertirlo en número se pierde el cero inicial.'],
-['¿Qué ayuda a comprimir por repeticiones?',['Ordenar por esa columna','Mezclar las filas','Añadir columnas'],0,'Agrupa los valores iguales y alarga las rachas.']],
+['¿Cómo se escribe en CSV un campo que contiene una coma?',['Entre comillas dobles','Con una barra invertida delante','Con un espacio antes de la coma'],0,'Las comillas indican que la coma forma parte del valor.'],
+['¿Qué consulta aprovecha mejor un formato por columnas?',['Recuperar un registro con todos sus campos','Calcular la media de una columna de muchas','Modificar el teléfono de una persona'],1,'Solo lee los bytes de esa columna.'],
+['¿Para qué guarda Parquet el mínimo y el máximo de cada trozo?',['Para saltarse trozos que no pueden cumplir el filtro','Para reconstruir los valores que se hayan dañado en el disco','Para rellenar los huecos de la columna'],0,'Si el máximo es menor que lo buscado, no hace falta leerlo.'],
+['Un código postal aparece como 8001. ¿Qué ha pasado?',['Se leyó como número','Se redondeó al guardar','Se leyó con otra codificación'],0,'Al convertirlo en número se pierde el cero inicial.'],
+['¿Qué ayuda a comprimir por repeticiones?',['Ordenar por esa columna','Mezclar las filas al azar','Dividir cada columna en dos'],0,'Agrupa los valores iguales y alarga las rachas.']],
 fuentes:[['RFC 4180 · Formato CSV (inglés)','https://www.rfc-editor.org/rfc/rfc4180'],['Apache Parquet · Formato de archivo (inglés)','https://parquet.apache.org/docs/file-format/'],['Apache Parquet · Conceptos (inglés)','https://parquet.apache.org/docs/concepts/']]
 })
 
@@ -215,10 +215,10 @@ errores:[
 ['Reintentar sin espera','Agravas la saturación que causó el fallo y puedes acabar bloqueado.'],
 ['Dar por buena una descarga parcial','El programa debe fallar de forma visible si no llega al final. Un conjunto incompleto lleva a conclusiones falsas.']],
 test:[
-['Recibes un 429 con Retry-After: 30. ¿Qué haces?',['Reintentar enseguida','Esperar 30 segundos y reintentar','Abandonar la descarga'],1,'El servidor te dice cuándo volver.'],
-['¿Qué ventaja tiene un cursor frente al número de página?',['Las altas y bajas no desplazan los resultados','Las respuestas ocupan menos','Permite saltar a cualquier página'],0,'Pide lo que sigue a un registro concreto. A cambio, no se puede saltar a la página 50.'],
-['¿Por qué añadir azar a la espera?',['Para que muchos clientes no reintenten a la vez','Para acertar antes','Para ocultar el programa'],0,'Reparte las peticiones en el tiempo.'],
-['¿Qué guardas primero?',['La tabla limpia','La respuesta tal como llegó','Solo los errores'],1,'Permite repetir la limpieza sin descargar de nuevo.'],
+['Recibes un 429 con Retry-After: 30. ¿Qué haces?',['Reintentar enseguida con otra petición igual','Esperar 30 segundos y reintentar','Dividir la petición en 30 más pequeñas'],1,'El servidor te dice cuándo volver.'],
+['¿Qué ventaja tiene un cursor frente al número de página?',['Las altas y bajas no desplazan los resultados','Permite saltar a cualquier página','El servidor no tiene que ordenar nada'],0,'Pide lo que sigue a un registro concreto. A cambio, no se puede saltar a la página 50.'],
+['¿Por qué añadir azar a la espera?',['Para que muchos clientes no reintenten a la vez','Para que cada cliente espere menos','Para que el servidor no los cuente'],0,'Reparte las peticiones en el tiempo.'],
+['¿Qué guardas primero?',['La tabla ya limpia y con tipos','La respuesta tal como llegó','Los registros sin errores'],1,'Permite repetir la limpieza sin descargar de nuevo.'],
 ['¿Cuál de estos errores tiene sentido reintentar?',['404','401','503'],2,'Es un fallo temporal del servidor. Los otros dependen de tu petición.']],
 fuentes:[['MDN · 429 Too Many Requests (inglés)','https://developer.mozilla.org/docs/Web/HTTP/Reference/Status/429'],['AWS · Reintentos, tiempos límite y variación aleatoria (inglés)','https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter'],['Requests · Guía rápida (inglés)','https://requests.readthedocs.io/en/latest/user/quickstart/']]
 })
@@ -328,11 +328,11 @@ errores:[
 ['Unir sin comprobar la clave','Una clave repetida multiplica filas y las sumas crecen sin ningún error.'],
 ['Corregir a mano en la hoja original','No queda rastro de qué se cambió y no se puede repetir.']],
 test:[
-['La columna tiempo aparece como texto. ¿Qué sospechas?',['Hay valores que no son numéricos','Hay demasiadas filas','El archivo está comprimido'],0,'Basta un «abandono» para que toda la columna se lea como texto.'],
-['Faltan tiempos sobre todo de quienes abandonaron. ¿Qué pasa si eliminas esas filas?',['Nada, son pocos','La media representa solo a quienes terminaron','La media sube'],1,'El resultado es válido para ese grupo y hay que decirlo.'],
-['¿Qué comprueba `validate="many_to_one"` en una unión?',['Que la clave no se repite en la tabla de la derecha','Que no hay huecos','Que las tablas tienen las mismas filas'],0,'Así ninguna fila de la izquierda se multiplica.'],
-['Una edad vale 999. ¿Qué haces primero?',['Sustituirla por la media','Averiguar si es un código de «no se sabe»','Borrar la columna'],1,'Muchos sistemas usan valores imposibles como marca. La documentación lo aclara.'],
-['¿Por qué conservar el archivo original?',['Para poder repetir la limpieza con otro criterio','Porque ocupa menos','Porque pandas lo exige'],0,'Las decisiones cambian y sin el original no hay vuelta atrás.']],
+['La columna tiempo aparece como texto. ¿Qué sospechas?',['Hay valores que no son numéricos','Tiene demasiados decimales','Hay números negativos'],0,'Basta un «abandono» para que toda la columna se lea como texto.'],
+['Faltan tiempos sobre todo de quienes abandonaron. ¿Qué pasa si eliminas esas filas?',['Nada, porque la media se calcula sin huecos','La media representa solo a quienes terminaron','La media sale más alta que la real'],1,'El resultado es válido para ese grupo y hay que decirlo.'],
+['¿Qué comprueba `validate="many_to_one"` en una unión?',['Que la clave no se repite en la tabla derecha','Que todas las filas de la izquierda encuentran pareja','Que las dos tablas tienen el mismo número de filas'],0,'Así ninguna fila de la izquierda se multiplica.'],
+['Una edad vale 999. ¿Qué haces primero?',['Sustituirla por la edad media','Averiguar si es un código de «no se sabe»','Borrar la fila completa del corredor'],1,'Muchos sistemas usan valores imposibles como marca. La documentación lo aclara.'],
+['¿Por qué conservar el archivo original?',['Para poder repetir la limpieza con otro criterio','Para que pandas compare los tipos','Para que la próxima limpieza tarde menos'],0,'Las decisiones cambian y sin el original no hay vuelta atrás.']],
 fuentes:[['pandas · Datos ausentes (inglés)','https://pandas.pydata.org/docs/user_guide/missing_data.html'],['pandas · Novedades de la versión 3.0 (inglés)','https://pandas.pydata.org/docs/whatsnew/v3.0.0.html'],['pandas · Unir tablas (inglés)','https://pandas.pydata.org/docs/user_guide/merging.html'],['Wickham · Tidy Data (inglés)','https://vita.had.co.nz/papers/tidy-data.html']]
 })
 
@@ -445,11 +445,11 @@ errores:[
 ['Comparar totales de grupos con composición distinta','Otra variable puede invertir el resultado. Separa por ella.'],
 ['Presentar como prueba lo que encontraste explorando','Los mismos datos no sirven para generar la idea y confirmarla.']],
 test:[
-['¿Qué enseña el cuarteto de Anscombe?',['Que conjuntos muy distintos pueden tener el mismo resumen','Que la correlación siempre engaña','Que hacen falta más de once datos'],0,'Los números coinciden y las formas no. Por eso se dibuja.'],
-['Un corredor de 9 horas entra en la lista. ¿Qué medida cambia menos?',['La media','La mediana','El máximo'],1,'Depende del orden y no de lo lejos que esté el extremo.'],
-['El histograma muestra dos montes separados. ¿Qué es lo primero que miras?',['Si hay dos grupos mezclados','Si falta una coma','Si la media es entera'],0,'Suele indicar poblaciones distintas, como dos pruebas en el mismo archivo.'],
-['En cada distancia gana A y en el total gana B. ¿A qué se debe?',['A un error de cálculo seguro','Al reparto distinto de corredores por distancia','A que hay pocos clubes'],1,'Los totales dan más peso a la distancia donde cada club tiene más gente.'],
-['Encuentras una relación llamativa tras mirar treinta. ¿Qué conviene hacer?',['Publicarla como demostrada','Comprobarla con datos nuevos','Descartarla'],1,'Puede ser azar. Unos datos que no usaste para encontrarla lo aclaran.']],
+['¿Qué enseña el cuarteto de Anscombe?',['Que datos muy distintos pueden tener igual resumen','Que igual media supone igual forma','Que la correlación necesita más de once datos'],0,'Los números coinciden y las formas no. Por eso se dibuja.'],
+['Un corredor de 9 horas entra en la lista. ¿Qué medida cambia menos?',['La media','La mediana','El rango'],1,'Depende del orden y no de lo lejos que esté el extremo.'],
+['El histograma muestra dos montes separados. ¿Qué es lo primero que miras?',['Si hay dos grupos mezclados','Si sobra uno de los dos','Si la media cae en el centro'],0,'Suele indicar poblaciones distintas, como dos pruebas en el mismo archivo.'],
+['En cada distancia gana A y en el total gana B. ¿A qué se debe?',['A un error, porque no puede ocurrir','Al reparto distinto de corredores por distancia','A que B tiene corredores más rápidos'],1,'Los totales dan más peso a la distancia donde cada club tiene más gente.'],
+['Encuentras una relación llamativa tras mirar treinta. ¿Qué conviene hacer?',['Publicarla con su gráfico y su correlación','Comprobarla con datos nuevos','Buscar otras treinta para compararla'],1,'Puede ser azar. Unos datos que no usaste para encontrarla lo aclaran.']],
 fuentes:[['NIST · Análisis exploratorio de datos (inglés)','https://www.itl.nist.gov/div898/handbook/eda/eda.htm'],['Wikipedia · Cuarteto de Anscombe (inglés)','https://en.wikipedia.org/wiki/Anscombe%27s_quartet'],['Wikipedia · Paradoja de Simpson','https://es.wikipedia.org/wiki/Paradoja_de_Simpson']]
 })
 
@@ -536,11 +536,11 @@ errores:[
 ['Un arcoíris para una cantidad','El orden de los tonos no es evidente y crea fronteras que no existen. Usa claridad.'],
 ['Efectos en tres dimensiones','La perspectiva cambia los tamaños aparentes y no añade ningún dato.']],
 test:[
-['¿Qué gráfico eliges para el tiempo medio de los últimos 15 años?',['Líneas','Pastel','Dispersión de colores'],0,'Hay un orden temporal y lo que interesa es la evolución.'],
+['¿Qué gráfico eliges para el tiempo medio de los últimos 15 años?',['Líneas','Sectores','Dispersión'],0,'Hay un orden temporal y lo que interesa es la evolución.'],
 ['¿En qué gráfico es obligatorio que el eje empiece en cero?',['Líneas','Barras','Dispersión'],1,'La barra se lee por su longitud.'],
-['¿Cómo representas de menor a mayor una densidad en un mapa?',['Un tono de claro a oscuro','Un color distinto para cada zona','Rojo y verde'],0,'La claridad tiene un orden que se entiende sin mirar la leyenda.'],
-['El radio de cada círculo es proporcional al valor. ¿Qué ocurre?',['Es correcto','Los valores grandes parecen mayores de lo que son','Los valores grandes parecen menores'],1,'Se percibe el área, que crece con el cuadrado del radio.'],
-['¿Qué título ayuda más?',['Inscritos por club y año','El club Sur duplica sus inscritos en tres años','Gráfico 4'],1,'Dice qué tiene que ver el lector. Los datos permiten comprobarlo.']],
+['¿Cómo representas de menor a mayor una densidad en un mapa?',['Un tono de claro a oscuro','Un color distinto para cada zona','Rojo para lo bajo y verde para lo alto'],0,'La claridad tiene un orden que se entiende sin mirar la leyenda.'],
+['El radio de cada círculo es proporcional al valor. ¿Qué ocurre?',['Las diferencias se ven tal como son','Los valores grandes parecen mayores de lo que son','Los valores grandes parecen menores'],1,'Se percibe el área, que crece con el cuadrado del radio.'],
+['¿Qué título ayuda más?',['Inscritos por club y año de la federación','El club Sur duplica sus inscritos en tres años','Evolución de los inscritos'],1,'Dice qué tiene que ver el lector. Los datos permiten comprobarlo.']],
 fuentes:[['Wilke · Fundamentals of Data Visualization (inglés)','https://clauswilke.com/dataviz/'],['Wilke · El principio de la tinta proporcional (inglés)','https://clauswilke.com/dataviz/proportional-ink.html'],['W3C · Imágenes complejas y texto alternativo (inglés)','https://www.w3.org/WAI/tutorials/images/complex/']]
 })
 
@@ -643,11 +643,11 @@ errores:[
 ['Confundir estacionalidad con tendencia','Comparar diciembre con noviembre dice poco si diciembre siempre baja. Compara con el mismo mes del año anterior.'],
 ['No enseñar una referencia','Un error del 8 % no es bueno ni malo hasta que sabes cuánto comete la regla más simple.']],
 test:[
-['Los lunes siempre hay más inscripciones. ¿Qué componente es?',['Tendencia','Estacionalidad','Ruido'],1,'Se repite con un periodo fijo de siete días.'],
+['Los lunes siempre hay más inscripciones. ¿Qué componente es?',['Tendencia','Estacionalidad','Ruido semanal'],1,'Se repite con un periodo fijo de siete días.'],
 ['¿Qué ventana elimina un patrón semanal en datos diarios?',['5 días','7 días','10 días'],1,'Cada ventana contiene un día de cada tipo.'],
-['¿Cómo se evalúa un modelo de series temporales?',['Con días elegidos al azar','Avanzando y prediciendo solo lo posterior','Con los mismos datos del entrenamiento'],1,'Es la única forma que imita su uso real.'],
-['Tu modelo tiene más error que copiar el valor de hace una semana. ¿Qué haces?',['Lo usas igual, porque es más complejo','Usas la referencia y revisas el modelo','Quitas la referencia del informe'],1,'Un modelo tiene que ganarse su complejidad.'],
-['¿Cuál de estos datos es una fuga del futuro?',['La media de toda la serie usada para normalizar','El valor de ayer','El día de la semana'],0,'Esa media incluye días posteriores al que se predice.']],
+['¿Cómo se evalúa un modelo de series temporales?',['Con días elegidos al azar','Avanzando y prediciendo solo lo posterior','Con validación cruzada y días barajados'],1,'Es la única forma que imita su uso real.'],
+['Tu modelo tiene más error que copiar el valor de hace una semana. ¿Qué haces?',['Usas el modelo, que es más completo','Usas la referencia y revisas el modelo','Haces la media de los dos valores'],1,'Un modelo tiene que ganarse su complejidad.'],
+['¿Cuál de estos datos es una fuga del futuro?',['La media de toda la serie al normalizar','La media de los siete días anteriores a cada predicción','El día de la semana que se predice'],0,'Esa media incluye días posteriores al que se predice.']],
 fuentes:[['Hyndman y Athanasopoulos · Forecasting: Principles and Practice (inglés)','https://otexts.com/fpp3/'],['Hyndman y Athanasopoulos · Validación cruzada en series temporales (inglés)','https://otexts.com/fpp3/tscv.html'],['pandas · Series temporales (inglés)','https://pandas.pydata.org/docs/user_guide/timeseries.html']]
 })
 
@@ -751,11 +751,11 @@ errores:[
 ['Modificar los datos crudos','Pierdes la posibilidad de rehacer la transformación. Escribe el resultado en otra capa.'],
 ['Seguir adelante con datos vacíos','Un origen que no responde puede dejar una tabla a cero. Comprueba un mínimo de filas antes de publicar.']],
 test:[
-['¿Qué significa que una carga sea idempotente?',['Que es muy rápida','Que repetirla deja el mismo resultado','Que solo se puede ejecutar una vez'],1,'Por eso se puede relanzar sin miedo tras un fallo.'],
-['¿Qué caracteriza a ELT?',['Se transforma dentro del destino, después de cargar','No se guardan datos crudos','Solo funciona con archivos'],0,'Cambia el orden de los dos últimos pasos y aprovecha la potencia del almacén.'],
-['¿Para qué se relee un margen de días ya procesados?',['Para captar datos que llegaron tarde','Para gastar menos','Para ordenar las filas'],0,'La marca de agua sola se los salta.'],
-['La validación falla. ¿Qué debe hacer el proceso?',['Publicar y avisar después','No publicar y mantener la versión anterior','Borrar el destino'],1,'Unos datos de ayer correctos son mejores que unos de hoy erróneos.'],
-['¿Cómo se acorta la duración total del grafo?',['Acelerando una tarea del camino crítico','Acelerando la tarea más corta','Añadiendo más validaciones'],0,'Las demás tareas ya esperan a las del camino más largo.']],
+['¿Qué significa que una carga sea idempotente?',['Que solo se ejecuta si han llegado datos nuevos','Que repetirla deja el mismo resultado','Que se puede ejecutar una sola vez'],1,'Por eso se puede relanzar sin miedo tras un fallo.'],
+['¿Qué caracteriza a ELT?',['Se transforma dentro del destino, después de cargar','Se transforma fuera, antes de cargar','Se carga solo lo que ya se ha validado'],0,'Cambia el orden de los dos últimos pasos y aprovecha la potencia del almacén.'],
+['¿Para qué se relee un margen de días ya procesados?',['Para captar datos que llegaron tarde','Para comprobar que nadie los ha borrado','Para no tener que guardar la marca de agua'],0,'La marca de agua sola se los salta.'],
+['La validación falla. ¿Qué debe hacer el proceso?',['Publicar solo las filas que la hayan pasado','No publicar y mantener la versión anterior','Vaciar el destino hasta arreglarlo'],1,'Unos datos de ayer correctos son mejores que unos de hoy erróneos.'],
+['¿Cómo se acorta la duración total del grafo?',['Acelerando una tarea del camino crítico','Acelerando la tarea con más datos','Acelerando la tarea más corta'],0,'Las demás tareas ya esperan a las del camino más largo.']],
 fuentes:[['Apache Airflow · Buenas prácticas (inglés)','https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html'],['PostgreSQL · INSERT y ON CONFLICT (inglés)','https://www.postgresql.org/docs/current/sql-insert.html'],['Apache Airflow · Conceptos, grafos de tareas (inglés)','https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html']]
 })
 
@@ -859,11 +859,11 @@ errores:[
 ['Sobrescribir dimensiones sin pensarlo','Los informes antiguos cambian de un día para otro y nadie sabe por qué.'],
 ['Promediar porcentajes','La media de 90 % y 10 % es 50 % solo si los grupos tienen el mismo tamaño. Suma numeradores y denominadores.']],
 test:[
-['¿Qué va en una tabla de hechos?',['Sucesos con medidas y claves','Descripciones largas de los corredores','Solo los datos de este mes'],0,'Las descripciones van en las dimensiones.'],
-['¿Qué es el grano?',['El tamaño en disco','Lo que representa una fila','El número de dimensiones'],1,'Se decide antes que las columnas y todas las medidas deben respetarlo.'],
-['Quieres que los informes antiguos conserven el club de entonces. ¿Qué tipo usas?',['Tipo 1','Tipo 2','Ninguno, basta con una copia'],1,'Guarda una versión por periodo de vigencia.'],
-['El total del informe es mayor que el de la tabla de hechos. ¿Qué sospechas?',['Una unión que multiplica filas','Un redondeo','Falta una dimensión'],0,'Alguna clave aparece más de una vez en el lado que debía ser único.'],
-['¿Por qué se separa el almacén de la base de la web?',['Porque las consultas pesadas frenarían las operaciones','Porque SQL no sirve en la web','Porque así no hacen falta copias'],0,'Son cargas de trabajo distintas y cada una pide su organización.']],
+['¿Qué va en una tabla de hechos?',['Sucesos con medidas y claves','Descripciones de cada corredor','Totales ya calculados por mes'],0,'Las descripciones van en las dimensiones.'],
+['¿Qué es el grano?',['La columna que identifica la fila','Lo que representa una fila','La unidad de cada medida'],1,'Se decide antes que las columnas y todas las medidas deben respetarlo.'],
+['Quieres que los informes antiguos conserven el club de entonces. ¿Qué tipo usas?',['Tipo 1','Tipo 2','Tipo 0'],1,'Guarda una versión por periodo de vigencia.'],
+['El total del informe es mayor que el de la tabla de hechos. ¿Qué sospechas?',['Una unión que multiplica filas','Una dimensión a la que le faltan filas','Un filtro demasiado estricto'],0,'Alguna clave aparece más de una vez en el lado que debía ser único.'],
+['¿Por qué se separa el almacén de la base de la web?',['Para que las consultas pesadas no frenen la web','Para que los informes muestren los datos al instante','Para no tener que copiar la base de la web'],0,'Son cargas de trabajo distintas y cada una pide su organización.']],
 fuentes:[['Kimball Group · Técnicas de modelado dimensional (inglés)','https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/'],['dbt · Construir un modelo dimensional (inglés)','https://docs.getdbt.com/blog/kimball-dimensional-model'],['dbt · Versiones históricas de una tabla (inglés)','https://docs.getdbt.com/docs/build/snapshots']]
 })
 
@@ -984,8 +984,8 @@ errores:[
 test:[
 ['¿Qué fase suele costar más?',['Transformar cada trozo','Repartir por la red','Escribir el resultado final'],1,'Mueve datos entre todas las máquinas y pasa por disco y red.'],
 ['¿Qué operación se puede combinar directamente?',['La media','El máximo','La mediana'],1,'El máximo de los máximos es el máximo global. Media y mediana necesitan más información.'],
-['Un trabajo se queda parado en la última tarea. ¿Qué sospechas?',['Una clave con muchísimas filas','Falta de disco en todas las máquinas','Demasiadas columnas'],0,'Su máquina recibe mucho más trabajo que las demás.'],
-['Unes una tabla de 1 TB con otra de 5 MB. ¿Qué conviene?',['Repartir las dos por la clave','Copiar la pequeña a todas las máquinas','Ordenar la grande'],1,'La grande no tiene que moverse.'],
+['Un trabajo se queda parado en la última tarea. ¿Qué sospechas?',['Una clave con muchísimas filas','Falta de disco en todas las máquinas','Un filtro aplicado demasiado pronto'],0,'Su máquina recibe mucho más trabajo que las demás.'],
+['Unes una tabla de 1 TB con otra de 5 MB. ¿Qué conviene?',['Repartir las dos entre las máquinas por la clave','Copiar la pequeña a todas las máquinas','Ordenar las dos antes de unirlas'],1,'La grande no tiene que moverse.'],
 ['El 80 % de un trabajo es repartible. ¿Cuál es la aceleración máxima?',['5 veces','80 veces','Ilimitada'],0,'1 / (1 − 0,8) = 5. La parte secuencial pone el techo.']],
 fuentes:[['Dean y Ghemawat · MapReduce (inglés)','https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/'],['Apache Spark · Guía de programación con RDD (inglés)','https://spark.apache.org/docs/latest/rdd-programming-guide'],['Apache Spark · Ajuste de rendimiento (inglés)','https://spark.apache.org/docs/latest/tuning.html']]
 })
@@ -1091,8 +1091,8 @@ errores:[
 test:[
 ['El proceso termina sin errores y la tabla queda vacía. ¿Qué regla lo detecta?',['La de volumen','La de unicidad','La de validez'],0,'Una tabla vacía no tiene repetidos ni valores inválidos. Pasa todas las demás.'],
 ['¿Qué gravedad pones a un 3 % de huecos en el club si no afecta a la clasificación?',['Error','Aviso','Ninguna'],1,'Interesa saberlo sin retrasar la publicación.'],
-['Tienes el código y los datos, pero no las versiones de las bibliotecas. ¿Qué puede pasar?',['Nada','Que el resultado cambie o el programa no funcione','Que se pierdan los datos'],1,'Una versión nueva puede cambiar un valor por defecto.'],
+['Tienes el código y los datos, pero no las versiones de las bibliotecas. ¿Qué puede pasar?',['Nada, porque el código y los datos son los mismos','Que el resultado cambie o el programa falle','Que los datos se lean en otro orden y se dañen'],1,'Una versión nueva puede cambiar un valor por defecto.'],
 ['Con datos nuevos otro equipo llega a tu misma conclusión. ¿Cómo se llama?',['Reproducir','Replicar','Validar el formato'],1,'Reproducir es repetir el cálculo con los mismos datos.'],
-['¿Qué haces antes de compartir un cuaderno?',['Borrar las salidas y enviarlo','Reiniciar y ejecutar todo en orden','Exportarlo a PDF'],1,'Descubre celdas ejecutadas en desorden y variables que ya no existen en el código.']],
+['¿Qué haces antes de compartir un cuaderno?',['Guardarlo con las salidas visibles','Reiniciar y ejecutar todo en orden','Borrar las celdas que dieron error'],1,'Descubre celdas ejecutadas en desorden y variables que ya no existen en el código.']],
 fuentes:[['The Turing Way · Investigación reproducible (inglés)','https://book.the-turing-way.org/reproducible-research/reproducible-research'],['dbt · Pruebas de datos (inglés)','https://docs.getdbt.com/docs/build/data-tests'],['DVC · Control de versiones de datos (inglés)','https://doc.dvc.org/start']]
 })

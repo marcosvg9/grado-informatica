@@ -250,7 +250,7 @@ test:[
 ['¿Qué manda tu móvil a los satélites?',['Su posición','Su hora','Nada'],2,'Solo recibe. El cálculo se hace dentro del aparato.']],
 practica:[['Caso real: el misil Patriot y la décima parte de un segundo','casos/patriot'],['Proyecto: simulador de vuelo','proyectos/vuelo']],
 fichas:['02.04','23.08','30.03'],
-fuentes:[['GPS.gov · How GPS works (en inglés)','https://www.gps.gov/multimedia/poster/poster.txt'],['Wikipedia · Global Positioning System (en inglés)','https://en.wikipedia.org/wiki/Global_Positioning_System']]
+fuentes:[['SparkFun · GPS Basics (en inglés)','https://learn.sparkfun.com/tutorials/gps-basics'],['Wikipedia · Global Positioning System (en inglés)','https://en.wikipedia.org/wiki/Global_Positioning_System']]
 })
 
 dato('pulso',{grupo:'dispositivos',orden:6,

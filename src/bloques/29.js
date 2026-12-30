@@ -78,7 +78,7 @@ test:[
 ['¿Hace falta registrar el código para que esté protegido?',['No, el registro sirve como prueba','Sí, en el registro de marcas','Sí, antes de publicarlo'],0,'Nace protegido al crearse.'],
 ['¿Qué puede hacer siempre un usuario legítimo?',['Una copia de seguridad necesaria para el uso','Revenderlo modificado','Publicar el código descompilado'],0,'El contrato no se lo puede prohibir.'],
 ['Quieres que nadie más use el nombre de tu aplicación. ¿Qué registras?',['Una marca','Una patente','Una copia del código'],0,'La marca protege los signos que distinguen un producto.']],
-fuentes:[['BOE · Ley de Propiedad Intelectual, texto consolidado','https://www.boe.es/buscar/pdf/1996/BOE-A-1996-8930-consolidado.pdf'],['Conceptos Jurídicos · Artículo 97 de la Ley de Propiedad Intelectual, comentado','https://www.conceptosjuridicos.com/articulos/ley-propiedad-intelectual-articulo-97/']]
+fuentes:[['BOE · Ley de Propiedad Intelectual, texto consolidado','https://www.boe.es/buscar/pdf/1996/BOE-A-1996-8930-consolidado.pdf'],['Ministerio de Cultura · Ley de Propiedad Intelectual, texto en PDF','https://www.cultura.gob.es/en/dam/jcr:eef3508f-49a6-428c-aa4b-9afdc5d39828/rdlegislativo-1-1996.pdf'],['Conceptos Jurídicos · Artículo 97 de la Ley de Propiedad Intelectual, comentado','https://www.conceptosjuridicos.com/articulos/ley-propiedad-intelectual-articulo-97/']]
 })
 
 ampliar('29.02',{
@@ -265,7 +265,7 @@ abre:['29.05','29.06'],
 desarrollo:[
 {t:'Primero, qué eres tú',p:[
 'Vendes un programa que ordena currículos con IA. ¿Eres quien lo **desarrolla** y pone en el mercado, o quien lo **usa** en su empresa? ¿Es un producto que se instala o un servicio? La misma tecnología tiene obligaciones distintas según la respuesta.',
-'Un **reglamento** europeo se aplica directamente en todos los países. Una **directiva** necesita que cada país apruebe una ley. Esa diferencia explica por qué la NIS2, sobre ciberseguridad de sectores esenciales, debía estar lista en octubre de 2024 y en España, en septiembre de 2026, seguía sin una ley que la incorporase.']},
+'Un **reglamento** europeo se aplica directamente en todos los países. Una **directiva** necesita que cada país apruebe una ley. Esa diferencia explica por qué la NIS2, sobre ciberseguridad de sectores esenciales, debía estar lista en octubre de 2024 y en España seguía sin una ley que la incorporase en diciembre de 2026. En julio de ese año la Comisión llevó a España, y a otros tres países, ante el Tribunal de Justicia de la Unión por ese retraso.']},
 {t:'Reglamento de IA: cuatro niveles',p:[
 {lista:['**Inaceptable:** prohibido. Puntuación social, manipulación dañina o reconocer emociones en el trabajo y en clase, con excepciones.','**Alto:** permitido con requisitos. Seleccionar personal, puntuar exámenes, conceder crédito.','**Transparencia:** hay que avisar. Un asistente conversacional o una imagen generada.','**Mínimo:** sin reglas específicas. Un filtro de correo basura o la IA de un videojuego.']},
 'Lo que cuenta es el **uso**, no el algoritmo. El mismo modelo es de riesgo mínimo si ordena tus fotos y alto si ordena candidatos.']},
@@ -276,7 +276,7 @@ desarrollo:[
 'El Reglamento de Ciberresiliencia, CRA, afecta a quien fabrica productos con elementos digitales, desde una cámara hasta un programa. Pide seguridad desde el diseño, gestión de vulnerabilidades y actualizaciones.',
 'Se aplica por completo el **11 de diciembre de 2027**, pero desde el **11 de septiembre de 2026** ya hay que notificar las vulnerabilidades explotadas y los incidentes graves: alerta en 24 horas, notificación en 72 e informe final después.']},
 {t:'Datos y plataformas',p:[
-'El **Reglamento de Datos**, aplicable desde septiembre de 2025, da a quien usa un aparato conectado acceso a los datos que genera y facilita cambiar de proveedor de nube. El **de Servicios Digitales**, DSA, regula cómo las plataformas gestionan contenidos ilegales y explican sus decisiones. El **de Mercados Digitales**, DMA, limita a unas pocas empresas muy grandes.',
+'El **Reglamento de Datos**, aplicable desde septiembre de 2025, da a quien usa un aparato conectado acceso a los datos que genera y facilita cambiar de proveedor de nube. El **de Servicios Digitales**, DSA, regula cómo las plataformas gestionan contenidos ilegales y explican sus decisiones. El **de Mercados Digitales**, DMA, limita a unas pocas empresas muy grandes: a finales de 2026 son siete, entre ellas Alphabet, Amazon, Apple y Meta.',
 'Todo esto se suma a la protección de datos. Cumplir una no te libra de las otras.']}
 ],
 formal:[
@@ -341,7 +341,7 @@ test:[
 ['¿Qué diferencia una directiva?',['Necesita una ley de cada país','Se aplica sin más','Solo es una recomendación'],0,'El reglamento se aplica directamente.'],
 ['Un fabricante detecta una vulnerabilidad que se está explotando. ¿Cuál es el primer plazo?',['24 horas','Un mes','Hasta diciembre de 2027'],0,'La obligación de avisar rige desde septiembre de 2026.'],
 ['Tu tienda usa un asistente automático. ¿Qué debes hacer?',['Informar de que es una IA','Nada','Pedir una autorización previa'],0,'Es un deber de transparencia.']],
-fuentes:[['Comisión Europea · Calendario de aplicación del Reglamento de IA (inglés)','https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act'],['EUR-Lex · Reglamento (UE) 2026/1744 (inglés)','https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng'],['Comisión Europea · Obligaciones de notificación del Reglamento de Ciberresiliencia','https://digital-strategy.ec.europa.eu/es/policies/cra-reporting'],['Comisión Europea · Data Act (inglés)','https://digital-strategy.ec.europa.eu/en/policies/data-act']]
+fuentes:[['Comisión Europea · Calendario de aplicación del Reglamento de IA (inglés)','https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act'],['EUR-Lex · Reglamento (UE) 2026/1744 (inglés)','https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng'],['Comisión Europea · Obligaciones de notificación del Reglamento de Ciberresiliencia','https://digital-strategy.ec.europa.eu/es/policies/cra-reporting'],['Comisión Europea · Data Act (inglés)','https://digital-strategy.ec.europa.eu/en/policies/data-act'],['Comisión Europea · Preguntas y respuestas sobre el Reglamento de Servicios Digitales (inglés)','https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers'],['Comisión Europea · Empresas designadas por el Reglamento de Mercados Digitales (inglés)','https://digital-markets-act.ec.europa.eu/gatekeepers-portal_en'],['Comisión Europea · Recurso contra España y otros países por la NIS2 (inglés)','https://digital-strategy.ec.europa.eu/en/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules']]
 })
 
 ampliar('29.05',{
@@ -365,7 +365,7 @@ desarrollo:[
 'Hay que **medir por grupos**. Una comprobación sencilla compara las tasas de selección. Si el grupo menos favorecido queda por debajo del 80 % del más favorecido, conviene investigar. Es una señal de alerta que se usa en Estados Unidos, no un límite legal español ni una prueba de discriminación.']},
 {t:'Decir que no',p:[
 'Empieza por entender el objetivo y ofrece otra forma de lograrlo: «Si la baja es fácil, tendremos menos reclamaciones y más gente que vuelve». Habla del riesgo concreto y propón un paso pequeño.',
-'Si no funciona, déjalo por escrito y sube un nivel. Para infracciones graves existe en España la Ley 2/2023, que obliga a muchas organizaciones a tener un canal interno y protege a quien informa. Antes de dar ese paso, busca consejo.']}
+'Si no funciona, déjalo por escrito y sube un nivel. Para infracciones graves existe en España la Ley 2/2023, que obliga a tener un canal interno a las empresas de 50 o más personas, entre otras organizaciones, y protege a quien informa. Antes de dar ese paso, busca consejo.']}
 ],
 formal:[
 {n:'Daño esperado',f:'Σ probabilidad × gravedad × personas',d:'Ayuda a comparar, pero no justifica un daño grave a pocos por un beneficio pequeño a muchos.'},
@@ -424,7 +424,7 @@ test:[
 ['Una razón de impacto de 0,7 indica que',['Hay que investigar la diferencia','Hay discriminación probada','Todo está bien'],0,'Es una alarma, no un veredicto.'],
 ['¿Qué es un patrón oscuro?',['Un diseño que empuja a lo que no querías','Una interfaz en modo oscuro','Un error de contraste'],0,'Suele jugar con la prisa o el cansancio.'],
 ['¿Cuál es el mejor primer paso para objetar?',['Entender el objetivo y proponer otra vía','Publicarlo en redes','Callar y anotarlo'],0,'Muchas veces el objetivo se puede lograr de otra forma.']],
-fuentes:[['ACM · Code of Ethics and Professional Conduct (inglés)','https://www.acm.org/code-of-ethics'],['BOE · Ley 2/2023, de protección de las personas que informen sobre infracciones','https://boe.es/boe/dias/2023/02/21/pdfs/BOE-A-2023-4513.pdf'],['Comisión Europea · Reglamento de IA, usos prohibidos y de alto riesgo (inglés)','https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai']]
+fuentes:[['ACM · Code of Ethics and Professional Conduct (inglés)','https://www.acm.org/code-of-ethics'],['BOE · Ley 2/2023, de protección de las personas que informen sobre infracciones','https://boe.es/boe/dias/2023/02/21/pdfs/BOE-A-2023-4513.pdf'],['Autoridad de Protección del Informante · Preguntas frecuentes sobre el canal interno','https://www.proteccioninformante.gob.es/content/dam/aipi/documentos/FAQ_RSII.pdf'],['Comisión Europea · Reglamento de IA, usos prohibidos y de alto riesgo (inglés)','https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai']]
 })
 
 ampliar('29.06',{
@@ -621,7 +621,7 @@ desarrollo:[
 {lista:['**Puesto y funciones,** grupo profesional y convenio. El convenio fija mínimos y mucha gente no lo lee.','**Salario bruto anual** y en cuántas pagas. El mínimo para 2027 es de 1.286 € al mes en 14 pagas a jornada completa.','**Jornada,** horario, teletrabajo y guardias.','**Periodo de prueba:** desde noviembre de 2026, como máximo 6 meses para técnicos titulados y 2 para el resto, o 3 en empresas de menos de 25 personas, salvo excepciones justificadas en convenio.','**Exclusividad, no competencia y propiedad intelectual.**']},
 'Un pacto de **no competencia** para después de irte exige un interés real de la empresa y pagarte por ello. Y en general no pueden prohibirte tener otro trabajo, salvo causas objetivas o un pacto de plena dedicación compensado.']},
 {t:'Lo que puedes preguntar',p:[
-'La reforma de noviembre de 2026 pide que la oferta indique la retribución inicial y prohíbe preguntar cuánto ganas ahora. Desde octubre, además, en contratos de más de cuatro semanas deben informarte por escrito de las condiciones antes de empezar.']},
+'La reforma de noviembre de 2026 pide que la oferta indique la retribución inicial y prohíbe preguntar cuánto ganas ahora. Además, deben informarte por escrito de las condiciones esenciales antes de empezar. Esa reforma extendió la obligación a todos los contratos, también a los de menos de cuatro semanas.']},
 {t:'Trabajar por cuenta propia',p:[
 'Tienes que darte de alta en Hacienda y en la Seguridad Social, emitir facturas, presentar impuestos cada trimestre y pagar una **cuota mensual** que depende de lo que ganas. Para 2027 las mínimas van de unos 207 a 609 € al mes. Quien empieza puede pedir la cuota reducida de 80 €, más una pequeña cotización adicional, durante 12 meses.',
 'En la factura **sumas IVA**, el 21 % en general, que no es tuyo: lo cobras para Hacienda. Y a empresas y profesionales les **restas la retención** de IRPF: el 15 %, o el 7 % el año en que empiezas y los dos siguientes. Es un adelanto de tu impuesto.']},
@@ -680,7 +680,7 @@ test:[
 ['¿Qué indica un falso autónomo?',['Horario, medios y órdenes de una sola empresa','Tener varios clientes','Trabajar desde casa'],0,'Cuenta cómo se trabaja de verdad.'],
 ['En una entrevista de enero de 2027, ¿pueden pedirte tu salario actual?',['No, está prohibido desde noviembre de 2026','Sí, siempre','Solo por escrito'],0,'La oferta debe indicar la retribución inicial.'],
 ['¿Cuál es el periodo de prueba máximo general para un técnico titulado?',['6 meses','2 meses','1 año'],0,'Los convenios solo pueden superarlo de forma justificada.']],
-fuentes:[['BOE · Estatuto de los Trabajadores, texto consolidado','https://www.boe.es/buscar/pdf/2015/BOE-A-2015-11430-consolidado.pdf'],['Écija · Real Decreto-ley 39/2026 de transparencia laboral y retributiva','https://www.ecija.com/actualidad-insights/real-decreto-ley-39-2026-refuerza-la-transparencia-laboral-y-retributiva/'],['Wolters Kluwer · Cuotas de autónomos 2027','https://www.wolterskluwer.com/es-es/expert-insights/cuotas-autonomos-2027'],['Agencia Tributaria · Tipos de retención en actividades económicas','https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones/7_1-cuadro-relacion-tipos-retencion-porcentaje.html']]
+fuentes:[['BOE · Estatuto de los Trabajadores, texto consolidado','https://www.boe.es/buscar/pdf/2015/BOE-A-2015-11430-consolidado.pdf'],['BOE · Real Decreto-ley 39/2026, ofertas de empleo, periodo de prueba y pluriempleo','https://www.boe.es/boe/dias/2026/11/18/pdfs/BOE-A-2026-24121.pdf'],['BOE · Real Decreto 1013/2026, salario mínimo para 2027','https://www.boe.es/boe/dias/2026/11/19/pdfs/BOE-A-2026-24189.pdf'],['Agencia Tributaria · Tipos de retención de IRPF en 2027','https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/CUADRO_TIPOS_RETENCION_IRPF_2027.pdf'],['Seguridad Social · Guía de trabajo autónomo y cuota reducida','https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia'],['Wolters Kluwer · Cuotas de autónomos 2027','https://www.wolterskluwer.com/es-es/expert-insights/cuotas-autonomos-2027']]
 })
 
 ampliar('29.09',{

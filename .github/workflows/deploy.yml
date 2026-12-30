@@ -27,7 +27,6 @@ jobs:
         run: node herramientas/validar-fichas.mjs
       - name: Ejecutar el Python de los exámenes
         run: node src/secciones/examenes/validar.mjs
-      - run: mkdir dist && cp index.html dist/
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages

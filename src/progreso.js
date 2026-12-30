@@ -47,7 +47,18 @@ function paginaProgreso(){
   <h2 id="copia">Copia de seguridad</h2>
   <p>Todo lo que haces se guarda solo en este navegador. Si borras sus datos o cambias de ordenador, se pierde. Descarga una copia de vez en cuando. También sirve para pasar tu progreso a otro dispositivo.</p>
   <section class="caja"><h3>Descargar</h3><p>Ahora tienes ${resumenCopia(crearCopiaSegura().datos)}.</p><div class="actions"><button class="btn" id="copia-bajar">Descargar copia</button></div><p id="copia-fecha" class="datos" role="status">${textoUltimaCopia()}</p></section>
-  <section class="caja"><h3>Recuperar</h3><p>Elige un archivo que hayas descargado antes desde aquí.</p><input type="file" id="copia-archivo" accept=".json,application/json" aria-label="Archivo de la copia"><div id="copia-plan" role="status"></div></section></article>`
+  <section class="caja"><h3>Recuperar</h3><p>Elige un archivo que hayas descargado antes desde aquí.</p><input type="file" id="copia-archivo" accept=".json,application/json" aria-label="Archivo de la copia"><div id="copia-plan" role="status"></div></section>
+  ${conPartes()?`<h2>Sin conexión</h2><section class="caja"><p>${leerSeccion('sinconexion').activo?'La web está guardada en este dispositivo y se actualiza sola cuando hay conexión.':`Guarda la web en este dispositivo para estudiar sin Internet. Ocupa unos ${Math.round(Object.values(partes).reduce((s,p)=>s+p.bytes,0)/1e6)} MB.`} En el menú del navegador también puedes instalarla como una aplicación.</p><div class="actions"><button class="btn" id="sin-red">${leerSeccion('sinconexion').activo?'Comprobar ahora':'Guardar para usar sin conexión'}</button><a href="completa.html" download="informatica-completa.html">Descargar en un solo archivo</a></div><p id="sin-red-estado" role="status"></p></section>`:''}</article>`
+  if($('#sin-red'))$('#sin-red').onclick=async e=>{
+    const b=e.currentTarget,estado=$('#sin-red-estado')
+    b.disabled=true
+    try{
+      await guardarTodo((n,total)=>{estado.textContent=`Guardando ${n} de ${total}…`})
+      guardarSeccion('sinconexion',{activo:true})
+      estado.textContent='✓ Todo guardado. Ya puedes abrirla sin Internet.'
+    }catch{estado.textContent='No se ha podido guardar todo. Comprueba la conexión y el espacio libre.'}
+    b.disabled=false
+  }
   $('#copia-bajar').onclick=()=>{
     const hoy=new Date(),url=URL.createObjectURL(new Blob([JSON.stringify(crearCopiaSegura())],{type:'application/json'})),a=document.createElement('a')
     a.href=url;a.download=`informatica-copia-${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}.json`;a.click()

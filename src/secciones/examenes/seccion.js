@@ -65,7 +65,13 @@ function exCerrar(e){
   exGuardar()
 }
 
+// Si el intérprete no se puede descargar, alAcabar recibe null y el programa queda sin corregir.
 function exEjecutar(codigo,alAcabar){
+  if(falta('python')){
+    let vivo=true,detener=()=>{vivo=false}
+    cargar('python').then(()=>{if(vivo)detener=exEjecutar(codigo,alAcabar)},()=>{if(vivo)alAcabar(null)})
+    return ()=>detener()
+  }
   const url=URL.createObjectURL(new Blob([faTrabajador()],{type:'text/javascript'}))
   let trabajador,reloj
   const parar=()=>{clearTimeout(reloj);trabajador?.terminate()}
@@ -73,7 +79,7 @@ function exEjecutar(codigo,alAcabar){
     trabajador=new Worker(url)
     trabajador.onmessage=({data})=>{parar();alAcabar(data.text)}
     trabajador.onerror=x=>{parar();alAcabar('Error del intérprete. '+x.message)}
-    reloj=setTimeout(()=>{parar();alAcabar('Tiempo agotado. Revisa si algún bucle no termina.')},8000)
+    reloj=setTimeout(()=>{parar();alAcabar('Tiempo agotado. Revisa si algún bucle no termina.')},12000)
     trabajador.postMessage(codigo)
   }catch(x){parar();alAcabar('Error del intérprete. '+x.message)}finally{URL.revokeObjectURL(url)}
   return parar
@@ -200,7 +206,7 @@ function exHacer(e){
         volver.onclick=()=>{campo.value=q.plantilla;campo.oninput();out.hidden=true}
         probar.onclick=()=>{
           parar();out.hidden=false;out.textContent='Ejecutando…';probar.disabled=true
-          parar=exEjecutar(campo.value+faPruebas(dos),t=>{out.textContent=exSalida(t);probar.disabled=false})
+          parar=exEjecutar(campo.value+faPruebas(dos),t=>{out.textContent=t===null?'Python no se ha podido descargar. Comprueba la conexión.':exSalida(t);probar.disabled=false})
         }
       }
       $('#ex-atras').onclick=()=>ir(n-1)
@@ -216,11 +222,11 @@ function exHacer(e){
 }
 
 function exCorregido(e){
-  const falta=e.items.find(i=>i.id[0]==='c'&&!exBlanco(i)&&i.bien===undefined)
-  if(falta){
-    const q=exPregunta(falta.id)
+  const sinCorregir=e.items.find(i=>i.id[0]==='c'&&!exBlanco(i)&&i.bien===undefined)
+  if(sinCorregir){
+    const q=exPregunta(sinCorregir.id)
     main.innerHTML='<article class="fa ex"><h1>Corrigiendo</h1><p role="status">Ejecutando las pruebas de tu programa…</p></article>'
-    cleanup=exEjecutar(falta.r+faPruebas(q.casos),t=>{falta.bien=exSuperadas(t,q.casos.length);falta.salida=exSalida(t).slice(0,3000);exGuardar();exCorregido(e)})
+    cleanup=exEjecutar(sinCorregir.r+faPruebas(q.casos),t=>{if(t===null){main.innerHTML='<article class="fa ex"><h1>Falta corregir el programa</h1><p>Python no se ha podido descargar. Tus respuestas están guardadas.</p><p><button class="btn">Volver a intentarlo</button></p></article>';main.querySelector('button').onclick=()=>exCorregido(e);return}sinCorregir.bien=exSuperadas(t,q.casos.length);sinCorregir.salida=exSalida(t).slice(0,3000);exGuardar();exCorregido(e)})
     return
   }
   const {partes,nota}=exNota(e),fallos=e.items.filter(i=>exAcierto(i)<1),min=Math.max(1,Math.round((e.fin-e.inicio)/60000))
@@ -253,5 +259,5 @@ function exCorregido(e){
 
 seccion('examenes',{
   menu:'Exámenes',orden:10,pintar:paginaExamenes,
-  bloque:b=>examenes[b.id]&&!query&&!pendingOnly?`<a class="row" href="#examenes/${b.id}"><small>✎</small>Examen del bloque<span>Prepararlo →</span></a>`:''
+  bloque:b=>examenes[b.id]?`<a class="row" href="#examenes/${b.id}"><small>✎</small>Examen del bloque<span>Prepararlo →</span></a>`:''
 })

@@ -1,7 +1,7 @@
 self.onmessage=async ({data})=>{
   let text=''
   try{
-    Sk.configure({__future__:Sk.python3,execLimit:1800,
+    Sk.configure({__future__:Sk.python3,execLimit:6000,
       read:path=>{
         if(!Object.hasOwn(Sk.builtinFiles.files,path))throw Error('Módulo no disponible')
         return Sk.builtinFiles.files[path]

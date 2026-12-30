@@ -22,8 +22,11 @@ seccion('examenes', {
 })
 ```
 
+- `bloque` y `ruta` se calculan una vez al construir la web, así que no pueden depender del progreso. `ficha` sí puede.
+- La web publicada carga la sección cuando se abre o cuando una ficha la necesita. No uses sus datos desde fuera.
+- Un `dato` con `titulo` entra solo en el buscador, con la dirección `#<nombre>/<clave>`.
 - Direcciones: `#<nombre>` y `#<nombre>/<resto>`.
 - Progreso: `leerSeccion(id)` y `guardarSeccion(id, objeto)`. Usan la clave `grado-informatica-v1-<nombre>`. No escribas en `progress`.
 - Si dejas algo en marcha (temporizadores, programas), asigna `cleanup=()=>…` dentro de `pintar`.
 - Puedes usar `$`, `main`, `title(id)`, `link(id)`, `faTexto`, `faBloques`, `faEditor` y las clases `.btn`, `.row`, `.quiz` y `article.fa`.
-- `index.html` no está en el repositorio: lo genera la construcción. Compruébalo en local con `node build.mjs && node check.mjs`.
+- Ni `index.html` ni `dist` están en el repositorio: los genera la construcción. `index.html` lo lleva todo dentro y `dist` es lo que se publica, por partes. Compruébalo en local con `node build.mjs && node check.mjs`.

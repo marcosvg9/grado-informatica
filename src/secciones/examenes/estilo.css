@@ -1,6 +1,6 @@
 /* Exámenes */
-.ex form select{display:block;width:100%;margin:4px 0 16px;padding:11px 12px;font:16px system-ui;border:1px solid var(--line);border-radius:7px;background:white;color:#10312b}
-.ex form label{color:#49645f}
+.ex form select{display:block;width:100%;margin:4px 0 16px;padding:11px 12px;font:16px system-ui;border:1px solid var(--line);border-radius:7px;background:var(--campo);color:var(--tinta)}
+.ex form label{color:var(--gris)}
 .ex section.caja{margin:20px 0}
 .ex section.caja>h2:first-child{margin-top:0}
 .ex h2 small{font-size:13px;margin-left:8px}
@@ -10,10 +10,10 @@
 .ex .quiz{background:none;border:0;padding:0;margin:0}
 .ex .actions{margin-top:22px}
 .ex .numeros{display:flex;flex-wrap:wrap;gap:6px}
-.ex .numeros button{min-width:42px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fafcfb;font:14px ui-monospace,Menlo,monospace}
-.ex .numeros .hecha{background:#b4edcf}
+.ex .numeros button{min-width:42px;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--papel);font:14px ui-monospace,Menlo,monospace}
+.ex .numeros .hecha{background:var(--acierto)}
 .ex .numeros [aria-current]{outline:2px solid var(--green);outline-offset:1px}
-.ex .suave[aria-pressed=true]{background:#b4edcf}
+.ex .suave[aria-pressed=true]{background:var(--acierto)}
 .ex .nota10{font:28px Georgia,serif}
 .ex .nota10 b{font-size:58px;font-weight:normal}
 .ex .solo-fallos [data-bien=true]{display:none}

@@ -1,0 +1,29 @@
+# Añadir una sección a la web
+
+Crea una carpeta `src/secciones/<nombre>/`. La construcción la incluye sin tocar ningún otro archivo.
+
+| Archivo | Para qué |
+|---|---|
+| `seccion.js` | Código de la página. Se envuelve en una función, así que sus nombres no chocan con los demás. Recibe `datos` |
+| `datos/*.js` | Contenido, con llamadas a `dato('clave', {...})`. Se evalúa al construir y llega como `datos['clave']`. Puede usar `faGrafo`, `faNiveles` y `faCurvas` |
+| `estilo.css` | Estilos. Empieza cada selector por una clase propia, por ejemplo `.examen` |
+| `comprobar.mjs` | `export default ({datos, blocks, routes, ids, assert}) => {…}`. Lo ejecuta `check.mjs` |
+
+```js
+seccion('examenes', {
+  menu: 'Exámenes',          // texto del menú
+  orden: 10,                 // exámenes 10, proyectos 20, casos 30, tfg 40
+  pintar(resto) {            // #examenes -> '' y #examenes/12 -> '12'
+    main.innerHTML = '…'
+  },
+  bloque: b => '…',          // opcional: HTML al final de cada bloque del plan
+  ruta: (i, nombre) => '…',  // opcional: HTML dentro de cada ruta
+  ficha: id => '…'           // opcional: HTML al final de cada ficha
+})
+```
+
+- Direcciones: `#<nombre>` y `#<nombre>/<resto>`.
+- Progreso: `leerSeccion(id)` y `guardarSeccion(id, objeto)`. Usan la clave `grado-informatica-v1-<nombre>`. No escribas en `progress`.
+- Si dejas algo en marcha (temporizadores, programas), asigna `cleanup=()=>…` dentro de `pintar`.
+- Puedes usar `$`, `main`, `title(id)`, `link(id)`, `faTexto`, `faBloques`, `faEditor` y las clases `.btn`, `.row`, `.quiz` y `article.fa`.
+- No subas `index.html`: lo genera la construcción y produce conflictos entre ramas. Compruébalo en local con `node build.mjs && node check.mjs` y descártalo con `git checkout index.html`.

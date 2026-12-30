@@ -37,6 +37,8 @@ El laboratorio SQL incluye [sql.js 1.13.0](vendor/LICENSE-sql.js.txt). Ejecuta S
 
 ## Desarrollo
 
+Para añadir una sección nueva, sigue [src/secciones/LEEME.md](src/secciones/LEEME.md).
+
 Con Node.js 22, ejecuta desde la raíz del proyecto:
 
 ```sh

@@ -14,25 +14,35 @@ function header(){
   const n=ids.filter(id=>progress[id]===true).length
   $('header').innerHTML=`<nav><a href="#plan" class="brand"><b>&lt;/&gt;</b> Informática</a>
   <div class="menu">${[['plan','Plan de estudios'],['rutas','Rutas'],['lab','Laboratorio'],['repaso','Repaso'],...seccionesEnOrden().map(s=>[s.id,s.menu])].map(([id,label])=>`<a href="#${id}" class="${(location.hash||'#plan').split('/')[0]==='#'+id?'active':''}">${label}</a>`).join('')}</div>
-  <span class="meter">${n} / ${ids.length} <progress value="${n}" max="${ids.length}"></progress></span></nav>${warning}`
+  <a class="meter" href="#progreso" aria-label="Mi progreso: ${n} de ${ids.length} fichas completadas">${n} / ${ids.length} <progress value="${n}" max="${ids.length}"></progress></a></nav>${warning}`
 }
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function list(){
-  const q=norm(query.trim())
+  const q=query.trim()
+  if(q)return resultados(q)
   let prev='',count=0
   $('#list').innerHTML=blocks.map(b=>{
-    const rows=b.topics.filter(t=>(!pendingOnly||ids.includes(t.id)&&progress[t.id]!==true)&&norm([b.name,t.id,t.name].join(' ')).includes(q))
+    const rows=b.topics.filter(t=>!pendingOnly||progress[t.id]!==true)
     if(!rows.length)return ''
     count+=rows.length
     const heading=prev===b.area?'':`<h2>${b.area}</h2>`
     prev=b.area
     const completed=b.topics.filter(t=>progress[t.id]===true).length
-    return heading+`<details id="b${b.id}" ${q||pendingOnly||b.id==='01'||b.id==='09'?'open':''}>
+    return heading+`<details id="b${b.id}" ${pendingOnly||b.id==='01'||b.id==='09'?'open':''}>
     <summary><small>${b.id}</small><strong>${b.name}</strong><span>${completed}/${b.topics.length} completados</span></summary>
-    ${rows.map(t=>ids.includes(t.id)?link(t.id):`<div class="row pending"><small>${t.id}</small>${t.name}<span>Pendiente</span></div>`).join('')}${anadidos('bloque',b)}</details>`
-  }).join('')||'<p>No hay coincidencias. Prueba otro término o desactiva el filtro.</p>'
-  if(!count&&pendingOnly&&!q)$('#list').innerHTML='<p>Has completado todas las fichas. <a href="#repaso">Ir al repaso →</a></p>'
+    ${rows.map(t=>link(t.id)).join('')}${anadidos('bloque',b)}</details>`
+  }).join('')||'<p>Has completado todas las fichas. <a href="#repaso">Ir al repaso →</a></p>'
   $('#count').textContent=count+(count===1?' tema':' temas')
+}
+let verTodos=''
+function resultados(q){
+  const todos=buscar(indiceBusqueda,q).filter(r=>!pendingOnly||ids.includes(r.href)&&progress[r.href]!==true),visibles=verTodos===q?todos:todos.slice(0,30)
+  $('#list').innerHTML=(visibles.map(r=>{
+    const [seccion]=r.href.split('/'),ficha=ids.includes(r.href)
+    const tipo=ficha?r.href:{casos:'Caso',proyectos:'Proyecto'}[seccion]||seccion
+    return `<a class="row resultado" href="#${r.href}"><small>${tipo}</small><div>${faEscapar(r.titulo)}${r.apartado?`<em>${faTexto(r.apartado)}</em>`:''}</div><span>${ficha&&progress[r.href]===true?'✓ Completado':ficha&&progress[r.href]===false?'Repasar':'Abrir'} →</span></a>`
+  }).join('')||'<p>No hay resultados. Prueba con menos palabras o desactiva el filtro.</p>')+(visibles.length<todos.length?`<p><button class="suelto" id="mas">Ver los ${todos.length} resultados</button></p>`:'')
+  if($('#mas'))$('#mas').onclick=()=>{verTodos=q;list()}
+  $('#count').textContent=todos.length+(todos.length===1?' resultado':' resultados')
 }
 function link(id){
   return `<a class="row" href="#${id}"><small>${id}</small>${title(id)}<span>${progress[id]===true?'✓ Completado':progress[id]===false?'Repasar':'Estudiar'} →</span></a>`
@@ -43,7 +53,7 @@ function plan(){
   <h1>Informática e Ingeniería<br>del Software</h1>
   <a class="btn" href="#${next||'repaso'}">${next?'Estudiar · '+next+' '+title(next):'Repasar las fichas'} →</a></div>
   <aside><label>Laboratorio · Un byte</label><div id="bits"></div><a href="#lab">Experimentar con bits ↗</a></aside></section>
-  <div class="tools"><input type="search" aria-label="Buscar temas" placeholder="Buscar por tema, bloque o código…"><label><input type="checkbox"> Solo pendientes</label><span id="count" aria-live="polite"></span></div><div id="list"></div>`
+  <div class="tools"><input type="search" aria-label="Buscar temas" placeholder="Buscar en todas las fichas, casos y proyectos…"><label><input type="checkbox"> Solo pendientes</label><span id="count" aria-live="polite"></span></div><div id="list"></div>`
   bits(42)
   const search=$('input[type=search]'),filter=$('input[type=checkbox]')
   search.value=query
@@ -100,13 +110,23 @@ function lesson(id){
     $('[role=status]').textContent=(i===correct?'✓ Ficha completada. ':'Vuelve a intentarlo. ')+why
   })
 }
+// El título de la pestaña sigue al de la página.
+function titular(){
+  const h=main.querySelector('h1'),id=location.hash.slice(1),inicio='Informática · Grado autodidacta'
+  document.title=!h||$('.hero')?inicio:(ids.includes(id)?id+' ':'')+h.textContent.trim()+' · Informática'
+}
 function render(){
+  pintarPagina()
+  titular()
+}
+function pintarPagina(){
   cleanup()
   cleanup=()=>{}
   const page=location.hash.slice(1)
   header()
   const [first,...rest]=page.split('/')
-  if(Object.hasOwn(secciones,first))secciones[first].pintar(rest.join('/'))
+  if(page==='progreso')paginaProgreso()
+  else if(Object.hasOwn(secciones,first))secciones[first].pintar(rest.join('/'))
   else if(ids.includes(page)){
     lesson(page)
     const extra=anadidos('ficha',page)

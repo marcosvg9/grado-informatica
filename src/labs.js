@@ -6,6 +6,7 @@ function editor(example,id,sql=false){
   <div class="actions"><button id="run" class="btn">▶ Ejecutar</button><button id="restore">Restaurar ejemplo</button></div>
   <pre id="result" aria-live="polite">Pulsa Ejecutar para ver el resultado.</pre>
   <small>${sql?'Máximo de 100 filas de salida. Los borradores de cada ejemplo se guardan por separado.':'Entorno local limitado a Python básico. Usa variables en lugar de input(). Sin acceso a archivos del equipo ni paquetes externos.'}</small>`
+  editorComodo($('#source'),sql?'sql':'python')
   const field=$('#source'), out=$('#result'),run=$('#run')
   const draft=key+'-codigo-'+id
   field.value=example
@@ -35,7 +36,7 @@ function editor(example,id,sql=false){
       worker=new Worker(url)
       run.textContent='Detener'
       out.textContent='Ejecutando…'
-      worker.onmessage=({data})=>stop(data.text)
+      worker.onmessage=({data})=>{const ayuda=!sql&&data.error?explicaError(data.text):'';stop(data.text+(ayuda?'\n\n'+ayuda:''))}
       worker.onerror=e=>stop('Error del intérprete. '+e.message)
       timer=setTimeout(()=>stop('Tiempo agotado. Revisa el código.'),3500)
       worker.postMessage(field.value)

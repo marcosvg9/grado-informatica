@@ -4,9 +4,9 @@ import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
+const {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
+  '\nreturn {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,300)
 assert.equal(Object.keys(fichas).length,240)
@@ -23,6 +23,16 @@ for(const [id,f] of Object.entries(ampliadas)){
   }
   for(const [,url] of f.fuentes)assert(url.startsWith('https://'),id+' '+url)
 }
+// Ninguna ficha puede pedirse a sí misma a través de sus conocimientos previos.
+const visto={}
+const seguir=(id,camino)=>{
+  assert(visto[id]!==1,'Conocimientos previos en círculo: '+[...camino,id].join(' → '))
+  if(visto[id])return
+  visto[id]=1
+  ampliadas[id]?.requiere.forEach(otra=>seguir(otra,[...camino,id]))
+  visto[id]=2
+}
+Object.keys(ampliadas).forEach(id=>seguir(id,[]))
 for(const [id,[idea,practice,question,opts,index,reason]] of Object.entries(fichas)){
   assert(ids.has(id),id)
   assert([idea,practice,question,reason,...opts].every(x=>x?.trim()),id)
@@ -93,4 +103,12 @@ for(const [name,datos] of Object.entries(datosSecciones)){
   if(existsSync(file))await (await import(file)).default({datos,blocks,routes,ids,assert})
   console.log('Sección',name,'verificada.')
 }
+// El buscador encuentra palabras que no están en los títulos, sin confundir «git» con «digital».
+const busca=q=>buscar(indiceBusqueda,q).map(r=>r.href)
+assert(busca('dijkstra').includes('12.07')&&busca('quicksort').length&&busca('deadlock').includes('07.07'))
+assert.equal(busca('búsqueda binaria')[0],'12.03')
+assert.equal(busca('12.0').length,9)
+assert(!busca('git').includes('05.01')&&!busca('zzzz').length)
+assert.match(explicaError("IndexError: list index out of range on line 2"),/^Línea 2\. /)
+assert.equal(explicaError('10'),'')
 console.log(Object.keys(fichas).length,'fichas y',Object.keys(ampliadas).length,'ampliadas verificadas. Pruebas de laboratorios superadas.')

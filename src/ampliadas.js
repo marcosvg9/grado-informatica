@@ -97,6 +97,7 @@ function faPruebas(casos){
 function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
   host.innerHTML=`<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código Python editable"></textarea>
   <div class="actions"><button class="btn">${casos?'▶ Comprobar':'▶ Ejecutar'}</button><button class="suave">${casos?'Empezar de nuevo':'Restaurar ejemplo'}</button></div><pre class="salida" aria-live="polite" hidden></pre>`
+  editorComodo(host.querySelector('textarea'))
   const campo=host.querySelector('textarea'),[correr,volver]=host.querySelectorAll('button'),out=host.querySelector('.salida')
   const nombre=correr.textContent,borrador=key+'-codigo-'+id
   let trabajador,reloj
@@ -120,8 +121,8 @@ function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
       correr.textContent='Detener';decir('Ejecutando…')
       trabajador.onmessage=({data})=>{
         if(saltadas)data.text=data.text.replace(/on line (\d+)/g,(_,n)=>n>saltadas?'on line '+(n-saltadas):'en el código de un paso anterior')
-        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/)
-        parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd())
+        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/),ayuda=data.error?explicaError(data.text):''
+        parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd()+(ayuda?'\n\n'+ayuda:''))
         if(nota&&nota[1]===nota[2])alAprobar(campo.value)
       }
       trabajador.onerror=e=>parar('Error del intérprete. '+e.message)

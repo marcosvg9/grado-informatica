@@ -34,10 +34,23 @@ const sections=readdirSync('src/secciones',{withFileTypes:true}).filter(d=>d.isD
   }
   if(existsSync(dir+'datos'))for(const file of readdirSync(dir+'datos').filter(f=>f.endsWith('.js')).sort())
     vm.runInContext('{'+read(dir+'datos/'+file)+'\n}',context,{filename:dir+'datos/'+file})
-  return {name,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
+  return {name,data,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
 })
+// Índice del buscador: fichas, casos, proyectos y laboratorios.
+const lista=x=>typeof x==='string'?[x]:Array.isArray(x)?x.flatMap(lista):x&&typeof x==='object'?Object.entries(x).flatMap(([k,v])=>['figura','src','codigo','solucion','plantilla','casos','fuentes','py','orden'].includes(k)?[]:lista(v)):[]
+const documentos=Object.entries(JSON.parse(vm.runInContext('JSON.stringify(ampliadas)',context))).map(([id,f])=>({
+  href:id,titulo:topics.find(t=>t.id===id).name,apartados:[...f.desarrollo.map(s=>s.t),...f.formal.map(x=>x.n),f.ejemplo.t,f.reto.t],texto:lista(f).join(' ')}))
+for(const s of sections){
+  const uno=(id,x,apartados)=>documentos.push({href:s.name+'/'+id,titulo:x.titulo,apartados,texto:lista(x).join(' ')})
+  if(s.name==='casos')for(const [id,x] of Object.entries(s.data))uno(id,x,[])
+  if(s.name==='proyectos')for(const [id,x] of Object.entries(s.data))uno(id,x,x.pasos.map(p=>p.t))
+}
+vm.runInContext(read('src/buscador.js'),context,{filename:'src/buscador.js'})
+context.documentos=documentos
+const indice=embed(vm.runInContext('JSON.stringify(construirIndice(documentos))',context))
 writeFileSync('index.html',`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informática · Grado autodidacta</title>
 <style>${read('src/style.css')}
+${read('src/estudio.css')}
 ${read('src/ampliadas.css')}
 ${sections.map(s=>s.css).join('\n')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
 <script>const {blocks,routes}=${JSON.stringify({blocks,routes})}
@@ -54,6 +67,10 @@ ${read('src/fase7.js')}
 ${read('src/especializacion.js')}
 const sqlSource=${JSON.stringify('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js')).replaceAll('<','\\u003c')}
 const workerSource=${JSON.stringify('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js')).replaceAll('<','\\u003c')}
+${read('src/buscador.js')}
+const indiceBusqueda=${indice}
+${read('src/editor.js')}
+${read('src/progreso.js')}
 ${read('src/labs.js')}
 ${read('src/ampliadas.js')}
 Object.assign(ampliadas,${extended})

@@ -3,8 +3,8 @@ ampliar('11.01',{
 minutos:50,
 clave:'Un array guarda los elementos seguidos en memoria, y por eso llegar a cualquiera cuesta lo mismo. Uno dinámico reserva espacio de sobra y, cuando se llena, copia todo a un bloque mayor. Si el bloque se duplica, esas copias salen baratas en promedio.',
 objetivos:['Calcular la dirección de un elemento a partir de su índice.','Distinguir longitud y capacidad.','Justificar que añadir al final tiene coste amortizado constante.','Prever el coste de insertar o borrar en cada posición.'],
-requiere:['09.07','12.01','06.08'],
-abre:['11.02','11.03','11.05','11.09'],
+requiere:['09.07','06.08'],
+abre:['12.01','11.02','11.03','11.05','11.09'],
 desarrollo:[
 {t:'Elementos seguidos en memoria',p:[
 'La memoria es una fila larguísima de casillas numeradas. Un **array** ocupa casillas seguidas y todos sus elementos tienen el mismo tamaño. Si empieza en la dirección 1.000 y cada elemento ocupa 8 bytes, el elemento 5 está en 1.000 + 5 × 8 = 1.040.',

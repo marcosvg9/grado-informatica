@@ -1,16 +1,17 @@
-name: Publicar web
+name: Comprobar y publicar la web
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   preparar:
@@ -22,6 +23,10 @@ jobs:
           node-version: 22
       - run: node build.mjs
       - run: node check.mjs
+      - name: Ejecutar el Python de las fichas
+        run: node herramientas/validar-fichas.mjs
+      - name: Ejecutar el Python de los exámenes
+        run: node src/secciones/examenes/validar.mjs
       - run: mkdir dist && cp index.html dist/
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -30,6 +35,7 @@ jobs:
 
   publicar:
     needs: preparar
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

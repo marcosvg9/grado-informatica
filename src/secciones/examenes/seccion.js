@@ -192,6 +192,7 @@ function exHacer(e){
         host.innerHTML=`<h3>${faTexto(q.t)}</h3>${faBloques(q.p)}<p>Dos de las ${q.casos.length} pruebas con las que se corrige:</p><pre tabindex="0"><code>${faEscapar(dos.map(([a,b])=>a+'  →  '+b).join('\n'))}</code></pre>
         <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Tu programa"></textarea><div class="actions"><button class="btn">▶ Probar</button><button class="suave">Empezar de nuevo</button></div><pre class="salida" aria-live="polite" hidden></pre>`
         const campo=host.querySelector('textarea'),[probar,volver]=host.querySelectorAll('.actions button'),out=host.querySelector('.salida')
+        editorComodo(campo)
         campo.value=i.r
         campo.rows=Math.min(24,Math.max(10,i.r.split('\n').length+3))
         campo.oninput=()=>{i.r=campo.value;exGuardar();numeros()}

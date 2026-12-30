@@ -402,7 +402,7 @@ test:[
 ['¿Qué efecto tiene doblar el ancho de banda, con la misma relación señal ruido?',['Dobla la capacidad','Suma 1 bit por segundo','No cambia nada'],0,'B multiplica directamente al logaritmo.'],
 ['¿Por qué un borrado es menos grave que un error?',['Porque sabes qué posición falta','Porque el dato llega, aunque sea dudoso','Porque altera menos bits'],0,'Con la posición conocida, la misma redundancia recupera el doble de fallos.'],
 ['Una relación de 30 dB, ¿qué proporción es?',['1.000','30','10.000'],0,'10 elevado a 30/10.']],
-fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Curso Information Theory (inglés)','https://www.inf.ed.ac.uk/teaching/courses/it/2014']]
+fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Programa del curso Information Theory (inglés)','https://www.drps.ed.ac.uk/21-22/dpt/cxinfr11087.htm']]
 })
 
 ampliar('26.05',{
@@ -504,7 +504,7 @@ test:[
 ['En Hamming (7,4), el síndrome vale 6. ¿Qué haces?',['Inviertes la posición 6','Pides el mensaje de nuevo','Inviertes las posiciones 2 y 4'],0,'Fallan las paridades 2 y 4, y la única posición vigilada solo por esas dos es la 6.'],
 ['¿Por qué usa Ethernet un CRC y no un código corrector?',['Porque es barato volver a enviar la trama','Porque no se pueden corregir tramas','Porque el cable no produce errores'],0,'Detectar cuesta 4 bytes. La trama dañada se descarta y otra capa la repite si hace falta.'],
 ['Reed-Solomon añade 4 bytes. ¿Cuántos bytes perdidos en posiciones conocidas recupera?',['4','2','8'],0,'Si no se conocen las posiciones, solo la mitad.']],
-fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Curso Information Theory (inglés)','https://www.inf.ed.ac.uk/teaching/courses/it/2014']]
+fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Programa del curso Information Theory (inglés)','https://www.drps.ed.ac.uk/21-22/dpt/cxinfr11087.htm']]
 })
 
 ampliar('26.06',{

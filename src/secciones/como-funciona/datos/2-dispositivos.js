@@ -45,7 +45,7 @@ test:[
 ['¿Para qué sirve el paquete de arranque temporal?',['Para abrir el disco definitivo','Para guardar la última sesión','Para reparar archivos dañados'],0,'Lleva los controladores que hacen falta para llegar a la partición principal.']],
 practica:[['Ejecuta instrucciones en una CPU simulada','cpu'],['Caso real: CrowdStrike y el dato número 21','casos/crowdstrike']],
 fichas:['07.01','07.03','01.02'],
-fuentes:[['Ubuntu · Boot process overview (en inglés)','https://ubuntu.com/os/docs/latest/explanation/system-management/boot-process/boot-process-overview/'],['Rocky Linux · Secure Boot (en inglés)','https://docs.rockylinux.org/rocky_insights/blogs/secure_boot_1/']]
+fuentes:[['Ubuntu · Boot process overview (en inglés)','https://ubuntu.com/os/docs/latest/explanation/system-management/boot-process/boot-process-overview/'],['Ubuntu · Secure Boot (en inglés)','https://documentation.ubuntu.com/security/docs/security-features/platform-protections/secure-boot/']]
 })
 
 dato('fabricar-chip',{grupo:'dispositivos',orden:2,
@@ -250,7 +250,7 @@ test:[
 ['¿Qué manda tu móvil a los satélites?',['Su posición','Su hora','Nada'],2,'Solo recibe. El cálculo se hace dentro del aparato.']],
 practica:[['Caso real: el misil Patriot y la décima parte de un segundo','casos/patriot'],['Proyecto: simulador de vuelo','proyectos/vuelo']],
 fichas:['02.04','23.08','30.03'],
-fuentes:[['GPS.gov · How GPS works (en inglés)','https://www.gps.gov/multimedia/poster/poster-web.pdf'],['Wikipedia · Global Positioning System (en inglés)','https://en.wikipedia.org/wiki/Global_Positioning_System']]
+fuentes:[['SparkFun · GPS Basics (en inglés)','https://learn.sparkfun.com/tutorials/gps-basics'],['Wikipedia · Global Positioning System (en inglés)','https://en.wikipedia.org/wiki/Global_Positioning_System']]
 })
 
 dato('pulso',{grupo:'dispositivos',orden:6,

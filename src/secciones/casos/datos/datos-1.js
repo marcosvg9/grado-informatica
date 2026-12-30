@@ -149,7 +149,7 @@ test:[
 ['¿Qué control detecta antes el problema?',['Comparar filas enviadas con filas cargadas','Mirar si el total es positivo','Hacer una copia de la plantilla'],0,'El total parecía razonable todos los días.'],
 ['¿Pasar a XLSX resolvía el problema de fondo?',['No, solo ponía el tope más lejos','Sí, porque no tiene límite','Sí, porque avisa por correo'],0,'También tiene un máximo. Lo que falta es comprobar que llega todo.']],
 fichas:['20.01','20.07','20.10','15.02'],
-fuentes:[['Gobierno del Reino Unido, comunicado sobre los casos retrasados (en inglés)','https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases'],['BBC, el papel de Excel, copia abreviada','https://efcog.org/wp-content/uploads/Wgs/Safety%20Working%20Group/_Quality%20Assurance%20Subgroup/Software%20QA/Meeting%20Records/2020%20FALL%2C%20VIRTUAL/BBC%20News%20Excel%20Issue%20with%20Covid-19%20results_shortened.pdf'],['ICAEW, los límites de cada formato','https://icaew.com/technical/technology/excel-community/excel-community-articles/2020/excel-tip-of-the-week-366-lost-coronavirus-cases']]
+fuentes:[['Gobierno del Reino Unido, comunicado sobre los casos retrasados (en inglés)','https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases'],['The Conversation, errores de Excel en el Gobierno británico (en inglés)','https://theconversation.com/excel-errors-the-uk-government-has-an-embarrassingly-long-history-of-spreadsheet-horror-stories-147606'],['ICAEW, los límites de cada formato','https://icaew.com/technical/technology/excel-community/excel-community-articles/2020/excel-tip-of-the-week-366-lost-coronavirus-cases']]
 })
 
 dato('the-dao',{

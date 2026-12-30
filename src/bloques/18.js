@@ -114,9 +114,9 @@ errores:[
 test:[
 ['Envías una petición y no hay respuesta. ¿Qué sabes?',['Que no se ha ejecutado','Que el servidor está caído','Que no se puede saber si se ejecutó'],2,'Se ha podido perder la petición o la respuesta.'],
 ['Dos peticiones independientes tardan 50 y 80 ms. A la vez, ¿cuánto se espera?',['130 ms','80 ms','65 ms'],1,'Se espera a la más lenta.'],
-['¿Qué conviene hacer con un correo de confirmación?',['Enviarlo de forma asíncrona','Bloquear la respuesta hasta que se envíe','No enviarlo'],0,'La persona no necesita esperar y un fallo del correo no debe anular la operación.'],
+['¿Qué conviene hacer con un correo de confirmación?',['Enviarlo de forma asíncrona','Bloquear la respuesta hasta que se envíe','Enviarlo antes de guardar la operación'],0,'La persona no necesita esperar y un fallo del correo no debe anular la operación.'],
 ['En un `.proto`, ¿qué no se puede hacer?',['Reutilizar el número de un campo borrado','Añadir un campo con otro número','Cambiar el nombre de un campo'],0,'Los programas antiguos interpretarían el dato nuevo como el campo viejo.'],
-['Una petición necesita 3 servicios al 99 %. ¿Qué disponibilidad queda?',['99 %','Unos 97 %','33 %'],1,'0,99 al cubo es 0,970.']],
+['Una petición necesita 3 servicios al 99 %. ¿Qué disponibilidad queda?',['99 %','97 %','96 %'],1,'0,99 al cubo es 0,970.']],
 fuentes:[['gRPC · Core concepts (inglés)','https://grpc.io/docs/what-is-grpc/core-concepts/'],['Microsoft · gRPC en aplicaciones de nube (inglés)','https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/grpc'],['gRPC · Introduction (inglés)','https://grpc.io/docs/what-is-grpc/introduction/']]
 })
 ampliar('18.02',{
@@ -198,11 +198,11 @@ errores:[
 ['Reintentar un cobro sin clave','La primera petición pudo completarse. Podrías cobrar dos veces.'],
 ['Poner reintentos en todas las capas','Se multiplican entre sí. Elige una.']],
 test:[
-['¿Por qué puede ser peor un servicio lento que uno caído?',['Porque retiene los recursos de quien espera','Porque gasta más electricidad','Porque no se puede detectar'],0,'Un fallo inmediato libera el hilo. Una espera larga lo ocupa.'],
-['¿Para qué sirve el azar en la espera?',['Para que los clientes no reintenten todos a la vez','Para esperar menos','Para saltarse el límite'],0,'Reparte los reintentos en el tiempo.'],
-['Un cortacircuitos abierto recibe una petición. ¿Qué hace?',['La envía y espera','La rechaza al momento','La guarda para después'],1,'Evita la espera y descarga al servicio averiado.'],
+['¿Por qué puede ser peor un servicio lento que uno caído?',['Porque retiene los recursos de quien espera','Porque sus respuestas llegan equivocadas','Porque los reintentos dejan de funcionar'],0,'Un fallo inmediato libera el hilo. Una espera larga lo ocupa.'],
+['¿Para qué sirve el azar en la espera?',['Para que los clientes no reintenten todos a la vez','Para que cada cliente espere menos en total','Para que el servidor no cuente los intentos'],0,'Reparte los reintentos en el tiempo.'],
+['Un cortacircuitos abierto recibe una petición. ¿Qué hace?',['La envía con menos plazo','La rechaza al momento','La guarda hasta cerrarse'],1,'Evita la espera y descarga al servicio averiado.'],
 ['¿Qué error tiene sentido reintentar?',['422, datos no válidos','503, no disponible','401, sin identificar'],1,'Los otros dos se repetirán igual si no cambia la petición.'],
-['Han pasado 900 ms de un presupuesto de 1 segundo. ¿Qué haces con la siguiente llamada, que suele tardar 300?',['Llamar con el límite habitual','Responder ya con lo que hay o con un error','Reintentar tres veces'],1,'Nadie esperará ese resultado. Hacerla solo gasta recursos.']],
+['Han pasado 900 ms de un presupuesto de 1 segundo. ¿Qué haces con la siguiente llamada, que suele tardar 300?',['Hacerla con su límite de siempre','Responder ya con lo que hay o con un error','Hacerla y pedir al cliente que espere más'],1,'Nadie esperará ese resultado. Hacerla solo gasta recursos.']],
 fuentes:[['Amazon Builders\' Library · Timeouts, retries, and backoff with jitter (inglés)','https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/'],['AWS Well-Architected · Control and limit retry calls (inglés)','https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_limit_retries.html'],['gRPC · Deadlines (inglés)','https://grpc.io/docs/guides/deadlines/']]
 })
 ampliar('18.03',{
@@ -284,11 +284,11 @@ errores:[
 ['Entender CAP como «elige dos de tres»','La partición no se elige. Se decide qué hacer cuando ocurre.'],
 ['Llamar eventual a «pronto»','No hay plazo garantizado. Si importa, mídelo y fija un límite.']],
 test:[
-['N = 3, W = 1, R = 2. ¿Se puede leer un valor antiguo?',['No, porque R es mayoría','Sí, porque R + W no es mayor que N','Solo si falla el líder'],1,'1 + 2 = 3. La lectura puede preguntar justo a las dos que no se actualizaron.'],
-['¿Qué se arriesga con replicación asíncrona?',['Perder las últimas escrituras confirmadas si cae el líder','Que no se pueda leer','Que las escrituras sean lentas'],0,'El líder confirma antes de que las tengan los demás.'],
-['Dos nodos creen ser el líder. ¿Cómo se evita?',['Exigiendo una mayoría para serlo','Con un reloj más preciso','Añadiendo caché'],0,'No pueden existir dos mayorías distintas al mismo tiempo.'],
-['Cambias tu perfil y al recargar ves el anterior. ¿Qué garantía falta?',['Leer lo propio','Durabilidad','Atomicidad'],0,'Tus lecturas deben incluir tus escrituras anteriores.'],
-['¿Qué dato tolera mejor la consistencia eventual?',['La última plaza libre al reservar','El contador de visitas de una página','El saldo antes de un cargo'],1,'Un retraso de segundos no cambia ninguna decisión importante.']],
+['N = 3, W = 1, R = 2. ¿Se puede leer un valor antiguo?',['No, porque R = 2 ya es mayoría','Sí, porque R + W no es mayor que N','Solo si falla el líder'],1,'1 + 2 = 3. La lectura puede preguntar justo a las dos que no se actualizaron.'],
+['¿Qué se arriesga con replicación asíncrona?',['Perder escrituras confirmadas si cae el líder','Que cada escritura espere a la copia lenta','Que las copias no puedan atender lecturas'],0,'El líder confirma antes de que las tengan los demás.'],
+['Dos nodos creen ser el líder. ¿Cómo se evita?',['Exigiendo una mayoría para serlo','Eligiendo el reloj más preciso','Con un número par de nodos'],0,'No pueden existir dos mayorías distintas al mismo tiempo.'],
+['Cambias tu perfil y al recargar ves el anterior. ¿Qué garantía falta?',['Leer lo propio','Durabilidad','Lecturas monótonas del líder'],0,'Tus lecturas deben incluir tus escrituras anteriores.'],
+['¿Qué dato tolera mejor la consistencia eventual?',['Las plazas libres al confirmar','El contador de visitas de una página','El saldo disponible antes de un cargo'],1,'Un retraso de segundos no cambia ninguna decisión importante.']],
 fuentes:[['Ongaro y Ousterhout · In Search of an Understandable Consensus Algorithm, Raft (PDF, inglés)','https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf'],['PostgreSQL · High Availability, Load Balancing, and Replication (inglés)','https://www.postgresql.org/docs/current/high-availability.html'],['Teorema CAP · Wikipedia','https://es.wikipedia.org/wiki/Teorema_CAP']]
 })
 ampliar('18.04',{
@@ -409,11 +409,11 @@ errores:[
 ['Depender de la caché para aguantar','Si al vaciarse cae el sistema, ya no es una mejora, es una pieza crítica y hay que tratarla como tal.'],
 ['Medir solo la velocidad del acierto','La media depende de los fallos. Mira el percentil 99, que casi siempre es un fallo.']],
 test:[
-['¿Qué orden es correcto al modificar un dato?',['Borrar la clave y después escribir en la base','Escribir en la base y después borrar la clave','Solo escribir en la caché'],1,'Al revés, una lectura intermedia volvería a guardar el valor viejo.'],
-['Subes los aciertos del 80 % al 90 %. ¿Qué pasa con la carga del origen?',['Baja un 10 %','Baja a la mitad','No cambia'],1,'Los fallos pasan del 20 % al 10 %.'],
-['¿Qué expulsa LRU?',['Lo que más ocupa','Lo que lleva más tiempo sin usarse','Lo último que entró'],1,'Supone que lo usado hace poco volverá a usarse.'],
-['Caduca una clave muy pedida y la base se satura. ¿Qué ayuda?',['Que solo una petición la recalcule','Reducir la caducidad','Quitar los índices'],0,'Las demás esperan ese resultado o reciben el anterior.'],
-['¿Cómo se guarda un año un archivo de estilos sin mostrar versiones viejas?',['Con una huella del contenido en su nombre','Con `no-store`','Pidiendo al usuario que recargue'],0,'Cada versión tiene otra dirección, así que nunca se confunden.']],
+['¿Qué orden es correcto al modificar un dato?',['Borrar la clave y después escribir en la base','Escribir en la base y después borrar la clave','Escribir solo en la caché y no tocar la base'],1,'Al revés, una lectura intermedia volvería a guardar el valor viejo.'],
+['Subes los aciertos del 80 % al 90 %. ¿Qué pasa con la carga del origen?',['Baja un 10 %','Baja a la mitad','Baja al 90 % de la que había'],1,'Los fallos pasan del 20 % al 10 %.'],
+['¿Qué expulsa LRU?',['Lo que se ha pedido menos veces en total','Lo que lleva más tiempo sin usarse','Lo que entró primero, aunque se siga usando'],1,'Supone que lo usado hace poco volverá a usarse.'],
+['Caduca una clave muy pedida y la base se satura. ¿Qué ayuda?',['Que solo una petición la recalcule','Que las claves caduquen a la vez','Acortar la caducidad de esa clave'],0,'Las demás esperan ese resultado o reciben el anterior.'],
+['¿Cómo se guarda un año un archivo de estilos sin mostrar versiones viejas?',['Con una huella del contenido en su nombre','Con `no-store` en la respuesta del archivo','Con un año de caducidad y el mismo nombre'],0,'Cada versión tiene otra dirección, así que nunca se confunden.']],
 fuentes:[['Redis · Key eviction (inglés)','https://redis.io/docs/latest/develop/reference/eviction/'],['Redis · Cache-aside (inglés)','https://redis.io/docs/latest/develop/use-cases/cache-aside/'],['Microsoft · Caching guidance (inglés)','https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching']]
 })
 ampliar('18.05',{
@@ -536,11 +536,11 @@ errores:[
 ['Usar una cola para algo que necesita respuesta inmediata','Acabas inventando una forma de esperar a que vuelva el resultado. Haz una petición normal.'],
 ['Vigilar solo el tamaño de la cola','Mil mensajes pueden ser un segundo o un día. La edad del más antiguo dice cuánto espera la gente.']],
 test:[
-['El consumidor se cae después de trabajar y antes de confirmar. ¿Qué hace la cola?',['Elimina el mensaje','Lo entrega de nuevo','Lo envía a fallidos'],1,'No sabe que el trabajo se hizo. Por eso debe poder repetirse.'],
-['¿Qué problema resuelve la bandeja de salida?',['Guardar un cambio y publicar su aviso sin que falte uno de los dos','Acelerar la cola','Ordenar los mensajes'],0,'Las dos cosas se escriben en la misma transacción.'],
-['Llegan 100 mensajes por minuto y se procesan 80, siempre. ¿Qué ocurre?',['La cola se estabiliza en 20','La cola crece sin límite','Se pierden 20 por minuto'],1,'Una cola absorbe picos, no una falta permanente de capacidad.'],
-['Varios equipos quieren leer los mismos sucesos y volver a leer los de ayer. ¿Qué encaja?',['Un registro de sucesos','Una cola que borra al confirmar','Una caché'],0,'El registro conserva los sucesos y cada grupo lleva su posición.'],
-['¿Cómo mantienes el orden de los cambios de cada pedido?',['Con más consumidores','Repartiendo por el identificador del pedido','Con una caducidad'],1,'Los del mismo pedido van a la misma partición y se procesan en orden.']],
+['El consumidor se cae después de trabajar y antes de confirmar. ¿Qué hace la cola?',['Elimina el mensaje','Lo entrega de nuevo','Lo da por hecho'],1,'No sabe que el trabajo se hizo. Por eso debe poder repetirse.'],
+['¿Qué problema resuelve la bandeja de salida?',['Que se guarde un cambio y se pierda su aviso','Que un mensaje se entregue dos veces','Que los mensajes lleguen desordenados'],0,'Las dos cosas se escriben en la misma transacción.'],
+['Llegan 100 mensajes por minuto y se procesan 80, siempre. ¿Qué ocurre?',['La cola se estabiliza en 20 mensajes','La cola crece sin límite','Se pierden 20 mensajes por minuto'],1,'Una cola absorbe picos, no una falta permanente de capacidad.'],
+['Varios equipos quieren leer los mismos sucesos y volver a leer los de ayer. ¿Qué encaja?',['Un registro de sucesos','Una cola de trabajos','Una caché compartida'],0,'El registro conserva los sucesos y cada grupo lleva su posición.'],
+['¿Cómo mantienes el orden de los cambios de cada pedido?',['Añadiendo más consumidores','Repartiendo por el identificador del pedido','Ordenándolos por la hora de llegada'],1,'Los del mismo pedido van a la misma partición y se procesan en orden.']],
 fuentes:[['RabbitMQ · Consumer Acknowledgements and Publisher Confirms (inglés)','https://www.rabbitmq.com/docs/confirms'],['Microservices.io · Transactional outbox (inglés)','https://microservices.io/patterns/data/transactional-outbox.html'],['Microservices.io · Idempotent consumer (inglés)','https://microservices.io/patterns/communication-style/idempotent-consumer.html']]
 })
 ampliar('18.06',{
@@ -655,11 +655,11 @@ errores:[
 ['Dejar la ocupación en el límite','Al caer una copia, el resto se satura y cae detrás. Reserva margen.'],
 ['Apagar sin drenar','Cada despliegue corta peticiones a medias.']],
 test:[
-['Las peticiones duran entre 10 ms y 10 s. ¿Qué regla reparte mejor?',['Por turnos','Menos conexiones','Siempre a la primera'],1,'Tiene en cuenta el trabajo que sigue en curso.'],
-['¿Qué permite la capa 7 y la 4 no?',['Repartir según la ruta HTTP','Repartir conexiones TCP','Usar varias copias'],0,'Hay que leer la petición para conocer su ruta.'],
-['¿Por qué se exigen varios fallos antes de retirar una copia?',['Para no reaccionar a un tropiezo aislado','Para ahorrar peticiones','Porque lo exige HTTP'],0,'Evita entradas y salidas continuas.'],
-['Pasas de 4 a 5 copias con `h(clave) mod n`. ¿Qué ocurre?',['Se mueve el 20 % de las claves','Se mueven casi todas','No se mueve ninguna'],1,'Cambia el 80 %. La huella consistente mueve cerca del 20 %.'],
-['¿Qué hace el drenaje?',['Vacía la caché','Deja terminar lo que está en curso antes de apagar','Borra los registros'],1,'No entran peticiones nuevas y las actuales acaban.']],
+['Las peticiones duran entre 10 ms y 10 s. ¿Qué regla reparte mejor?',['Por turnos','Menos conexiones','Al azar entre todas'],1,'Tiene en cuenta el trabajo que sigue en curso.'],
+['¿Qué permite la capa 7 y la 4 no?',['Repartir según la ruta HTTP','Repartir conexiones TCP entre copias','Retirar una copia que no responde'],0,'Hay que leer la petición para conocer su ruta.'],
+['¿Por qué se exigen varios fallos antes de retirar una copia?',['Para no reaccionar a un tropiezo aislado','Para dejar que la copia termine de arrancar','Para que reciba más peticiones'],0,'Evita entradas y salidas continuas.'],
+['Pasas de 4 a 5 copias con `h(clave) mod n`. ¿Qué ocurre?',['Se mueve el 20 %','Se mueven casi todas','Se mueve la mitad'],1,'Cambia el 80 %. La huella consistente mueve cerca del 20 %.'],
+['¿Qué hace el drenaje?',['Pasa a otra copia las peticiones a medias','Deja terminar lo que está en curso antes de apagar','Cierra las conexiones abiertas y apaga'],1,'No entran peticiones nuevas y las actuales acaban.']],
 fuentes:[['nginx · Using nginx as HTTP load balancer (inglés)','https://nginx.org/en/docs/http/load_balancing.html'],['NGINX · HTTP Load Balancing (inglés)','https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/'],['Balanceador de carga · Wikipedia','https://es.wikipedia.org/wiki/Balanceador_de_carga']]
 })
 ampliar('18.07',{
@@ -793,11 +793,11 @@ errores:[
 ['Poner una clave en la imagen','Queda en las capas aunque la borres. Pásala al arrancar.'],
 ['Ejecutar como administrador','Si alguien toma el control del programa, tendrá más a su alcance. Añade `USER`.']],
 test:[
-['¿Qué comparten los contenedores de una máquina?',['El núcleo del sistema','El sistema de archivos completo','La memoria del proceso'],0,'Por eso arrancan rápido y aíslan menos que una máquina virtual.'],
-['¿Por qué se copia antes el archivo de dependencias que el código?',['Para no reinstalarlas cuando solo cambia el código','Porque Docker lo exige','Para que ocupe menos'],0,'La capa de instalación queda antes del cambio y sale de la caché.'],
-['Copias una clave y la borras en la instrucción siguiente. ¿Está segura?',['Sí, ya no aparece','No, sigue en la capa anterior','Solo si la imagen es pequeña'],1,'Las capas no se modifican. Se puede extraer.'],
-['`-p 8080:8000`. ¿A qué puerto te conectas desde tu máquina?',['8000','8080','A los dos'],1,'Primero va el de la máquina y después el del contenedor.'],
-['Eliminas el contenedor de la base de datos y creas otro con el mismo volumen. ¿Y los datos?',['Se conservan','Se pierden','Hay que volver a construir la imagen'],0,'El volumen tiene vida propia.']],
+['¿Qué comparten los contenedores de una máquina?',['El núcleo del sistema','La memoria de los procesos','La memoria del proceso'],0,'Por eso arrancan rápido y aíslan menos que una máquina virtual.'],
+['¿Por qué se copia antes el archivo de dependencias que el código?',['Para no reinstalarlas cuando solo cambia el código','Para que la imagen no lleve herramientas de más','Para instalar versiones más recientes'],0,'La capa de instalación queda antes del cambio y sale de la caché.'],
+['Copias una clave y la borras en la instrucción siguiente. ¿Está segura?',['Sí, porque la imagen final ya no la muestra','No, sigue en la capa anterior','Sí, si la imagen se guarda en un registro privado'],1,'Las capas no se modifican. Se puede extraer.'],
+['`-p 8080:8000`. ¿A qué puerto te conectas desde tu máquina?',['8000','8080','80'],1,'Primero va el de la máquina y después el del contenedor.'],
+['Eliminas el contenedor de la base de datos y creas otro con el mismo volumen. ¿Y los datos?',['Se conservan en el volumen','Se pierden con el contenedor','Se copian a la imagen nueva'],0,'El volumen tiene vida propia.']],
 fuentes:[['Docker · Building best practices (inglés)','https://docs.docker.com/build/building/best-practices/'],['Docker · Optimize cache usage in builds (inglés)','https://docs.docker.com/build/cache/optimize/'],['Docker · Multi-stage builds (inglés)','https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/']]
 })
 ampliar('18.08',{
@@ -927,11 +927,11 @@ errores:[
 ['No poner `requests`','El planificador amontona Pods sin saber cuánto necesitan y el escalado por procesador no funciona.'],
 ['Desplegar con la etiqueta `latest`','No sabes qué versión corre ni puedes volver a la anterior.']],
 test:[
-['Borras a mano un Pod de un Deployment de 3. ¿Qué pasa?',['Quedan 2','Se crea otro','Se borra el Deployment'],1,'El estado deseado sigue siendo 3.'],
-['Falla la comprobación `readiness`. ¿Qué hace Kubernetes?',['Reinicia el contenedor','Deja de enviarle tráfico','Borra el Service'],1,'El reinicio corresponde a `liveness`.'],
-['Un contenedor supera su límite de memoria. ¿Qué ocurre?',['Va más despacio','Se termina el proceso','Se amplía el límite'],1,'La memoria no se puede dar a plazos. Con el procesador sí se frena.'],
-['Un Service no llega a ningún Pod y todos funcionan. ¿Qué miras primero?',['Las etiquetas del selector y si están preparados','El tamaño de la imagen','El número de máquinas'],0,'Son las dos condiciones para entrar en el reparto.'],
-['Tienes una web pequeña y una base de datos. ¿Qué es razonable?',['Un clúster propio en tres regiones','Un servicio gestionado o una máquina con Compose','Un StatefulSet por página'],1,'La complejidad de Kubernetes necesita un problema que la justifique.']],
+['Borras a mano un Pod de un Deployment de 3. ¿Qué pasa?',['Quedan 2 en marcha','Se crea otro en su lugar','El Deployment pasa a pedir 2'],1,'El estado deseado sigue siendo 3.'],
+['Falla la comprobación `readiness`. ¿Qué hace Kubernetes?',['Reinicia el contenedor','Deja de enviarle tráfico','Mueve el Pod a otra máquina'],1,'El reinicio corresponde a `liveness`.'],
+['Un contenedor supera su límite de memoria. ¿Qué ocurre?',['Se frena el proceso','Se termina el proceso','Se amplía el límite'],1,'La memoria no se puede dar a plazos. Con el procesador sí se frena.'],
+['Un Service no llega a ningún Pod y todos funcionan. ¿Qué miras primero?',['Las etiquetas del selector y si están preparados','El límite de memoria de cada contenedor','El número de copias del Deployment'],0,'Son las dos condiciones para entrar en el reparto.'],
+['Tienes una web pequeña y una base de datos. ¿Qué es razonable?',['Un clúster propio con tres nodos de control','Un servicio gestionado o una máquina con Compose','Un clúster para la web y otro para la base'],1,'La complejidad de Kubernetes necesita un problema que la justifique.']],
 fuentes:[['Kubernetes · Pods (inglés)','https://kubernetes.io/docs/concepts/workloads/pods/'],['Kubernetes · Horizontal Pod Autoscaling (inglés)','https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/'],['Kubernetes · Resource Management for Pods and Containers (inglés)','https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/']]
 })
 ampliar('18.09',{
@@ -1042,11 +1042,11 @@ errores:[
 ['Dejar la base con dirección pública','Ponla en una subred privada y limita su grupo de seguridad.'],
 ['Aplicar sin leer el plan','Un cambio que parece menor puede recrear un recurso y borrar sus datos.']],
 test:[
-['Un almacén de archivos queda abierto por error y se filtran datos. ¿De quién era esa configuración?',['Del proveedor','Tuya','De nadie'],1,'Los permisos y los datos son siempre responsabilidad del cliente.'],
-['¿De qué protege repartir en dos zonas de una región?',['De la avería de un centro de datos','De un borrado accidental','De un error del programa'],0,'Un borrado o un error se replican igual en las dos.'],
-['Hay un permiso que concede y otro que deniega la misma acción. ¿Quién gana en AWS?',['El que concede','La denegación','El más reciente'],1,'La denegación explícita siempre tiene prioridad.'],
-['El plan dice que la base de datos se va a recrear. ¿Qué haces?',['Aplicar, son los mismos datos','Parar: se destruirá la actual','Borrar el estado'],1,'Recrear es destruir y crear vacía. Busca otra forma o migra los datos.'],
-['¿Cómo debe acceder a S3 un programa que corre en EC2?',['Con un rol asignado a la máquina','Con la clave de la cuenta raíz','Con una clave en el código'],0,'Recibe credenciales temporales que se renuevan solas.']],
+['Un almacén de archivos queda abierto por error y se filtran datos. ¿De quién era esa configuración?',['Del proveedor de la nube','Tuya, como cliente','De los dos a partes iguales'],1,'Los permisos y los datos son siempre responsabilidad del cliente.'],
+['¿De qué protege repartir en dos zonas de una región?',['De la avería de un centro de datos','De un borrado accidental de una tabla de la base','De un error en la última versión del programa'],0,'Un borrado o un error se replican igual en las dos.'],
+['Hay un permiso que concede y otro que deniega la misma acción. ¿Quién gana en AWS?',['El permiso que concede','La denegación','El que se añadió el último'],1,'La denegación explícita siempre tiene prioridad.'],
+['El plan dice que la base de datos se va a recrear. ¿Qué haces?',['Aplicar, porque conserva los datos','Parar, porque se destruirá la actual','Borrar el estado y volver a planificar'],1,'Recrear es destruir y crear vacía. Busca otra forma o migra los datos.'],
+['¿Cómo debe acceder a S3 un programa que corre en EC2?',['Con un rol asignado a la máquina','Con una clave guardada en la imagen','Con la clave de la cuenta raíz'],0,'Recibe credenciales temporales que se renuevan solas.']],
 fuentes:[['AWS · Regions and Availability Zones (inglés)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html'],['Microsoft · Regiones y zonas de AWS y Azure (inglés)','https://learn.microsoft.com/en-us/azure/architecture/aws-professional/regions-zones'],['HashiCorp · What is Infrastructure as Code with Terraform? (inglés)','https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code'],['Computación en la nube · Wikipedia','https://es.wikipedia.org/wiki/Computaci%C3%B3n_en_la_nube']]
 })
 ampliar('18.10',{
@@ -1155,10 +1155,10 @@ errores:[
 ['Usar medias de latencia','Esconden a quien peor lo pasa. Usa percentiles 95 y 99.'],
 ['Perseguir el 100 %','Cada nueve cuesta mucho más que el anterior y a partir de cierto punto nadie lo nota, porque falla antes su conexión.']],
 test:[
-['¿Por qué se construye la imagen una sola vez?',['Para publicar exactamente lo que se probó','Para ahorrar disco','Porque Docker no permite repetir'],0,'Una segunda construcción podría traer otra versión de una dependencia.'],
-['Sabes que la página va lenta y quieres saber qué servicio la frena. ¿Qué miras?',['Una traza','El uso de disco','El historial de Git'],0,'Muestra el tiempo de cada tramo de la petición.'],
-['Se ha gastado todo el presupuesto de errores. ¿Qué se hace?',['Subir el objetivo','Frenar los cambios arriesgados y mejorar la estabilidad','Quitar las alertas'],1,'El presupuesto existe para tomar esa decisión sin discutir.'],
-['¿Qué forma de publicar expone el error a menos personas?',['Canario','Sustituirlo todo a la vez','Azul y verde'],0,'Empieza con una parte pequeña del tráfico. Azul y verde lo cambia todo de golpe, aunque se deshace rápido.'],
-['¿Qué alerta merece despertar a alguien?',['Procesador al 80 %','El 5 % de los pagos está fallando','Un despliegue ha terminado'],1,'La gente lo nota y hay que actuar ya.']],
+['¿Por qué se construye la imagen una sola vez?',['Para publicar exactamente lo que se probó','Para que incluya la configuración de cada sitio','Para que arranque más rápido'],0,'Una segunda construcción podría traer otra versión de una dependencia.'],
+['Sabes que la página va lenta y quieres saber qué servicio la frena. ¿Qué miras?',['Una traza distribuida','El total de peticiones','El registro de errores'],0,'Muestra el tiempo de cada tramo de la petición.'],
+['Se ha gastado todo el presupuesto de errores. ¿Qué se hace?',['Subir el objetivo y seguir publicando igual','Frenar los cambios arriesgados y mejorar la estabilidad','Bajar el objetivo hasta que se cumpla'],1,'El presupuesto existe para tomar esa decisión sin discutir.'],
+['¿Qué forma de publicar expone el error a menos personas?',['Canario, por porcentajes','Sustituirlo todo a la vez','Azul y verde'],0,'Empieza con una parte pequeña del tráfico. Azul y verde lo cambia todo de golpe, aunque se deshace rápido.'],
+['¿Qué alerta merece despertar a alguien?',['Una copia tiene el procesador al 80 %','El 5 % de los pagos está fallando','Ha terminado un despliegue sin errores'],1,'La gente lo nota y hay que actuar ya.']],
 fuentes:[['Martin Fowler · Continuous Integration (inglés)','https://martinfowler.com/articles/continuousIntegration.html'],['Google SRE · Service Level Objectives (inglés)','https://sre.google/sre-book/service-level-objectives/'],['Google SRE · Alerting on SLOs (inglés)','https://sre.google/workbook/alerting-on-slos/'],['OpenTelemetry · Observability primer (inglés)','https://opentelemetry.io/docs/concepts/observability-primer/']]
 })

@@ -112,11 +112,11 @@ errores:[
 ['Usar delay en un programa que debe responder','Durante la pausa no se lee nada.'],
 ['Mezclar placas de 3,3 y 5 V sin mirar','Una salida de 5 V puede dañar una entrada de 3,3.']],
 test:[
-['¿Qué diferencia a un microcontrolador de un procesador de portátil?',['Lleva memoria y periféricos en el mismo chip','No ejecuta instrucciones','Necesita Windows'],0,'Está pensado para una sola tarea y pocos recursos.'],
-['Una entrada sin conectar lee…',['Siempre 0','Valores imprevisibles','Siempre 1'],1,'Hay que fijarla con una resistencia.'],
-['¿Cómo atiendes un botón mientras parpadea un LED?',['Con delay más corto','Comparando el tiempo transcurrido','Con dos funciones loop'],1,'Así el bucle nunca se detiene.'],
-['¿Qué hace el PWM?',['Variar la fracción de tiempo encendido','Cambiar el voltaje de la fuente','Leer un sensor'],0,'La media depende del ciclo de trabajo.'],
-['Con INPUT_PULLUP, un botón pulsado hacia masa lee…',['1','0','Depende del día'],1,'En reposo la resistencia lo mantiene a 1.']],
+['¿Qué diferencia a un microcontrolador de un procesador de portátil?',['Lleva memoria y periféricos en el mismo chip','Necesita un sistema operativo','Ejecuta varios programas a la vez'],0,'Está pensado para una sola tarea y pocos recursos.'],
+['Una entrada sin conectar lee…',['siempre 0','valores imprevisibles','siempre 1'],1,'Hay que fijarla con una resistencia.'],
+['¿Cómo atiendes un botón mientras parpadea un LED?',['Con `delay` de 1 ms al final del bucle','Comparando el tiempo transcurrido','Leyéndolo justo después del `delay`'],1,'Así el bucle nunca se detiene.'],
+['¿Qué hace el PWM?',['Variar la fracción de tiempo encendido','Variar la tensión de la patilla','Variar la resistencia del LED'],0,'La media depende del ciclo de trabajo.'],
+['Con INPUT_PULLUP, un botón pulsado hacia masa lee…',['1','0','un valor al azar'],1,'En reposo la resistencia lo mantiene a 1.']],
 fuentes:[['Arduino · Primeros pasos (inglés)','https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/'],['Arduino · Referencia de analogRead (inglés)','https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/'],['Arduino · Manual de la UNO R4 Minima (inglés)','https://docs.arduino.cc/tutorials/uno-r4-minima/cheat-sheet/']]
 })
 
@@ -227,11 +227,11 @@ errores:[
 ['Generar pulsos exactos desde Python','Linux puede interrumpirte. Usa el PWM por hardware o un microcontrolador.'],
 ['Confundir la numeración de los pines','GPIO17 está en el pin físico 11. Consulta el esquema.']],
 test:[
-['Necesitas un sensor que dure un año con pilas. ¿Qué eliges?',['Una Raspberry Pi','Un microcontrolador','Un portátil'],1,'Puede dormir gastando microamperios.'],
-['¿Qué tensión soportan las entradas GPIO?',['3,3 V','5 V','12 V'],0,'No son tolerantes a 5 V.'],
-['¿Qué aporta un servicio de systemd?',['Arranque automático y reinicio si falla','Más memoria','Lecturas analógicas'],0,'El programa deja de depender de una terminal abierta.'],
-['¿Para qué sirve la histéresis?',['Para evitar cambios continuos cerca del umbral','Para medir más deprisa','Para ahorrar cable'],0,'Usa un valor para encender y otro para apagar.'],
-['Agrupar escrituras tiene un coste. ¿Cuál?',['Se pierden más datos en un corte','Desgasta más la tarjeta','Ocupa más espacio'],0,'Lo que está en memoria no se ha guardado todavía.']],
+['Necesitas un sensor que dure un año con pilas. ¿Qué eliges?',['Una Raspberry Pi','Un microcontrolador','Una Raspberry Pi sin pantalla'],1,'Puede dormir gastando microamperios.'],
+['¿Qué tensión soportan las entradas GPIO?',['3,3 V','5 V','1,8 V'],0,'No son tolerantes a 5 V.'],
+['¿Qué aporta un servicio de systemd?',['Arranque automático y reinicio si falla','Prioridad de tiempo real','Acceso a los GPIO'],0,'El programa deja de depender de una terminal abierta.'],
+['¿Para qué sirve la histéresis?',['Para evitar cambios continuos cerca del umbral','Para corregir el error del sensor','Para que el umbral se adapte solo'],0,'Usa un valor para encender y otro para apagar.'],
+['Agrupar escrituras tiene un coste. ¿Cuál?',['Se pierden más datos en un corte','La tarjeta se desgasta más deprisa','Las lecturas pierden decimales'],0,'Lo que está en memoria no se ha guardado todavía.']],
 fuentes:[['Raspberry Pi · Documentación de los GPIO (inglés)','https://www.raspberrypi.com/documentation/hardware/raspberrypi/gpio'],['gpiozero · Documentación (inglés)','https://gpiozero.readthedocs.io/en/stable/'],['Raspberry Pi · Programación física con Python (inglés)','https://projects.raspberrypi.org/en/projects/physical-computing/0']]
 })
 
@@ -448,10 +448,10 @@ errores:[
 ['Pedir la velocidad máxima desde parado','Un paso a paso vibra sin girar.'],
 ['Dejar la seguridad solo en el programa','Si el programa se cuelga, nadie corta. Añade una parada por hardware.']],
 test:[
-['¿Qué eliges para girar un timón a 30 grados?',['Un servo','Un ventilador','Un motor de corriente continua sin sensor'],0,'Recibe un ángulo y se mantiene en él.'],
-['¿Para qué sirve un puente H?',['Para invertir el giro de un motor','Para medir temperatura','Para cargar la batería'],0,'Cambia el sentido de la corriente.'],
-['Un paso a paso choca con un tope. ¿Qué sabe el programa?',['La posición real','Nada, si no hay sensor','La fuerza del golpe'],1,'Sigue contando pasos que no se han dado.'],
-['¿Con qué corriente se dimensiona el controlador?',['La de giro libre','La de bloqueo','La de la patilla'],1,'Es la mayor y ocurre en cada arranque.'],
+['¿Qué eliges para girar un timón a 30 grados?',['Un servo','Un ventilador','Un motor sin sensor'],0,'Recibe un ángulo y se mantiene en él.'],
+['¿Para qué sirve un puente H?',['Para invertir el giro de un motor','Para mantener un ángulo fijo','Para medir la corriente de un motor'],0,'Cambia el sentido de la corriente.'],
+['Un paso a paso choca con un tope. ¿Qué sabe el programa?',['La posición de parada','Nada, si no hay sensor','Que ha chocado'],1,'Sigue contando pasos que no se han dado.'],
+['¿Con qué corriente se dimensiona el controlador?',['La de giro libre','La de bloqueo','La media del recorrido'],1,'Es la mayor y ocurre en cada arranque.'],
 ['El recorrido es corto y no se llega a la velocidad máxima. El perfil es…',['Un triángulo','Un rectángulo','Un trapecio'],0,'Se acelera hasta la mitad y se frena.']],
 fuentes:[['SparkFun · Elegir el motor adecuado (inglés)','https://learn.sparkfun.com/tutorials/motors-and-selecting-the-right-one/all'],['Adafruit · Guía de selección de motores: servos (inglés)','https://learn.adafruit.com/adafruit-motor-selection-guide/rc-servos?view=all'],['SparkFun · Controlador TB6612FNG (inglés)','https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide/all']]
 })
@@ -568,11 +568,11 @@ errores:[
 ['Suponer que una lectura trae un mensaje entero','Pueden llegar medio mensaje o dos y medio. Acumula y busca los límites.'],
 ['Usar I2C con cables de varios metros','Se diseñó para distancias cortas. Baja la velocidad o usa otro enlace.']],
 test:[
-['Ves caracteres extraños en la consola serie. ¿Qué miras primero?',['La velocidad en baudios','La resistencia del LED','La dirección I2C'],0,'Los dos extremos deben usar la misma.'],
+['Ves caracteres extraños en la consola serie. ¿Qué miras primero?',['La velocidad en baudios','Las resistencias a positivo','La dirección del dispositivo'],0,'Los dos extremos deben usar la misma.'],
 ['¿Cómo se elige con quién hablar en I2C?',['Por la dirección','Con un cable propio','Por orden de llegada'],0,'Todos comparten los dos cables.'],
 ['Necesitas llenar una pantalla a 30 imágenes por segundo. ¿Qué enlace?',['UART a 9.600','SPI','I2C a 100 kHz'],1,'Es el único con velocidad suficiente.'],
-['¿Qué detecta un CRC que no detecta una suma simple?',['Dos bytes intercambiados','Un ataque deliberado','Que falta batería'],0,'El CRC depende de la posición de cada bit.'],
-['El receptor arranca a mitad de un mensaje. ¿Qué lo salva?',['Una marca de inicio y una comprobación','Más velocidad','Un cable más largo'],0,'Puede buscar el comienzo del siguiente.']],
+['¿Qué detecta un CRC que no detecta una suma simple?',['Dos bytes intercambiados','Un mensaje falsificado','Un bit cambiado'],0,'El CRC depende de la posición de cada bit.'],
+['El receptor arranca a mitad de un mensaje. ¿Qué lo salva?',['Una marca de inicio y una comprobación','Enviar cada mensaje más deprisa','Una longitud al final del mensaje'],0,'Puede buscar el comienzo del siguiente.']],
 fuentes:[['SparkFun · Tutorial de I2C (inglés)','https://learn.sparkfun.com/tutorials/i2c/all'],['SparkFun · Tutorial de SPI (inglés)','https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all'],['Raspberry Pi · Documentación de los GPIO y sus buses (inglés)','https://www.raspberrypi.com/documentation/hardware/raspberrypi/gpio']]
 })
 
@@ -691,11 +691,11 @@ errores:[
 ['Fiarse de la media','El fallo ocurre en el peor caso, y quizá una vez al mes.'],
 ['Trabajar dentro de la interrupción','Mientras dura, el resto espera.']],
 test:[
-['¿Qué caracteriza a un plazo estricto?',['Que incumplirlo es un fallo','Que es muy corto','Que lo fija el usuario'],0,'Puede ser largo, pero hay que garantizarlo.'],
-['En rate monotonic, ¿quién va primero?',['La tarea de menor periodo','La más larga','La última creada'],0,'La que se repite más a menudo.'],
+['¿Qué caracteriza a un plazo estricto?',['Que incumplirlo es un fallo','Que dura menos de un milisegundo','Que conviene cumplirlo casi siempre'],0,'Puede ser largo, pero hay que garantizarlo.'],
+['En rate monotonic, ¿quién va primero?',['La tarea de menor periodo','La tarea más importante para el usuario','La tarea que dura menos'],0,'La que se repite más a menudo.'],
 ['La utilización sale 1,1. ¿Qué concluyes?',['No caben en ese procesador','Hay que subir una prioridad','Funcionará si hay suerte'],0,'Se pide más tiempo del que existe.'],
-['¿Qué corrige la herencia de prioridad?',['Que una tarea alta espere a una media sin relación','Los errores de memoria','Los rebotes de un botón'],0,'La tarea que tiene el cerrojo corre con prioridad alta hasta soltarlo.'],
-['Una tarea tarda de media 1 ms y a veces 200. ¿Sirve para un plazo estricto de 10?',['Sí, la media es buena','No','Solo de noche'],1,'El peor caso incumple.']],
+['¿Qué corrige la herencia de prioridad?',['Que una tarea alta espere a una media ajena','Que una tarea baja no llegue a ejecutarse','Que dos tareas se bloqueen entre sí'],0,'La tarea que tiene el cerrojo corre con prioridad alta hasta soltarlo.'],
+['Una tarea tarda de media 1 ms y a veces 200. ¿Sirve para un plazo estricto de 10?',['Sí, la media cabe de sobra','No, el peor caso incumple','Sí, si tiene prioridad alta'],1,'El peor caso incumple.']],
 fuentes:[['FreeRTOS · Mastering the FreeRTOS Real Time Kernel (inglés, PDF)','https://en.freertos.org/Documentation/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.0.pdf'],['AWS · Conceptos del núcleo de FreeRTOS (inglés)','https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html'],['Wikipedia · Rate-monotonic scheduling (inglés)','https://en.wikipedia.org/wiki/Rate-monotonic_scheduling']]
 })
 
@@ -805,7 +805,7 @@ test:[
 ['¿Qué término elimina una diferencia constante?',['P','I','D'],1,'Sigue creciendo mientras quede error.'],
 ['¿Qué término frena al acercarse deprisa?',['P','I','D'],2,'Se opone a la velocidad de cambio.'],
 ['La salida lleva 10 segundos al máximo. ¿Qué debe hacer la integral?',['Seguir creciendo','Detenerse','Cambiar de signo'],1,'Si no, después tardará en descargarse.'],
-['¿Por qué derivar la medida y no el error?',['Para evitar un salto al cambiar la consigna','Porque tiene menos decimales','Para no usar dt'],0,'La medida no puede saltar de golpe. La consigna sí.'],
+['¿Por qué derivar la medida y no el error?',['Para evitar un salto al cambiar la consigna','Para eliminar el error que queda','Para que el ruido no influya'],0,'La medida no puede saltar de golpe. La consigna sí.'],
 ['El sistema oscila con solo P. ¿Primer paso razonable?',['Bajar P','Añadir mucha I','Quitar el sensor'],0,'Más integral empeoraría la oscilación.']],
 fuentes:[['UPM · Improving the Beginner’s PID, copia docente (inglés)','https://www.datsi.fi.upm.es/docencia/DMC/guia_pid/improving-the-beginners-pid-introduction'],['MathWorks · Understanding PID Control, vídeos (inglés)','https://www.mathworks.com/videos/series/understanding-pid-control.html'],['Wikipedia · Controlador PID','https://es.wikipedia.org/wiki/Controlador_PID']]
 })
@@ -914,10 +914,10 @@ errores:[
 ['Mezclar unidades o ejes','Un giróscopo en radianes y un acelerómetro en grados dan un ángulo que casi parece correcto.']],
 test:[
 ['¿Qué defecto tiene el giróscopo?',['Deriva al sumar','No detecta giros rápidos','Le afectan los imanes'],0,'Un pequeño error constante crece con el tiempo.'],
-['¿Cuándo falla el acelerómetro como nivel?',['Cuando el aparato acelera','Cuando está quieto','De noche'],0,'No distingue la gravedad del resto.'],
+['¿Cuándo falla el acelerómetro como nivel?',['Cuando el aparato acelera','Cuando el aparato gira despacio','Cuando lleva mucho rato parado'],0,'No distingue la gravedad del resto.'],
 ['La medida tiene mucha más varianza que la estimación. K será…',['Cercana a 0','Cercana a 1','Negativa'],0,'Se le hace poco caso.'],
 ['En un túnel sin GPS, la varianza de la posición…',['Crece','Baja','No cambia'],0,'Cada predicción añade incertidumbre.'],
-['Al combinar dos medidas independientes, la varianza final es…',['Menor que la de cada una','La media de las dos','La mayor de las dos'],0,'Toda información independiente ayuda.']],
+['Al combinar dos medidas independientes, la varianza final es…',['menor que la de cada una','la media de las dos','la suma de las dos'],0,'Toda información independiente ayuda.']],
 fuentes:[['Kalman Filter · Tutorial en una dimensión (inglés)','https://kalmanfilter.net/kalman1d.html'],['Applied EE · Filtros complementarios (inglés)','https://applied-ee.github.io/embedded/docs/sensor-integration/sensor-fusion-and-filtering/complementary-filters/'],['Universidad Politécnica de Hong Kong · Fusión con Kalman (inglés)','https://www.polyu.edu.hk/aae/AAEVirtualLab/modules/kalman-fusion/more-sensors.html']]
 })
 
@@ -1044,11 +1044,11 @@ errores:[
 ['Reconectar en bucle sin esperar','Agota la batería y satura el servidor cuando vuelve.'],
 ['No prever la actualización a distancia','Un fallo de seguridad obliga a visitar cada aparato.']],
 test:[
-['¿Qué hace un broker MQTT?',['Recibe mensajes y los reparte a los suscritos','Mide la temperatura','Cifra el disco'],0,'Desacopla a quien publica de quien escucha.'],
-['Con QoS 1 debes estar preparado para…',['Mensajes repetidos','Mensajes cifrados','Temas sin nombre'],0,'Garantiza al menos una entrega.'],
-['¿Para qué sirve el testamento?',['Para avisar si el dispositivo desaparece','Para borrar datos','Para cambiar la contraseña'],0,'Lo publica el broker cuando la conexión se corta sin despedida.'],
-['¿Qué alarga más la batería?',['Encender menos la radio','Acortar el nombre del tema','Usar QoS 2'],0,'La transmisión es casi todo el gasto.'],
-['¿Por qué incluir la hora de medida?',['El mensaje puede llegar mucho después','El protocolo la exige','Ocupa menos'],0,'Sin red, el dato espera en la memoria.']],
+['¿Qué hace un broker MQTT?',['Recibe mensajes y los reparte a los suscritos','Guarda todas las medidas para consultarlas','Conecta directamente a los dispositivos'],0,'Desacopla a quien publica de quien escucha.'],
+['Con QoS 1 debes estar preparado para…',['mensajes repetidos','mensajes perdidos','mensajes incompletos'],0,'Garantiza al menos una entrega.'],
+['¿Para qué sirve el testamento?',['Para avisar si el dispositivo desaparece','Para guardar el último valor de un tema','Para despedirse al apagarlo'],0,'Lo publica el broker cuando la conexión se corta sin despedida.'],
+['¿Qué alarga más la batería?',['Encender menos la radio','Acortar el tema','Usar QoS 2'],0,'La transmisión es casi todo el gasto.'],
+['¿Por qué incluir la hora de medida?',['El mensaje puede llegar mucho después','El broker los ordena por ella','El protocolo MQTT la exige'],0,'Sin red, el dato espera en la memoria.']],
 fuentes:[['OASIS · Estándar MQTT 5.0 (inglés)','https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html'],['ETSI · Seguridad de los dispositivos de consumo, TS 103 645 (inglés, PDF)','https://www.etsi.org/deliver/etsi_ts/103600_103699/103645/03.01.01_60/ts_103645v030101p.pdf'],['Comisión Europea · Productos digitales más seguros, septiembre de 2026 (inglés)','https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en']]
 })
 
@@ -1185,9 +1185,9 @@ errores:[
 ['Probar un fallo por primera vez en el aire','Si nunca lo has ensayado, no sabes si funciona.']],
 test:[
 ['¿Qué capa decide el empuje de cada motor?',['Planificación','Control','El mapa'],1,'Trabaja cientos de veces por segundo.'],
-['Viento a favor en la ida. ¿Qué ocurre con el total de ida y vuelta?',['Tarda menos que sin viento','Tarda más','Tarda igual'],1,'Se pasa más tiempo en el tramo lento.'],
+['Viento a favor en la ida. ¿Qué ocurre con el total de ida y vuelta?',['Tarda menos que sin viento','Tarda más','Tarda igual, porque se compensa'],1,'Se pasa más tiempo en el tramo lento.'],
 ['Batería crítica y pérdida de enlace a la vez. ¿Qué hace el dron?',['Aterrizar','Subir','Seguir la misión'],0,'La reacción más urgente gana.'],
-['¿Qué es SITL?',['El programa de vuelo real con un vehículo simulado','Un tipo de hélice','Un sensor de altura'],0,'Permite probar fallos sin riesgo.'],
-['¿Por qué no se exige llegar exactamente al punto?',['El dron daría vueltas intentando acertar','Gastaría menos','Lo prohíbe el GPS'],0,'Se usa un radio de aceptación.']],
+['¿Qué es SITL?',['El programa de vuelo real con un vehículo simulado','Un vuelo real en el que el piloto solo vigila','Un simulador con otro programa de vuelo'],0,'Permite probar fallos sin riesgo.'],
+['¿Por qué no se exige llegar exactamente al punto?',['El dron daría vueltas intentando acertar','El planificador redondea las coordenadas','El control solo acepta números enteros'],0,'Se usa un radio de aceptación.']],
 fuentes:[['PX4 · Simulación (inglés)','https://docs.px4.io/main/en/simulation/index.html'],['AESA · Operaciones con drones en categoría abierta','https://www.seguridadaerea.gob.es/es/ambitos/drones/operaciones-uas-drones/operaciones-con-uas-drones---categoria-abierta-subcategorias-a1-a2-y-a3'],['Red Blob Games · Introducción a A* (inglés)','https://www.redblobgames.com/pathfinding/a-star/introduction.html']]
 })

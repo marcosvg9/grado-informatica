@@ -73,10 +73,10 @@ errores:[
 ['Dar por hecho que pagar es comprar todo','Lo que se transfiere es lo que dice el contrato.'],
 ['Tener miedo de contar una idea','Las ideas no se protegen y casi todos están ocupados con las suyas. Lo valioso es ejecutarla.']],
 test:[
-['¿Qué protege el derecho de autor en un programa?',['Su expresión, como el código','La idea de negocio','El lenguaje de programación'],0,'Las ideas y principios quedan fuera.'],
+['¿Qué protege el derecho de autor en un programa?',['Su expresión, como el código','Su idea, si es original','Las funciones que ofrece'],0,'Las ideas y principios quedan fuera.'],
 ['Una empleada programa en su puesto y no hay pacto. ¿Quién explota el código?',['La empresa','La empleada','Es de dominio público'],0,'Lo dice el artículo 97.4.'],
-['¿Hace falta registrar el código para que esté protegido?',['No, el registro sirve como prueba','Sí, en el registro de marcas','Sí, antes de publicarlo'],0,'Nace protegido al crearse.'],
-['¿Qué puede hacer siempre un usuario legítimo?',['Una copia de seguridad necesaria para el uso','Revenderlo modificado','Publicar el código descompilado'],0,'El contrato no se lo puede prohibir.'],
+['¿Hace falta registrar el código para que esté protegido?',['No, el registro sirve como prueba','Sí, antes de publicarlo por primera vez','Sí, si se quiere vender'],0,'Nace protegido al crearse.'],
+['¿Qué puede hacer siempre un usuario legítimo?',['Una copia de seguridad necesaria para el uso','Instalarlo en todos los equipos de su empresa','Publicar el código descompilado'],0,'El contrato no se lo puede prohibir.'],
 ['Quieres que nadie más use el nombre de tu aplicación. ¿Qué registras?',['Una marca','Una patente','Una copia del código'],0,'La marca protege los signos que distinguen un producto.']],
 fuentes:[['BOE · Ley de Propiedad Intelectual, texto consolidado','https://www.boe.es/buscar/pdf/1996/BOE-A-1996-8930-consolidado.pdf'],['Ministerio de Cultura · Ley de Propiedad Intelectual, texto en PDF','https://www.cultura.gob.es/en/dam/jcr:eef3508f-49a6-428c-aa4b-9afdc5d39828/rdlegislativo-1-1996.pdf'],['Conceptos Jurídicos · Artículo 97 de la Ley de Propiedad Intelectual, comentado','https://www.conceptosjuridicos.com/articulos/ley-propiedad-intelectual-articulo-97/']]
 })
@@ -167,10 +167,10 @@ errores:[
 ['Temer la GPL por usarla dentro','Sin distribución no hay obligación de publicar. Con la AGPL, revisa el uso por red.'],
 ['Copiar un fragmento y olvidar su origen','Anota de dónde viene. Una licencia también cubre trozos de código.']],
 test:[
-['¿Qué puedes hacer con un repositorio público sin licencia?',['Mirarlo, pero no usarlo en tu producto','Lo que quieras','Usarlo si no cobras'],0,'Sin licencia se aplican los derechos del autor.'],
-['¿Qué activa la obligación principal de la GPL?',['Distribuir el programa','Leer el código','Usarlo en tu oficina'],0,'El uso interno no obliga a publicar.'],
-['¿Qué añade la AGPL?',['Cuenta también el uso a través de la red','Prohíbe cobrar','Permite cerrar el código'],0,'Se pensó para servicios web.'],
-['¿Se puede vender software GPL?',['Sí, entregando el código y los mismos derechos','No, nunca','Solo con permiso de la FSF'],0,'Libre no significa gratis.'],
+['¿Qué puedes hacer con un repositorio público sin licencia?',['Mirarlo, pero no usarlo en tu producto','Usarlo si citas al autor','Usarlo si no cobras por el producto'],0,'Sin licencia se aplican los derechos del autor.'],
+['¿Qué activa la obligación principal de la GPL?',['Distribuir el programa','Modificarlo para uso interno','Ejecutarlo en tu servidor'],0,'El uso interno no obliga a publicar.'],
+['¿Qué añade la AGPL?',['Cuenta también el uso a través de la red','Prohíbe cobrar por el servicio','Permite cerrar los cambios propios'],0,'Se pensó para servicios web.'],
+['¿Se puede vender software GPL?',['Sí, entregando el código y los mismos derechos','No, porque el software libre tiene que ser gratuito','Sí, y cerrar el código a quien paga'],0,'Libre no significa gratis.'],
 ['¿Cuál elegirías para que cualquiera use tu biblioteca sin apenas condiciones?',['MIT','AGPL 3.0','Ninguna'],0,'Solo pide conservar el aviso.']],
 fuentes:[['Choose a License · Tabla de permisos y condiciones (inglés)','https://choosealicense.com/appendix/'],['Choose a License · No license (inglés)','https://choosealicense.com/no-permission/'],['GNU · License Compatibility and Relicensing (inglés)','https://www.gnu.org/licenses/license-compatibility.html'],['SPDX · License List (inglés)','https://spdx.org/licenses/']]
 })
@@ -249,10 +249,10 @@ errores:[
 ['Copiar la política de otra web','Describe tratamientos que no haces y calla los tuyos.']],
 test:[
 ['¿Quién decide la finalidad del tratamiento?',['El responsable','El encargado','El proveedor de nube'],0,'El encargado actúa siguiendo sus instrucciones.'],
-['¿Qué consentimiento es válido?',['Una acción clara y libre para algo concreto','Una casilla ya marcada','Seguir navegando'],0,'El silencio no es consentimiento.'],
-['¿Cuánto hay para responder a una solicitud de acceso?',['Un mes, en general','72 horas','Un año'],0,'Las 72 horas son para las brechas.'],
-['Un cifrado malicioso deja los datos inaccesibles y no se copian. ¿Es una brecha?',['Sí, afecta a la disponibilidad','No, nadie los ha visto','Solo si se paga el rescate'],0,'Cuentan confidencialidad, integridad y disponibilidad.'],
-['¿Qué es minimizar?',['Recoger solo lo necesario para la finalidad','Comprimir la base de datos','Mostrar menos texto legal'],0,'Lo que no tienes no se puede perder.']],
+['¿Qué consentimiento es válido?',['Una acción clara y libre para algo concreto','Una casilla marcada que se puede quitar','Seguir navegando tras ver el aviso'],0,'El silencio no es consentimiento.'],
+['¿Cuánto hay para responder a una solicitud de acceso?',['Un mes, en general','72 horas','Tres meses, en general'],0,'Las 72 horas son para las brechas.'],
+['Un cifrado malicioso deja los datos inaccesibles y no se copian. ¿Es una brecha?',['Sí, afecta a la disponibilidad','No, nadie ha leído los datos','Solo si se paga el rescate pedido'],0,'Cuentan confidencialidad, integridad y disponibilidad.'],
+['¿Qué es minimizar?',['Recoger solo lo necesario para la finalidad','Guardar todos los datos en un sitio cifrado','Pedir todo y borrar después lo que sobre'],0,'Lo que no tienes no se puede perder.']],
 fuentes:[['AEPD · Guía del RGPD para responsables de tratamiento','https://www.aepd.es/guias/guia-rgpd-para-responsables-de-tratamiento.pdf'],['AEPD · Brechas de datos personales','https://www.aepd.es/es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-datos-personales']]
 })
 
@@ -337,10 +337,10 @@ errores:[
 ['Pensar que fuera de Europa no se aplica','Cuenta si ofreces el producto en la Unión, no dónde está tu oficina.']],
 test:[
 ['¿Qué decide el nivel de riesgo de una IA?',['Para qué se usa','El número de parámetros','El lenguaje de programación'],0,'La norma clasifica usos.'],
-['¿Desde cuándo se aplican las reglas de alto riesgo del anexo III?',['2 de diciembre de 2027','2 de agosto de 2026','Aún no hay fecha'],0,'El cambio de 2026 las retrasó.'],
-['¿Qué diferencia una directiva?',['Necesita una ley de cada país','Se aplica sin más','Solo es una recomendación'],0,'El reglamento se aplica directamente.'],
-['Un fabricante detecta una vulnerabilidad que se está explotando. ¿Cuál es el primer plazo?',['24 horas','Un mes','Hasta diciembre de 2027'],0,'La obligación de avisar rige desde septiembre de 2026.'],
-['Tu tienda usa un asistente automático. ¿Qué debes hacer?',['Informar de que es una IA','Nada','Pedir una autorización previa'],0,'Es un deber de transparencia.']],
+['¿Desde cuándo se aplican las reglas de alto riesgo del anexo III?',['2 de diciembre de 2027','2 de agosto de 2026','2 de febrero de 2025'],0,'El cambio de 2026 las retrasó.'],
+['¿Qué diferencia una directiva?',['Necesita una ley de cada país','Se aplica igual en todos','Es solo una recomendación'],0,'El reglamento se aplica directamente.'],
+['Un fabricante detecta una vulnerabilidad que se está explotando. ¿Cuál es el primer plazo?',['24 horas','72 horas','14 días'],0,'La obligación de avisar rige desde septiembre de 2026.'],
+['Tu tienda usa un asistente automático. ¿Qué debes hacer?',['Informar de que es una IA','Nada, si no guarda datos','Pedir una autorización previa'],0,'Es un deber de transparencia.']],
 fuentes:[['Comisión Europea · Calendario de aplicación del Reglamento de IA (inglés)','https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act'],['EUR-Lex · Reglamento (UE) 2026/1744 (inglés)','https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng'],['Comisión Europea · Obligaciones de notificación del Reglamento de Ciberresiliencia','https://digital-strategy.ec.europa.eu/es/policies/cra-reporting'],['Comisión Europea · Data Act (inglés)','https://digital-strategy.ec.europa.eu/en/policies/data-act'],['Comisión Europea · Preguntas y respuestas sobre el Reglamento de Servicios Digitales (inglés)','https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers'],['Comisión Europea · Empresas designadas por el Reglamento de Mercados Digitales (inglés)','https://digital-markets-act.ec.europa.eu/gatekeepers-portal_en'],['Comisión Europea · Recurso contra España y otros países por la NIS2 (inglés)','https://digital-strategy.ec.europa.eu/en/news/commission-refers-ireland-spain-france-and-netherlands-court-justice-failing-transpose-rules']]
 })
 
@@ -419,11 +419,11 @@ errores:[
 ['Creer que el algoritmo es neutral','Repite lo que hay en los datos y en el objetivo que elegiste.'],
 ['Convertirlo en un ataque personal','Discute la decisión y sus consecuencias. Acusar cierra la conversación.']],
 test:[
-['¿Qué alternativa suele faltar en un dilema?',['Una intermedia que nadie ha propuesto','Dimitir','Obedecer'],0,'Obligarte a buscar tres rompe el falso «sí o no».'],
-['Quitas la columna de sexo de los datos. ¿Se acaba el sesgo?',['No, otras variables pueden sustituirla','Sí, por completo','Solo en modelos pequeños'],0,'Hay que medir el resultado por grupos.'],
-['Una razón de impacto de 0,7 indica que',['Hay que investigar la diferencia','Hay discriminación probada','Todo está bien'],0,'Es una alarma, no un veredicto.'],
-['¿Qué es un patrón oscuro?',['Un diseño que empuja a lo que no querías','Una interfaz en modo oscuro','Un error de contraste'],0,'Suele jugar con la prisa o el cansancio.'],
-['¿Cuál es el mejor primer paso para objetar?',['Entender el objetivo y proponer otra vía','Publicarlo en redes','Callar y anotarlo'],0,'Muchas veces el objetivo se puede lograr de otra forma.']],
+['¿Qué alternativa suele faltar en un dilema?',['Una intermedia que nadie ha propuesto','Hacer lo que pide el responsable','Negarse y asumir lo que pase'],0,'Obligarte a buscar tres rompe el falso «sí o no».'],
+['Quitas la columna de sexo de los datos. ¿Se acaba el sesgo?',['No, otras variables pueden sustituirla','Sí, porque el modelo ya no conoce el dato','Sí, si hay datos suficientes'],0,'Hay que medir el resultado por grupos.'],
+['Una razón de impacto de 0,7 indica que',['hay que investigar la diferencia','queda probada la discriminación','el 70 % de los casos son correctos'],0,'Es una alarma, no un veredicto.'],
+['¿Qué es un patrón oscuro?',['Un diseño que empuja a lo que no querías','Un diseño que nadie ha probado antes','Un anuncio dentro de la página'],0,'Suele jugar con la prisa o el cansancio.'],
+['¿Cuál es el mejor primer paso para objetar?',['Entender el objetivo y proponer otra vía','Negarse por escrito y esperar','Hacerlo y objetar al terminar'],0,'Muchas veces el objetivo se puede lograr de otra forma.']],
 fuentes:[['ACM · Code of Ethics and Professional Conduct (inglés)','https://www.acm.org/code-of-ethics'],['BOE · Ley 2/2023, de protección de las personas que informen sobre infracciones','https://boe.es/boe/dias/2023/02/21/pdfs/BOE-A-2023-4513.pdf'],['Autoridad de Protección del Informante · Preguntas frecuentes sobre el canal interno','https://www.proteccioninformante.gob.es/content/dam/aipi/documentos/FAQ_RSII.pdf'],['Comisión Europea · Reglamento de IA, usos prohibidos y de alto riesgo (inglés)','https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai']]
 })
 
@@ -506,11 +506,11 @@ errores:[
 ['Hacer lo que pide el cliente más ruidoso','Averigua cuánta gente tiene el mismo problema.'],
 ['Prometer fechas exactas a un año','La precisión falsa se paga en confianza.']],
 test:[
-['¿Cuál es un resultado y no una entrega?',['Las búsquedas que acaban en reserva pasan del 42 al 60 %','Un filtro nuevo','La versión 3.0'],0,'Describe un cambio para las personas.'],
-['Una idea tiene gran impacto y confianza del 50 %. ¿Qué conviene?',['Hacer una prueba barata para reducir la duda','Construirla entera','Olvidarla'],0,'Aumentar la confianza cambia la decisión.'],
+['¿Cuál es un resultado y no una entrega?',['Las búsquedas que acaban en reserva pasan del 42 al 60 %','El filtro por autor está publicado y probado en móviles','Se han cerrado 30 tareas del trimestre'],0,'Describe un cambio para las personas.'],
+['Una idea tiene gran impacto y confianza del 50 %. ¿Qué conviene?',['Hacer una prueba barata para reducir la duda','Construirla entera por su gran impacto','Descartarla hasta estar seguros'],0,'Aumentar la confianza cambia la decisión.'],
 ['¿Qué comprueba un MVP?',['La hipótesis más arriesgada','Que el código compila','Que el diseño es definitivo'],0,'Se construye lo mínimo para aprenderlo.'],
-['En Scrum, ¿quién ordena el backlog?',['Una persona, el Product Owner','Un comité','Quien programa cada tarea'],0,'Puede delegar trabajo, pero responde del orden.'],
-['¿Qué aporta sobre todo RICE?',['Hace visibles las suposiciones','Da la respuesta correcta','Evita hablar'],0,'Permite discutir sobre factores concretos.']],
+['En Scrum, ¿quién ordena el backlog?',['Una persona, el Product Owner','El equipo, por votación','El Scrum Master al empezar'],0,'Puede delegar trabajo, pero responde del orden.'],
+['¿Qué aporta sobre todo RICE?',['Hace visibles las suposiciones','Calcula el valor real de cada una','Elimina la opinión del equipo'],0,'Permite discutir sobre factores concretos.']],
 fuentes:[['Intercom · RICE: Simple prioritization for product managers (inglés)','https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers'],['Schwaber y Sutherland · La Guía de Scrum 2020, en español','https://www.Scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-European.pdf']]
 })
 
@@ -599,10 +599,10 @@ errores:[
 ['Olvidar pruebas, despliegue y correcciones','Son parte de la tarea, no un extra.'],
 ['Comparar tu tarifa con un salario por hora','El salario incluye vacaciones, cotizaciones y tiempo sin clientes.']],
 test:[
-['¿Por qué la media PERT suele superar al valor probable?',['Los retrasos posibles son mayores que los adelantos','Se suma un 20 % fijo','Porque el equipo es lento'],0,'La distribución tiene una cola larga hacia el retraso.'],
-['¿Qué necesita una simulación de Montecarlo de plazos?',['El historial de tareas terminadas','Un diagrama de Gantt','La opinión del cliente'],0,'Extrae semanas al azar del pasado.'],
+['¿Por qué la media PERT suele superar al valor probable?',['Los retrasos posibles son mayores que los adelantos','La fórmula añade siempre un margen fijo de seguridad','El valor probable ya incluye los adelantos'],0,'La distribución tiene una cola larga hacia el retraso.'],
+['¿Qué necesita una simulación de Montecarlo de plazos?',['El historial de tareas terminadas','Una fecha límite acordada','Un diagrama de Gantt al día'],0,'Extrae semanas al azar del pasado.'],
 ['El alcance va a cambiar mucho. ¿Qué modelo conviene?',['Por tiempo o por fases','Precio cerrado','Pago único por adelantado'],0,'Con precio cerrado cada cambio sería una disputa.'],
-['¿Qué horas dividen los costes al calcular la tarifa?',['Las facturables','Todas las del año','Las de reunión'],0,'Son las únicas que alguien paga.'],
+['¿Qué horas dividen los costes al calcular la tarifa?',['Las facturables','Las de un contrato fijo','Las de reunión'],0,'Son las únicas que alguien paga.'],
 ['Te imponen una fecha imposible. ¿Qué haces?',['Proponer qué parte cabe en esa fecha','Decir que sí y ya se verá','Trabajar los fines de semana sin avisar'],0,'El alcance es la palanca más sana.']],
 fuentes:[['Scrum.org · Monte Carlo forecasting in Scrum (inglés)','https://www.scrum.org/resources/blog/monte-carlo-forecasting-scrum'],['Agile Alliance · Estimation and Forecasting (inglés)','https://agilealliance.org/estimation-and-forecasting']]
 })
@@ -675,11 +675,11 @@ errores:[
 ['Firmar una no competencia sin mirar','Comprueba duración, ámbito y compensación.'],
 ['Fiarse de tablas de años anteriores','Las cuotas, el salario mínimo y los límites cambian. Mira la fecha de la fuente.']],
 test:[
-['¿De quién es el IVA que cobras?',['De Hacienda, tú lo recaudas','Tuyo','Del cliente, se le devuelve'],0,'Lo ingresas, descontado el que pagaste en gastos.'],
-['¿Qué es la retención de IRPF?',['Un adelanto de tu impuesto','Una multa','La cuota de autónomos'],0,'Se descuenta después en la declaración.'],
-['¿Qué indica un falso autónomo?',['Horario, medios y órdenes de una sola empresa','Tener varios clientes','Trabajar desde casa'],0,'Cuenta cómo se trabaja de verdad.'],
-['En una entrevista de enero de 2027, ¿pueden pedirte tu salario actual?',['No, está prohibido desde noviembre de 2026','Sí, siempre','Solo por escrito'],0,'La oferta debe indicar la retribución inicial.'],
-['¿Cuál es el periodo de prueba máximo general para un técnico titulado?',['6 meses','2 meses','1 año'],0,'Los convenios solo pueden superarlo de forma justificada.']],
+['¿De quién es el IVA que cobras?',['De Hacienda, tú lo recaudas','Tuyo, es parte del precio','Del cliente, se le devuelve'],0,'Lo ingresas, descontado el que pagaste en gastos.'],
+['¿Qué es la retención de IRPF?',['Un adelanto de tu impuesto','Un impuesto que se suma al IRPF','La cuota mensual de autónomos'],0,'Se descuenta después en la declaración.'],
+['¿Qué indica un falso autónomo?',['Horario, medios y órdenes de una sola empresa','Trabajar en casa con tu ordenador','Tener un solo cliente en verano'],0,'Cuenta cómo se trabaja de verdad.'],
+['En una entrevista de enero de 2027, ¿pueden pedirte tu salario actual?',['No, está prohibido desde noviembre de 2026','Sí, para calcular la oferta que te harán','Sí, si lo piden por escrito'],0,'La oferta debe indicar la retribución inicial.'],
+['¿Cuál es el periodo de prueba máximo general para un técnico titulado?',['6 meses','2 meses','12 meses'],0,'Los convenios solo pueden superarlo de forma justificada.']],
 fuentes:[['BOE · Estatuto de los Trabajadores, texto consolidado','https://www.boe.es/buscar/pdf/2015/BOE-A-2015-11430-consolidado.pdf'],['BOE · Real Decreto-ley 39/2026, ofertas de empleo, periodo de prueba y pluriempleo','https://www.boe.es/boe/dias/2026/11/18/pdfs/BOE-A-2026-24121.pdf'],['BOE · Real Decreto 1013/2026, salario mínimo para 2027','https://www.boe.es/boe/dias/2026/11/19/pdfs/BOE-A-2026-24189.pdf'],['Agencia Tributaria · Tipos de retención de IRPF en 2027','https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/CUADRO_TIPOS_RETENCION_IRPF_2027.pdf'],['Seguridad Social · Guía de trabajo autónomo y cuota reducida','https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia'],['Wolters Kluwer · Cuotas de autónomos 2027','https://www.wolterskluwer.com/es-es/expert-insights/cuotas-autonomos-2027']]
 })
 
@@ -763,10 +763,10 @@ errores:[
 ['Enviar un cambio de 2.000 líneas','Nadie lo revisa de verdad. Divídelo.'],
 ['Responder en caliente','Escríbelo, espera y vuelve a leerlo. Los textos suenan más duros de lo que crees.']],
 test:[
-['¿Qué va primero en un mensaje?',['Lo que la otra persona debe saber o hacer','El saludo y la historia completa','Las disculpas'],0,'Quien tenga prisa se queda con lo importante.'],
-['¿Qué contiene un registro de decisión?',['Contexto, opciones, decisión y consecuencias','El código completo','Las horas trabajadas'],0,'Explica el porqué a quien llegue después.'],
-['Un cambio mejora el código, pero cambiarías un nombre por gusto. ¿Qué haces?',['Aprobar y dejar la nota como opcional','Bloquearlo','Reescribirlo tú'],0,'No hace falta que sea perfecto.'],
-['¿Cuándo es mejor reunirse?',['Con un desacuerdo que no avanza por escrito','Para leer un informe en voz alta','Siempre los lunes'],0,'La conversación resuelve malentendidos.'],
+['¿Qué va primero en un mensaje?',['Lo que la otra persona debe saber o hacer','El contexto, en el orden en que ocurrió','Un saludo y el motivo del retraso'],0,'Quien tenga prisa se queda con lo importante.'],
+['¿Qué contiene un registro de decisión?',['Contexto, opciones, decisión y consecuencias','Asistentes, orden del día y duración','Solo la decisión y su fecha'],0,'Explica el porqué a quien llegue después.'],
+['Un cambio mejora el código, pero cambiarías un nombre por gusto. ¿Qué haces?',['Aprobar y dejar la nota como opcional','Bloquearlo hasta que cambie ese nombre','Aprobar y cambiarlo tú después'],0,'No hace falta que sea perfecto.'],
+['¿Cuándo es mejor reunirse?',['Con un desacuerdo que no avanza por escrito','Para que cada uno cuente en qué ha trabajado','Con una duda que se responde en una línea'],0,'La conversación resuelve malentendidos.'],
 ['¿Qué ayuda más a quien revisa tu cambio?',['Que sea pequeño y explique su motivo','Que lleve muchos comentarios en cada línea','Que lo envíes el viernes por la tarde'],0,'Se entiende y se revisa de verdad.']],
 fuentes:[['Google · The Standard of Code Review (inglés)','https://github.com/google/eng-practices/blob/master/review/reviewer/standard.md'],['Google · Documentation Best Practices (inglés)','https://google.github.io/styleguide/docguide/best_practices.html']]
 })
@@ -845,10 +845,10 @@ errores:[
 ['Empezar a programar sin preguntar','Resolver el problema equivocado muy rápido no puntúa.'],
 ['Tomarse un no como un veredicto','Influyen el puesto, el momento y otros candidatos. Pide comentarios, apunta y sigue.']],
 test:[
-['¿Qué porfolio funciona mejor?',['Tres proyectos terminados y explicados','Veinte repositorios vacíos','Un certificado escaneado'],0,'Lo que se puede ver y probar convence.'],
+['¿Qué porfolio funciona mejor?',['Tres proyectos terminados y explicados','Veinte repositorios sin explicación','Un gran proyecto a medias'],0,'Lo que se puede ver y probar convence.'],
 ['¿A qué dedicas más tiempo en STAR?',['A la acción','A la situación','A la despedida'],0,'Es donde se ve qué hiciste tú.'],
-['En un ejercicio técnico, ¿qué va primero?',['Aclarar el problema y los casos límite','Escribir código','Pedir la solución'],0,'Las preguntas también se evalúan.'],
-['¿Qué aporta un apartado de decisiones y límites?',['Muestra cómo razonas','Alarga el README','Tapa los fallos'],0,'Reconocer límites es señal de criterio.'],
-['Descubres una contraseña en un repositorio público tuyo. ¿Qué haces primero?',['Cambiar la contraseña','Borrar el archivo y ya está','Cambiar el nombre del repositorio'],0,'Hay que darla por conocida, porque sigue en el historial.']],
+['En un ejercicio técnico, ¿qué va primero?',['Aclarar el problema y los casos límite','Escribir la primera solución que veas','Elegir el lenguaje y las bibliotecas'],0,'Las preguntas también se evalúan.'],
+['¿Qué aporta un apartado de decisiones y límites?',['Muestra cómo razonas','Justifica tareas sin acabar','Explica cómo se instala'],0,'Reconocer límites es señal de criterio.'],
+['Descubres una contraseña en un repositorio público tuyo. ¿Qué haces primero?',['Cambiar la contraseña','Borrar el archivo en otro commit','Cambiar el nombre del repositorio'],0,'Hay que darla por conocida, porque sigue en el historial.']],
 fuentes:[['GitHub Docs · Using your GitHub profile to enhance your resume (inglés)','https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume'],['GitHub Docs · About the repository README file (inglés)','https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes']]
 })

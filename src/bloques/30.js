@@ -75,11 +75,11 @@ errores:[
 ['Usar el modelo fuera de su rango','Ajustado de 40 a 90 grados, no sabe nada de un café congelándose.'],
 ['Confundir muchos decimales con exactitud','El ordenador imprime quince cifras aunque el dato inicial tuviera dos.']],
 test:[
-['¿Qué es validar?',['Comprobar que el modelo se parece a la realidad','Comprobar que el código no da errores','Medir cuánto tarda'],0,'Se hace con medidas del fenómeno.'],
+['¿Qué es validar?',['Comprobar que el modelo se parece a la realidad','Comprobar que resuelve bien las ecuaciones','Ajustar los parámetros a los datos'],0,'Se hace con medidas del fenómeno.'],
 ['El programa coincide con una solución exacta conocida. ¿Qué has hecho?',['Verificar','Validar','Calibrar'],0,'Has comprobado que resuelve bien esas ecuaciones.'],
-['Todos los residuos son positivos y crecen. ¿Qué sugiere?',['Que falta algún efecto en el modelo','Que hay ruido normal','Que el modelo es perfecto'],0,'El ruido no tiene tendencia.'],
+['Todos los residuos son positivos y crecen. ¿Qué sugiere?',['Que falta algún efecto en el modelo','Que las medidas tienen ruido normal','Que faltan decimales'],0,'El ruido no tiene tendencia.'],
 ['¿Qué unidades tiene k si el tiempo va en minutos?',['1/min','grados','min'],0,'Así −k(T − T_{a}) queda en grados por minuto.'],
-['¿Cuál es un buen modelo?',['El más simple que responde con error aceptable','El que tiene más ecuaciones','El que nunca falla'],0,'Todos simplifican. Importa si sirve para la pregunta.']],
+['¿Cuál es un buen modelo?',['El más simple que responde con error aceptable','El que incluye todos los efectos conocidos','El que pasa por todas las medidas'],0,'Todos simplifican. Importa si sirve para la pregunta.']],
 fuentes:[['NASA · Overview of CFD Verification and Validation (inglés)','https://www.grc.nasa.gov/WWW/wind/valid/tutorial/overview.html'],['Python Numerical Methods, Universidad de California en Berkeley (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/Index.html']]
 })
 
@@ -158,11 +158,11 @@ errores:[
 ['Creer que un paso más pequeño siempre mejora','En una derivada numérica, un paso diminuto provoca cancelación.'],
 ['Echar la culpa al lenguaje','Casi todos usan la misma aritmética. La diferencia está en la fórmula.']],
 test:[
-['Dos rectas casi paralelas se cortan en un punto. ¿Qué ocurre?',['El problema está mal condicionado','El algoritmo es inestable','No hay solución'],0,'Pequeños cambios en los datos mueven mucho el corte.'],
+['Dos rectas casi paralelas se cortan en un punto. ¿Qué ocurre?',['El problema está mal condicionado','El algoritmo elegido es inestable','El sistema no tiene solución'],0,'Pequeños cambios en los datos mueven mucho el corte.'],
 ['Una fórmula falla y otra equivalente acierta. ¿Qué pasaba?',['La primera era inestable','El problema estaba mal condicionado','El ordenador estaba averiado'],0,'El problema es el mismo en las dos.'],
-['¿Dónde hay peligro de cancelación?',['Al restar números casi iguales','Al multiplicar por 2','Al sumar positivos'],0,'Desaparecen las cifras buenas y queda el redondeo.'],
-['Con κ = 10⁸, ¿cuántas cifras puedes perder?',['Unas 8','Ninguna','Unas 80'],0,'Es el logaritmo decimal de κ.'],
-['En la recurrencia del ejemplo, ¿por qué funciona ir hacia atrás?',['El error se divide en cada paso','Se empieza con el valor exacto','Se hacen menos cuentas'],0,'El valor inicial falso se olvida enseguida.']],
+['¿Dónde hay peligro de cancelación?',['Al restar números casi iguales','Al multiplicar números muy grandes','Al sumar números positivos'],0,'Desaparecen las cifras buenas y queda el redondeo.'],
+['Con κ = 10⁸, ¿cuántas cifras puedes perder?',['Unas 8','Una de cada 8','Unas 16'],0,'Es el logaritmo decimal de κ.'],
+['En la recurrencia del ejemplo, ¿por qué funciona ir hacia atrás?',['El error se divide en cada paso','Se empieza con el valor exacto','Los errores cambian de signo'],0,'El valor inicial falso se olvida enseguida.']],
 fuentes:[['Driscoll y Braun · Fundamentals of Numerical Computation (inglés)','https://fncbook.com/'],['Python Numerical Methods, Berkeley · Linear Algebra and Systems of Linear Equations (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter14.00-Linear-Algebra-and-Systems-of-Linear-Equations.html']]
 })
 
@@ -265,11 +265,11 @@ errores:[
 ['Aplicar bisección a una función con un salto','1/x cambia de signo en 0 y ahí no hay ninguna raíz.'],
 ['Pedir una tolerancia imposible','Por debajo de la precisión de la máquina el intervalo ya no puede encoger.']],
 test:[
-['¿Qué necesita la bisección?',['Una función continua con signos distintos en los extremos','La derivada','Un punto muy cercano'],0,'El cambio de signo garantiza la raíz.'],
-['¿Cuándo falla Newton con facilidad?',['Si la pendiente es casi cero','Si la raíz es entera','Si la función crece'],0,'El salto se divide entre la pendiente.'],
-['Tienes 4 cifras correctas con Newton cerca de la raíz. ¿Y en el siguiente paso?',['Unas 8','5','4'],0,'El error se eleva al cuadrado.'],
-['¿Qué hace el método de Brent?',['Mezcla pasos rápidos con la seguridad de la bisección','Prueba números al azar','Calcula la derivada exacta'],0,'Por eso suele ser la opción por defecto.'],
-['f(x) = 0,000001 en tu última x. ¿Es la raíz?',['No necesariamente, la curva puede ser muy plana','Sí, siempre','No, tiene que ser cero exacto'],0,'Mira también cuánto cambia x.']],
+['¿Qué necesita la bisección?',['Una función continua con signos distintos en los extremos','Una función derivable y un punto cercano a la raíz','Dos puntos cualesquiera de una función'],0,'El cambio de signo garantiza la raíz.'],
+['¿Cuándo falla Newton con facilidad?',['Si la pendiente es casi cero','Si la pendiente es muy grande','Si la raíz es negativa'],0,'El salto se divide entre la pendiente.'],
+['Tienes 4 cifras correctas con Newton cerca de la raíz. ¿Y en el siguiente paso?',['Unas 8','Unas 5','Unas 40'],0,'El error se eleva al cuadrado.'],
+['¿Qué hace el método de Brent?',['Mezcla pasos rápidos con la seguridad de la bisección','Aplica Newton con la derivada exacta en cada paso','Hace dos bisecciones a la vez'],0,'Por eso suele ser la opción por defecto.'],
+['f(x) = 0,000001 en tu última x. ¿Es la raíz?',['No necesariamente, la curva puede ser muy plana','Sí, porque es menor que una millonésima','No, tiene que dar cero exacto'],0,'Mira también cuánto cambia x.']],
 fuentes:[['Python Numerical Methods, Berkeley · Root Finding (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter19.00-Root-Finding.html'],['SciPy · Optimization, con búsqueda de raíces (inglés)','https://docs.scipy.org/doc/scipy/tutorial/optimize.html']]
 })
 
@@ -365,9 +365,9 @@ errores:[
 test:[
 ['Las medidas tienen bastante ruido. ¿Qué haces?',['Ajustar una curva sencilla','Interpolar con un polinomio','Usar más decimales'],0,'Pasar por todos los puntos copia el ruido.'],
 ['¿Cuántos polinomios de grado 3 o menor pasan por 4 puntos con x distintas?',['Uno','Cuatro','Infinitos'],0,'Cuatro condiciones fijan cuatro coeficientes.'],
-['¿Dónde oscila más el polinomio en el fenómeno de Runge?',['Cerca de los extremos','En el centro','Por igual en todo'],0,'Por eso ayuda poner más puntos allí.'],
-['¿Qué coincide en las uniones de un spline cúbico?',['Valor, pendiente y curvatura','Solo el valor','La tercera derivada'],0,'Así no se notan las uniones.'],
-['Reduces a la mitad la separación entre puntos. ¿Qué ocurre con el error lineal?',['Baja a la cuarta parte, más o menos','Baja a la mitad','No cambia'],0,'Depende de h al cuadrado.']],
+['¿Dónde oscila más el polinomio en el fenómeno de Runge?',['Cerca de los extremos','En el centro del intervalo','En los puntos dados'],0,'Por eso ayuda poner más puntos allí.'],
+['¿Qué coincide en las uniones de un spline cúbico?',['Valor, pendiente y curvatura','Valor y tercera derivada','Solo el valor y la pendiente'],0,'Así no se notan las uniones.'],
+['Reduces a la mitad la separación entre puntos. ¿Qué ocurre con el error lineal?',['Baja a la cuarta parte, más o menos','Baja a la mitad, más o menos','Baja a la octava parte'],0,'Depende de h al cuadrado.']],
 fuentes:[['SciPy · 1-D interpolation (inglés)','https://docs.scipy.org/doc/scipy/tutorial/interpolate/1D.html'],['Python Numerical Methods, Berkeley · Interpolation (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter17.00-Interpolation.html'],['Python Numerical Methods, Berkeley · Least Squares Regression (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter16.00-Least-Squares-Regression.html']]
 })
 
@@ -449,11 +449,11 @@ errores:[
 ['Buscar precisión donde los datos no la tienen','Si el sensor falla un 5 %, da igual el método.'],
 ['Pasar por alto un pico estrecho','Si ningún punto cae dentro, el método no sabe que existe.']],
 test:[
-['¿Por qué los extremos valen la mitad en el trapecio?',['Solo pertenecen a una tira','Son menos precisos','Para que sume 1'],0,'Los puntos interiores se comparten entre dos.'],
+['¿Por qué los extremos valen la mitad en el trapecio?',['Solo pertenecen a una tira','En ellos la función es menor','Tienen el doble de error'],0,'Los puntos interiores se comparten entre dos.'],
 ['Partes el paso por dos y el error baja a la cuarta parte. ¿Qué orden tiene?',['2','4','1/4'],0,'2² = 4.'],
-['¿Qué hace un método adaptativo?',['Divide más donde el error es mayor','Usa siempre el mismo paso','Elige puntos al azar'],0,'Reparte el esfuerzo.'],
+['¿Qué hace un método adaptativo?',['Divide más donde el error es mayor','Divide por igual todo el intervalo de una vez','Sube el grado del polinomio'],0,'Reparte el esfuerzo.'],
 ['¿Qué conviene en 10 dimensiones?',['Monte Carlo','Una rejilla de Simpson','Un solo trapecio'],0,'El tamaño de una rejilla crece de forma exponencial.'],
-['¿Para qué sirve Richardson?',['Para estimar el error y mejorar el resultado','Para evitar los decimales','Para dibujar la función'],0,'Combina dos cálculos con pasos distintos.']],
+['¿Para qué sirve Richardson?',['Para estimar el error y mejorar el resultado','Para calcular la integral con un solo paso','Para elegir los puntos al azar'],0,'Combina dos cálculos con pasos distintos.']],
 fuentes:[['Python Numerical Methods, Berkeley · Numerical Integration (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter21.00-Numerical-Integration.html'],['Driscoll y Braun · Fundamentals of Numerical Computation, capítulo 5 (inglés)','https://fncbook.com/']]
 })
 
@@ -544,11 +544,11 @@ errores:[
 ['Mezclar unidades de tiempo','Una tasa por día con pasos en horas arruina todo.'],
 ['Pedir predicciones largas a un sistema caótico','El error inicial crece de forma exponencial. Da rangos y no un único camino.']],
 test:[
-['¿Qué necesita un problema de valor inicial?',['La regla de cambio y un punto de partida','La solución exacta','Dos valores finales'],0,'Con la pendiente y el inicio se avanza.'],
-['¿Por qué RK4 es más preciso que Euler?',['Combina varias pendientes en cada paso','Usa más decimales','Usa siempre pasos menores'],0,'Tiene en cuenta cómo cambia la pendiente.'],
-['Euler da valores enormes que cambian de signo. ¿Qué pasa?',['El paso es demasiado grande para ser estable','La solución es así','Faltan variables'],0,'Reduce h o usa un método implícito.'],
-['¿Qué caracteriza a un problema rígido?',['Partes muy rápidas junto a otras lentas','Tener muchas variables','No tener solución'],0,'Un método explícito gasta pasos diminutos sin necesidad.'],
-['Vas a simular un planeta un millón de vueltas. ¿Qué te interesa?',['Un método que no pierda energía poco a poco','Euler con paso grande','El dibujo más bonito'],0,'Los simplécticos la mantienen acotada.']],
+['¿Qué necesita un problema de valor inicial?',['La regla de cambio y un punto de partida','La regla de cambio y el valor final','El valor en los dos extremos'],0,'Con la pendiente y el inicio se avanza.'],
+['¿Por qué RK4 es más preciso que Euler?',['Combina varias pendientes en cada paso','Usa la pendiente del final del paso','Divide el paso entre cuatro'],0,'Tiene en cuenta cómo cambia la pendiente.'],
+['Euler da valores enormes que cambian de signo. ¿Qué pasa?',['El paso es demasiado grande para ser estable','El paso es pequeño y se acumula el redondeo','La solución exacta oscila de esa forma'],0,'Reduce h o usa un método implícito.'],
+['¿Qué caracteriza a un problema rígido?',['Partes muy rápidas junto a otras lentas','Muchas variables que dependen entre sí','Una solución que crece sin parar'],0,'Un método explícito gasta pasos diminutos sin necesidad.'],
+['Vas a simular un planeta un millón de vueltas. ¿Qué te interesa?',['Un método que no pierda energía poco a poco','Un método de orden alto, pierda o no energía','Euler con un paso muy pequeño'],0,'Los simplécticos la mantienen acotada.']],
 fuentes:[['SciPy · solve_ivp (inglés)','https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html'],['Python Numerical Methods, Berkeley · ODE Initial-Value Problems (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter22.00-ODE-Initial-Value-Problems.html']]
 })
 
@@ -649,11 +649,11 @@ errores:[
 ['Usar dispersa con pocos ceros','Con la mitad de los elementos ocupados, los índices cuestan más de lo que ahorran.'],
 ['Pedir más precisión que la del modelo','Si el modelo falla un 1 %, un residuo de 10^{−12} es tiempo tirado.']],
 test:[
-['¿Qué guarda CSR?',['Los no nulos, sus columnas y el inicio de cada fila','Todos los números comprimidos','Solo la diagonal'],0,'Los ceros se deducen.'],
-['¿Qué es el relleno?',['Ceros que dejan de serlo al eliminar','Añadir filas vacías','Un error de redondeo'],0,'Puede agotar la memoria en problemas grandes.'],
-['¿Qué cambia en Gauss-Seidel?',['Usa los valores nuevos en cuanto los tiene','Trabaja con otra matriz','Elige incógnitas al azar'],0,'A cambio es más difícil de paralelizar que Jacobi.'],
-['¿Cuándo sirve el gradiente conjugado?',['Con matrices simétricas definidas positivas','Con cualquiera','Solo con matrices densas'],0,'Para otras hay parientes, como GMRES.'],
-['No conoces la solución. ¿Cómo sabes si vas bien?',['Calculando el residuo','No se puede saber','Contando las vueltas'],0,'Mide cuánto falta para cumplir las ecuaciones.']],
+['¿Qué guarda CSR?',['Los no nulos, sus columnas y el inicio de cada fila','Los no nulos, con la fila y columna de cada uno','Cada fila completa, sin los ceros finales'],0,'Los ceros se deducen.'],
+['¿Qué es el relleno?',['Ceros que dejan de serlo al eliminar','Ceros que se guardan para alinear las filas','Valores que se pierden al redondear'],0,'Puede agotar la memoria en problemas grandes.'],
+['¿Qué cambia en Gauss-Seidel?',['Usa los valores nuevos en cuanto los tiene','Usa solo los valores de la vuelta anterior','Resuelve el sistema en una vuelta'],0,'A cambio es más difícil de paralelizar que Jacobi.'],
+['¿Cuándo sirve el gradiente conjugado?',['Con matrices simétricas definidas positivas','Con cualquier matriz dispersa cuadrada','Con matrices triangulares sin ceros'],0,'Para otras hay parientes, como GMRES.'],
+['No conoces la solución. ¿Cómo sabes si vas bien?',['Calculando el residuo','Contando las vueltas','Viendo si x cambia de signo'],0,'Mide cuánto falta para cumplir las ecuaciones.']],
 fuentes:[['SciPy · Sparse Arrays, tutorial (inglés)','https://docs.scipy.org/doc/scipy/tutorial/sparse.html'],['SciPy · Gradiente conjugado, cg (inglés)','https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html'],['Driscoll y Braun · Fundamentals of Numerical Computation, capítulo 8 (inglés)','https://fncbook.com/']]
 })
 
@@ -734,11 +734,11 @@ errores:[
 ['Interpretar una oscilación como física','Si salta de un punto a otro, casi seguro es numérica.'],
 ['Elegir bordes por comodidad','Cambian el resultado tanto como la ecuación. Justifícalos.']],
 test:[
-['¿Qué hace la difusión con un pico?',['Lo suaviza','Lo desplaza sin cambiarlo','Lo hace crecer'],0,'Cada punto se acerca a la media de los vecinos.'],
+['¿Qué hace la difusión con un pico?',['Lo suaviza','Lo desplaza','Lo hace crecer'],0,'Cada punto se acerca a la media de los vecinos.'],
 ['¿Cuál es el límite del método explícito en una dimensión?',['r ≤ 1/2','r ≤ 2','No tiene'],0,'Por encima, los errores crecen en cada paso.'],
-['Partes Δx por dos. ¿Qué pasa con el Δt máximo?',['Se divide entre 4','Se divide entre 2','No cambia'],0,'r depende de Δx al cuadrado.'],
-['¿Qué son las condiciones de contorno?',['Lo que ocurre en los extremos','El estado inicial','El tamaño de la malla'],0,'Sin ellas la solución no queda determinada.'],
-['¿Qué ventaja tiene un método implícito para el calor?',['Admite pasos de tiempo grandes','No necesita memoria','Es exacto'],0,'A cambio resuelve un sistema en cada paso, y un paso muy grande sigue siendo impreciso.']],
+['Partes Δx por dos. ¿Qué pasa con el Δt máximo?',['Se divide entre 4','Se divide entre 2','Se multiplica por 2'],0,'r depende de Δx al cuadrado.'],
+['¿Qué son las condiciones de contorno?',['Lo que ocurre en los extremos','El estado en el instante inicial','El tamaño de cada celda'],0,'Sin ellas la solución no queda determinada.'],
+['¿Qué ventaja tiene un método implícito para el calor?',['Admite pasos de tiempo grandes','Cada paso cuesta menos que uno explícito','No tiene error de tiempo'],0,'A cambio resuelve un sistema en cada paso, y un paso muy grande sigue siendo impreciso.']],
 fuentes:[['Driscoll y Braun · Fundamentals of Numerical Computation, capítulos 11 a 13 (inglés)','https://fncbook.com/'],['Python Numerical Methods, Berkeley · ODE Boundary-Value Problems, con diferencias finitas (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter23.00-ODE-Boundary-Value-Problems.html']]
 })
 
@@ -838,11 +838,11 @@ errores:[
 ['Avanzar segundo a segundo','Es más lento y además pierdes precisión. Salta al siguiente evento.'],
 ['Olvidar los empates','Si una llegada y una salida coinciden, decide el orden y déjalo escrito.']],
 test:[
-['¿Cuándo avanza el reloj en esta simulación?',['Al siguiente evento de la agenda','Cada segundo','Cuando se llena la cola'],0,'Entre eventos no cambia nada.'],
-['¿Por qué hay cola con un 70 % de ocupación?',['Las llegadas vienen a rachas','La teoría falla','Falta un 30 % de tiempo'],0,'El tiempo libre no se puede guardar.'],
+['¿Cuándo avanza el reloj en esta simulación?',['Al siguiente evento de la agenda','Un segundo en cada vuelta','Cuando queda libre un puesto'],0,'Entre eventos no cambia nada.'],
+['¿Por qué hay cola con un 70 % de ocupación?',['Las llegadas vienen a rachas','El servicio es lento','Falta un 30 % de servidores'],0,'El tiempo libre no se puede guardar.'],
 ['Pasas del 80 al 90 % de ocupación. ¿Qué ocurre con el tiempo total?',['Se duplica','Sube un 10 %','Se queda igual'],0,'De 1/0,2 = 5 a 1/0,1 = 10 veces el servicio.'],
 ['¿Qué estructura conviene para la agenda?',['Un montículo','Una pila','Una tabla hash'],0,'Siempre se necesita el evento más próximo.'],
-['¿Para qué usar los mismos números aleatorios en dos diseños?',['Para que la diferencia se deba al diseño','Para ahorrar memoria','Para que salgan iguales'],0,'Los dos se enfrentan a los mismos clientes.']],
+['¿Para qué usar los mismos números aleatorios en dos diseños?',['Para que la diferencia se deba al diseño','Para que los dos diseños den lo mismo','Para necesitar una sola simulación'],0,'Los dos se enfrentan a los mismos clientes.']],
 fuentes:[['SimPy · Documentación (inglés)','https://simpy.readthedocs.io/en/latest/'],['Matloff, Universidad de California en Davis · Introduction to Discrete-Event Simulation (inglés)','https://heather.cs.ucdavis.edu/matloff/public_html/SimCourse/PLN/DESimIntro.pdf']]
 })
 
@@ -925,8 +925,8 @@ errores:[
 test:[
 ['Un 20 % es secuencial. ¿Cuál es la aceleración máxima?',['5','20','No hay límite'],0,'1/0,2 = 5.'],
 ['¿Qué se hace primero para acelerar?',['Medir dónde se va el tiempo','Comprar más núcleos','Reescribirlo en otro lenguaje'],0,'Sin medir, optimizas a ciegas.'],
-['¿Por qué importa recorrer por filas una matriz guardada por filas?',['Se aprovecha cada línea de caché','Hay menos números','Lo exige Python'],0,'Los vecinos ya están cargados.'],
-['Partes la malla en trozos demasiado pequeños. ¿Qué pasa?',['La comunicación supera al cálculo','Mejora siempre','Cambia la ecuación'],0,'La superficie pesa más que el volumen.'],
-['¿Qué pregunta contesta Gustafson?',['Cuánto más grande puede ser el problema en el mismo tiempo','Cuánto cuesta la máquina','Cuál es el mejor algoritmo'],0,'Amdahl mantiene fijo el tamaño.']],
+['¿Por qué importa recorrer por filas una matriz guardada por filas?',['Se aprovecha cada línea de caché','Se hacen menos operaciones','Se usan varios núcleos a la vez'],0,'Los vecinos ya están cargados.'],
+['Partes la malla en trozos demasiado pequeños. ¿Qué pasa?',['La comunicación supera al cálculo','El cálculo se reparte mejor y acaba antes','Cada trozo pierde precisión'],0,'La superficie pesa más que el volumen.'],
+['¿Qué pregunta contesta Gustafson?',['Cuánto puede crecer el problema en el mismo tiempo','Cuánto baja el tiempo si el tamaño es fijo','Cuántos núcleos quitan la parte secuencial'],0,'Amdahl mantiene fijo el tamaño.']],
 fuentes:[['Lawrence Livermore National Laboratory · Introduction to Parallel Computing (inglés)','https://hpc.llnl.gov/training/tutorials/introduction-parallel-computing-tutorial'],['Python Numerical Methods, Berkeley · Parallel Your Python (inglés)','https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter13.00-Parallel-Your-Python.html']]
 })

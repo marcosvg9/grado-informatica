@@ -87,11 +87,11 @@ errores:[
 ['Tomar la puntuación como una medida','Un riesgo de 20 no es el doble de grave que uno de 10. Las escalas ordenan y ayudan a hablar.'],
 ['Hacerlo una sola vez','El modelo describe el sistema del día en que se dibujó. Un cambio en los flujos puede invalidarlo.']],
 test:[
-['¿Qué es una frontera de confianza?',['El punto donde cambia quién controla los datos','El cortafuegos de la empresa','El límite de usuarios de una web'],0,'Al cruzarla, los datos vienen de alguien en quien no puedes confiar igual. Un cortafuegos puede estar ahí, pero no la define.'],
+['¿Qué es una frontera de confianza?',['El punto donde cambia quién controla los datos','El cortafuegos que separa la empresa de internet','El máximo de permisos que tiene un usuario'],0,'Al cruzarla, los datos vienen de alguien en quien no puedes confiar igual. Un cortafuegos puede estar ahí, pero no la define.'],
 ['Un usuario cambia el precio en el formulario antes de enviarlo. ¿Qué tipo de STRIDE es?',['Suplantación','Manipulación','Repudio'],1,'Altera un dato en tránsito. La respuesta es calcular el precio en el servidor y no aceptar el que llega.'],
 ['Dejas de guardar el DNI de los corredores. ¿Qué respuesta al riesgo es?',['Aceptar','Transferir','Eliminar'],2,'Desaparece el dato y con él todas las amenazas que dependían de tenerlo.'],
-['¿Para qué sirve multiplicar probabilidad por impacto?',['Para ordenar amenazas','Para calcular el coste exacto','Para demostrar que el sistema es seguro'],0,'Es una comparación con escalas estimadas. No da euros ni garantías.'],
-['¿Cuándo conviene repetir el modelo?',['Solo tras un incidente','Cuando cambian los flujos, los datos o los usuarios','Nunca, si se hizo bien'],1,'El modelo depende del diseño. Si el diseño cambia, hay que volver a mirar.']],
+['¿Para qué sirve multiplicar probabilidad por impacto?',['Para ordenar las amenazas','Para calcular la pérdida en euros','Para demostrar que el sistema es seguro'],0,'Es una comparación con escalas estimadas. No da euros ni garantías.'],
+['¿Cuándo conviene repetir el modelo?',['Solo después de sufrir un incidente','Cuando cambian los flujos, los datos o los usuarios','Cuando cambia el equipo que lo hizo'],1,'El modelo depende del diseño. Si el diseño cambia, hay que volver a mirar.']],
 fuentes:[['OWASP · Threat Modeling Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html'],['OWASP · Threat Modeling (inglés)','https://owasp.org/www-community/Threat_Modeling'],['Shostack · The Four Question Framework (inglés, PDF)','https://shostack.org/files/papers/The_Four_Question_Framework.pdf']]
 })
 
@@ -182,11 +182,11 @@ errores:[
 ['Confiar en el hash de un dato con pocos valores','Teléfonos, DNI o matrículas se pueden probar uno a uno. El hash oculta el valor a simple vista y poco más.'],
 ['Pedir consentimiento para todo','El consentimiento es una de varias bases legales y no arregla una recogida excesiva. Minimizar sigue siendo obligatorio.']],
 test:[
-['Cambias nombres por códigos y guardas la tabla de equivalencias. ¿Qué has hecho?',['Anonimizar','Seudonimizar','Cifrar'],1,'Existe información adicional que permite volver a la persona. Sigue siendo dato personal.'],
-['Solo necesitas saber si el corredor es mayor de edad. ¿Qué guardas?',['La fecha de nacimiento','Una copia del DNI','Que es mayor de edad: sí o no'],2,'Es el dato con menos detalle que cumple el fin.'],
+['Cambias nombres por códigos y guardas la tabla de equivalencias. ¿Qué has hecho?',['Anonimizar','Seudonimizar','Agregar los datos'],1,'Existe información adicional que permite volver a la persona. Sigue siendo dato personal.'],
+['Solo necesitas saber si el corredor es mayor de edad. ¿Qué guardas?',['La fecha de nacimiento completa','Una copia del DNI con la foto tapada','Que es mayor de edad: sí o no'],2,'Es el dato con menos detalle que cumple el fin.'],
 ['Una tabla tiene 1.000 filas y una de ellas es única en sus cuasiidentificadores. ¿Cuánto vale k?',['1','999','1.000'],0,'k es el tamaño de la clase más pequeña.'],
-['¿Qué limita el k-anonimato?',['Que solo funciona con números','Que un grupo puede compartir el mismo dato sensible','Que obliga a cifrar'],1,'Si todo el grupo tiene el mismo valor sensible, pertenecer al grupo lo revela.'],
-['¿Dónde debe aplicarse un plazo de borrado?',['Solo en la base principal','En la base, exportaciones, registros y copias','Solo en los datos cifrados'],1,'Las copias olvidadas contienen los mismos datos y suelen estar menos vigiladas.']],
+['¿Qué limita el k-anonimato?',['Que no se puede aplicar a columnas de texto','Que el grupo puede compartir el dato sensible','Que obliga a cifrar antes de agrupar'],1,'Si todo el grupo tiene el mismo valor sensible, pertenecer al grupo lo revela.'],
+['¿Dónde debe aplicarse un plazo de borrado?',['Solo en la base principal de producción','En la base, exportaciones, registros y copias','En los datos sin cifrar'],1,'Las copias olvidadas contienen los mismos datos y suelen estar menos vigiladas.']],
 fuentes:[['EUR-Lex · Reglamento General de Protección de Datos','https://eur-lex.europa.eu/eli/reg/2016/679/spa'],['Comité Europeo de Protección de Datos · Protección desde el diseño y por defecto (PDF)','https://www.edpb.europa.eu/system/files/2021-04/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_es.pdf'],['Sweeney · Simple Demographics Often Identify People Uniquely (inglés)','https://kilthub.cmu.edu/articles/journal_contribution/Simple_Demographics_Often_Identify_People_Uniquely/6625769']]
 })
 
@@ -308,11 +308,11 @@ errores:[
 ['Dejar la recuperación sin proteger','Un restablecimiento por correo que elimina el segundo factor lo deja sin efecto.'],
 ['Guardar el secreto TOTP como si no fuera sensible','Quien lo lee puede generar todos los códigos futuros. Se guarda cifrado y no aparece en registros.']],
 test:[
-['¿Cuál de estas combinaciones usa dos factores?',['Contraseña y PIN','Contraseña y llave física','Huella y cara'],1,'Algo que sabes y algo que tienes. Las otras parejas repiten tipo.'],
-['¿Qué necesita el móvil para generar un código TOTP?',['Conexión a internet','El secreto y la hora','Cobertura para SMS'],1,'Lo calcula en local. Funciona en modo avión si el reloj está bien.'],
-['¿Por qué una clave de acceso resiste una página falsa?',['Porque caduca en 30 segundos','Porque tiene más caracteres','Porque la firma está ligada al dominio real'],2,'En otro dominio no hay clave que coincida y la respuesta no serviría.'],
-['Según las recomendaciones actuales del NIST, ¿cuándo se obliga a cambiar una contraseña?',['Cada 90 días','Si hay indicios de que se ha comprometido','Cada vez que se entra desde otro equipo'],1,'Los cambios periódicos llevan a variaciones previsibles.'],
-['¿Por qué hay que limitar los intentos de un código de seis cifras?',['Porque el servidor se calienta','Porque solo hay un millón de valores','Porque el código usa letras'],1,'Es un espacio pequeño. Sin límite, un programa puede probar una parte importante.']],
+['¿Cuál de estas combinaciones usa dos factores?',['Contraseña y PIN','Contraseña y llave física','Huella dactilar y cara'],1,'Algo que sabes y algo que tienes. Las otras parejas repiten tipo.'],
+['¿Qué necesita el móvil para generar un código TOTP?',['Una conexión a internet','El secreto y la hora','Cobertura para recibir el SMS'],1,'Lo calcula en local. Funciona en modo avión si el reloj está bien.'],
+['¿Por qué una clave de acceso resiste una página falsa?',['Porque caduca a los 30 segundos','Porque la contraseña viaja cifrada','Porque la firma está ligada al dominio real'],2,'En otro dominio no hay clave que coincida y la respuesta no serviría.'],
+['Según las recomendaciones actuales del NIST, ¿cuándo se obliga a cambiar una contraseña?',['Cada 90 días, aunque no haya ningún incidente','Si hay indicios de que se ha comprometido','Cada vez que se entra desde otro equipo'],1,'Los cambios periódicos llevan a variaciones previsibles.'],
+['¿Por qué hay que limitar los intentos de un código de seis cifras?',['Porque el código dura varias horas','Porque solo hay un millón de valores','Porque cada intento fallido acorta el código'],1,'Es un espacio pequeño. Sin límite, un programa puede probar una parte importante.']],
 fuentes:[['OWASP · Multifactor Authentication Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html'],['NIST SP 800-63B-4 · Autenticadores (inglés)','https://pages.nist.gov/800-63-4/sp800-63b/authenticators'],['RFC 6238 · TOTP (inglés)','https://www.rfc-editor.org/rfc/rfc6238'],['FIDO Alliance · Cómo funciona FIDO (inglés)','https://fidoalliance.org/how-fido-works']]
 })
 
@@ -415,8 +415,8 @@ errores:[
 test:[
 ['Un usuario con sesión válida lee la factura de otro cambiando un número. ¿Qué ha fallado?',['La autenticación','La autorización','El cifrado'],1,'Se sabe quién es. Falta comprobar si puede ver ese objeto.'],
 ['No existe ninguna regla para una acción nueva. ¿Qué debe pasar?',['Se permite','Se pregunta al usuario','Se deniega'],2,'Denegar por defecto hace que un olvido cause una molestia y no una fuga.'],
-['¿Qué regla no se expresa solo con roles?',['Tesorería ve los pagos','Cada corredor edita solo su inscripción','Los voluntarios no ven pagos'],1,'Depende de quién es el dueño del objeto, que es un atributo.'],
-['¿Dónde debe estar la comprobación definitiva?',['En el servidor','En el JavaScript de la página','En el manual de uso'],0,'El cliente está fuera de tu control.'],
+['¿Qué regla no se expresa solo con roles?',['Tesorería ve los pagos de la carrera','Cada corredor edita solo su inscripción','Los voluntarios no ven los pagos'],1,'Depende de quién es el dueño del objeto, que es un atributo.'],
+['¿Dónde debe estar la comprobación definitiva?',['En el servidor','En el JavaScript de la página','En la pantalla de entrada'],0,'El cliente está fuera de tu control.'],
 ['Una regla permite todo y otra niega el recurso pagos. Con prioridad de la denegación, ¿qué pasa con pagos?',['Depende del orden','Se permite','Se deniega'],2,'Una negación aplicable gana siempre, sin importar el orden.']],
 fuentes:[['OWASP · Authorization Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],['OWASP · Referencias directas inseguras a objetos (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html'],['NIST · Control de acceso basado en roles, preguntas frecuentes (inglés)','https://csrc.nist.gov/projects/role-based-access-control/faqs'],['Saltzer y Schroeder · The Protection of Information in Computer Systems (inglés)','https://web.mit.edu/saltzer/www/publications/protection/']]
 })
@@ -510,11 +510,11 @@ errores:[
 ['Usar `random` para claves o nonces','Sus valores se pueden predecir. En Python se usa `secrets` u `os.urandom`.'],
 ['Cifrar sin autenticar','El contenido queda oculto, pero se puede alterar sin que lo notes. Usa un modo AEAD.']],
 test:[
-['¿Cómo se guardan las contraseñas de los usuarios?',['Cifradas con AES','Con una función lenta y una sal por usuario','En Base64'],1,'No hace falta recuperarlas, solo comprobarlas. La lentitud y la sal encarecen el ataque.'],
-['¿Qué añade el cifrado autenticado?',['Detecta cambios en el contenido','Comprime el mensaje','Permite prescindir de la clave'],0,'La etiqueta falla si se altera un solo bit.'],
-['¿El nonce tiene que ser secreto?',['Sí, tanto como la clave','No, pero no puede repetirse con la misma clave','No, y puede ser siempre cero'],1,'Se guarda junto al mensaje. Lo que importa es que sea único.'],
-['Dos usuarios tienen la misma contraseña y sales distintas. ¿Qué pasa con lo guardado?',['Es igual','Es distinto','No se puede verificar'],1,'La sal entra en el cálculo. Se verifica porque está guardada al lado.'],
-['¿Qué hace Base64?',['Representa bytes con caracteres imprimibles','Cifra con una clave de 64 bits','Resume un archivo'],0,'Es una codificación reversible sin secreto alguno.']],
+['¿Cómo se guardan las contraseñas de los usuarios?',['Cifradas con AES y la clave en otro servidor','Con una función lenta y una sal por usuario','Con SHA-256 y la misma sal para todos'],1,'No hace falta recuperarlas, solo comprobarlas. La lentitud y la sal encarecen el ataque.'],
+['¿Qué añade el cifrado autenticado?',['Detecta cambios en el contenido','Oculta la longitud del mensaje','Permite usar una clave más corta'],0,'La etiqueta falla si se altera un solo bit.'],
+['¿El nonce tiene que ser secreto?',['Sí, y se envía por un canal distinto','No, pero no puede repetirse con la misma clave','No, y puede ser siempre el mismo'],1,'Se guarda junto al mensaje. Lo que importa es que sea único.'],
+['Dos usuarios tienen la misma contraseña y sales distintas. ¿Qué pasa con lo guardado?',['Es igual','Es distinto','Es igual salvo la sal'],1,'La sal entra en el cálculo. Se verifica porque está guardada al lado.'],
+['¿Qué hace Base64?',['Representa bytes con caracteres imprimibles','Cifra bytes con una clave de 64 bits','Resume un archivo en 64 caracteres'],0,'Es una codificación reversible sin secreto alguno.']],
 fuentes:[['OWASP · Cryptographic Storage Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html'],['OWASP · Password Storage Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'],['cryptography · Cifrado autenticado (inglés)','https://cryptography.io/hazmat/primitives/aead.html'],['Python · Servicios criptográficos','https://docs.python.org/es/3/library/crypto.html']]
 })
 
@@ -619,10 +619,10 @@ errores:[
 ['Aceptar el algoritmo que indica el propio mensaje','En un token firmado, quien lo envía podría poner «ninguno». El verificador fija de antemano qué algoritmos acepta.']],
 test:[
 ['¿Con qué clave se verifica la firma de Ana?',['Con la privada de Ana','Con la pública de Ana','Con la pública de quien verifica'],1,'La privada solo sirve para firmar y nunca sale de sus manos.'],
-['¿Qué demuestra un certificado de validación de dominio?',['Que la empresa es honrada','Que quien lo pidió controlaba el dominio','Que la web no tiene fallos'],1,'La autoridad comprueba el control del dominio y nada más.'],
-['¿Por qué se confía en una raíz?',['Porque la firma otra raíz superior','Porque viene instalada en el sistema o el navegador','Porque nunca caduca'],1,'Es el punto de partida. Se firma a sí misma, así que su confianza no sale de la firma.'],
+['¿Qué demuestra un certificado de validación de dominio?',['Que la empresa que aparece en la web existe de verdad','Que quien lo pidió controlaba el dominio','Que la web ha pasado una revisión'],1,'La autoridad comprueba el control del dominio y nada más.'],
+['¿Por qué se confía en una raíz?',['Porque la firma otra autoridad superior','Porque viene instalada en el sistema','Porque nunca caduca ni se puede retirar'],1,'Es el punto de partida. Se firma a sí misma, así que su confianza no sale de la firma.'],
 ['Una web normal firma un certificado para otro dominio. ¿Por qué se rechaza?',['No está autorizada a emitir certificados','La firma sería matemáticamente incorrecta','El navegador no lee dos firmas'],0,'La firma puede ser correcta, pero el certificado de la web indica que no es una autoridad.'],
-['Un archivo tiene una firma válida. ¿Qué sabes?',['Que no contiene virus','Que no ha cambiado desde que lo firmó quien tiene la clave','Que lo revisó una autoridad'],1,'La firma habla del origen y la integridad, no de la calidad del contenido.']],
+['Un archivo tiene una firma válida. ¿Qué sabes?',['Que no contiene virus, porque se analizó al firmarlo','Que no ha cambiado desde que lo firmó quien tiene la clave','Que una autoridad lo ha revisado'],1,'La firma habla del origen y la integridad, no de la calidad del contenido.']],
 fuentes:[['Let\'s Encrypt · Cadena de confianza','https://letsencrypt.org/es/certificates/'],['Let\'s Encrypt · De 90 a 45 días (inglés)','https://letsencrypt.org/2025/12/02/from-90-to-45.html'],['RFC 8446 · TLS 1.3 (inglés)','https://www.rfc-editor.org/rfc/rfc8446'],['MDN · Certificate Transparency (inglés)','https://developer.mozilla.org/docs/Web/Security/Defenses/Certificate_Transparency']]
 })
 
@@ -722,11 +722,11 @@ errores:[
 ['Usar la misma clave en desarrollo y producción','Los entornos de prueba están menos vigilados y abren la puerta al real.'],
 ['Rotar sin solapamiento','Cambiar el valor de golpe corta los servicios que aún no se han actualizado.']],
 test:[
-['Has subido una clave a un repositorio público. ¿Qué haces primero?',['Reescribir el historial','Revocarla o cambiarla','Hacer privado el repositorio'],1,'Mientras funcione, cualquiera que la haya copiado puede usarla.'],
+['Has subido una clave a un repositorio público. ¿Qué haces primero?',['Borrarla en un commit nuevo','Revocarla o cambiarla','Hacer privado el repositorio'],1,'Mientras funcione, cualquiera que la haya copiado puede usarla.'],
 ['¿Cuál de estos valores es un secreto?',['La clave pública de un certificado','El token de una API de pagos','El identificador de un corredor'],1,'Da acceso por sí mismo. Los otros dos se pueden conocer sin ganar permisos.'],
-['¿Por qué usar una clave distinta por servicio?',['Porque ocupa menos','Para limitar el daño y saber cuál se filtró','Porque así no hace falta rotar'],1,'Se puede revocar una sin afectar al resto, y el registro indica su origen.'],
-['¿Qué hace posible rotar sin cortes?',['Que durante un tiempo valgan la antigua y la nueva','Que todos los servicios se reinicien a la vez','Que la clave sea más corta'],0,'El solapamiento permite actualizar los servicios de uno en uno.'],
-['¿Qué ventaja tienen las credenciales de corta duración?',['No hace falta protegerlas','Limitan el tiempo útil si se filtran','No pasan por la red'],1,'Caducan aunque nadie detecte la filtración.']],
+['¿Por qué usar una clave distinta por servicio?',['Para que cada clave sea más corta','Para limitar el daño y saber cuál se filtró','Para no tener que rotarlas ni guardarlas en un gestor'],1,'Se puede revocar una sin afectar al resto, y el registro indica su origen.'],
+['¿Qué hace posible rotar sin cortes?',['Que durante un tiempo valgan la antigua y la nueva','Que todos los servicios se reinicien juntos','Que la clave nueva se parezca a la antigua'],0,'El solapamiento permite actualizar los servicios de uno en uno.'],
+['¿Qué ventaja tienen las credenciales de corta duración?',['Se pueden guardar en el código','Limitan el tiempo útil si se filtran','No se pueden copiar a otro equipo'],1,'Caducan aunque nadie detecte la filtración.']],
 fuentes:[['OWASP · Secrets Management Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html'],['GitHub · Eliminar datos confidenciales de un repositorio (inglés)','https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository'],['GitHub · Protección al subir código (inglés)','https://docs.github.com/en/code-security/concepts/secret-security/command-line-push-protection']]
 })
 
@@ -839,10 +839,10 @@ errores:[
 ['Escapar al guardar','Acabarás mostrando `&amp;` en un correo o escapando dos veces. Guarda el original y escapa a la salida.']],
 test:[
 ['¿Cuál es la defensa principal contra la inyección SQL?',['Quitar las comillas','Usar consultas con parámetros','Limitar la longitud del texto'],1,'Separan la orden de los datos. Los otros dos métodos se esquivan o rompen datos correctos.'],
-['¿Cuándo se escapa el texto para HTML?',['Al recibirlo','Al guardarlo','Al escribirlo en la página'],2,'Cada destino necesita su propio escapado, así que se decide en la salida.'],
-['El usuario elige la columna de ordenación. ¿Qué haces?',['Pasarla como parámetro','Compararla con una lista fija de columnas','Pegarla en la consulta entre comillas'],1,'Los parámetros sirven para valores. Un nombre de columna es estructura y tiene que salir de tu lista.'],
-['¿Qué aporta un archivo de bloqueo de versiones?',['Que todos instalan exactamente lo mismo','Que no hay vulnerabilidades','Que no hace falta actualizar'],0,'Da instalaciones repetibles. Sigue siendo necesario actualizar.'],
-['Al escribir O\'Brien, el buscador da un error de sintaxis. ¿Qué sospechas?',['Que la base está llena','Que el nombre se pega dentro de la consulta','Que falta un índice'],1,'La comilla está cerrando el texto. Es un síntoma de inyección.']],
+['¿Cuándo se escapa el texto para HTML?',['Al recibirlo del formulario','Al guardarlo en la base de datos','Al escribirlo en la página'],2,'Cada destino necesita su propio escapado, así que se decide en la salida.'],
+['El usuario elige la columna de ordenación. ¿Qué haces?',['Pasarla como parámetro de la consulta','Compararla con una lista fija de columnas','Pegarla en la consulta entre comillas'],1,'Los parámetros sirven para valores. Un nombre de columna es estructura y tiene que salir de tu lista.'],
+['¿Qué aporta un archivo de bloqueo de versiones?',['Que todos instalan las mismas versiones','Que no tendrán vulnerabilidades','Que las bibliotecas se actualizan solas'],0,'Da instalaciones repetibles. Sigue siendo necesario actualizar.'],
+['Al escribir O\'Brien, el buscador da un error de sintaxis. ¿Qué sospechas?',['Que la base no admite nombres extranjeros','Que el nombre se pega dentro de la consulta','Que falta un índice en la columna'],1,'La comilla está cerrando el texto. Es un síntoma de inyección.']],
 fuentes:[['OWASP Top 10 de 2025 (inglés)','https://top10.owasp.org/2025/0x00_2025-Introduction/'],['OWASP · Prevención de inyección SQL (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html'],['OWASP · Prevención de XSS (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html'],['OWASP · Validación de entradas (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html']]
 })
 
@@ -950,10 +950,10 @@ errores:[
 ['Buscar culpables en la revisión','La gente deja de contar lo que sabe. Pregunta qué permitió el fallo y cambia eso.']],
 test:[
 ['¿Qué se hace antes, contener o buscar la causa de fondo?',['Contener','Buscar la causa','Redactar el informe'],0,'Primero se para el daño. La causa se investiga con las pruebas conservadas.'],
-['¿Por qué enviar los registros a otro sistema?',['Para ahorrar disco','Para que un intruso no pueda borrarlos con facilidad','Porque lo exige Git'],1,'Quien controla la máquina controla sus archivos locales.'],
-['Un detector acierta mucho, pero los ataques son rarísimos. ¿Qué ocurre?',['La mayoría de avisos pueden ser falsos','No habrá falsos avisos','Se detectan todos'],0,'Es el efecto de la tasa base: un porcentaje pequeño de muchísimos eventos normales supera a los ataques.'],
-['¿Desde cuándo cuentan las 72 horas del RGPD?',['Desde que empezó el ataque','Desde que se tiene constancia de la brecha','Desde que se arregla'],1,'Empieza cuando el responsable tiene constancia de que ha habido una brecha de datos personales.'],
-['¿Qué campo no debe aparecer en un registro?',['El identificador del usuario','La contraseña que escribió','La hora'],1,'Ni siquiera la incorrecta: a menudo es la correcta con una letra cambiada, o la de otra web.']],
+['¿Por qué enviar los registros a otro sistema?',['Para poder borrarlos antes en el original','Para que un intruso no pueda borrarlos','Para que no contengan datos personales'],1,'Quien controla la máquina controla sus archivos locales.'],
+['Un detector acierta mucho, pero los ataques son rarísimos. ¿Qué ocurre?',['La mayoría de avisos pueden ser falsos','Casi todos los avisos serán ciertos','Se escaparán casi todos los ataques'],0,'Es el efecto de la tasa base: un porcentaje pequeño de muchísimos eventos normales supera a los ataques.'],
+['¿Desde cuándo cuentan las 72 horas del RGPD?',['Desde el momento en que empezó el ataque','Desde que se conoce la brecha','Desde que se termina de arreglar'],1,'Empieza cuando el responsable tiene constancia de que ha habido una brecha de datos personales.'],
+['¿Qué campo no debe aparecer en un registro?',['El identificador del usuario','La contraseña que escribió','La dirección desde la que entró'],1,'Ni siquiera la incorrecta: a menudo es la correcta con una letra cambiada, o la de otra web.']],
 fuentes:[['OWASP · Logging Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'],['NIST SP 800-61 revisión 3 (inglés)','https://csrc.nist.gov/pubs/sp/800/61/r3/final'],['AEPD · Notificación de brechas de datos personales','https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-datos-personales-notificacion'],['INCIBE-CERT · Gestión de ciberincidentes en el sector privado (PDF)','https://www.incibe.es/sites/default/files/contenidos/guias/doc/incibe-cert_gestion_ciberincidentes_sector_privado.pdf']]
 })
 
@@ -1046,10 +1046,10 @@ errores:[
 ['No probar la restauración','El aviso de «copia correcta» solo dice que el programa terminó.'],
 ['Copiar los archivos de una base de datos en marcha','Pueden quedar a medias. Usa la herramienta de la base de datos o una instantánea consistente.']],
 test:[
-['El RPO es de una hora. ¿Qué te obliga a hacer?',['Restaurar en una hora','Tener copias de no más de una hora de antigüedad','Guardar las copias una hora'],1,'Mide los datos que aceptas perder. El tiempo parado lo mide el RTO.'],
-['Alguien borra una tabla por error en una base con réplica. ¿Qué pasa?',['La réplica conserva la tabla','El borrado llega también a la réplica','La réplica avisa y lo deshace'],1,'La réplica protege de un fallo de máquina. Copia fielmente los errores.'],
+['El RPO es de una hora. ¿Qué te obliga a hacer?',['Tener el servicio funcionando en menos de una hora tras el fallo','Tener copias de no más de una hora de antigüedad','Guardar cada copia durante una hora'],1,'Mide los datos que aceptas perder. El tiempo parado lo mide el RTO.'],
+['Alguien borra una tabla por error en una base con réplica. ¿Qué pasa?',['La réplica conserva la tabla y se restaura','El borrado llega también a la réplica','La réplica rechaza el borrado'],1,'La réplica protege de un fallo de máquina. Copia fielmente los errores.'],
 ['¿Qué estrategia necesita más piezas para restaurar?',['Completa','Diferencial','Incremental'],2,'Hace falta la completa y todas las incrementales posteriores.'],
-['¿Qué aporta una copia que no se puede modificar?',['Ocupa menos','Resiste a quien toma el control del servidor','Se restaura más deprisa'],1,'Ni un error ni un atacante con las credenciales pueden borrarla durante el plazo fijado.'],
-['¿Cómo sabes que una copia sirve?',['El programa terminó sin errores','Ocupa lo esperado','La has restaurado y has comprobado los datos'],2,'Las otras dos son buenas señales, pero no detectan que falte contenido o la clave.']],
+['¿Qué aporta una copia que no se puede modificar?',['No hace falta comprobar que se restaura','Resiste a quien toma el control del servidor','Se restaura más deprisa que las otras'],1,'Ni un error ni un atacante con las credenciales pueden borrarla durante el plazo fijado.'],
+['¿Cómo sabes que una copia sirve?',['El programa de copia terminó sin errores','El archivo ocupa lo que esperabas','La has restaurado y has comprobado los datos'],2,'Las otras dos son buenas señales, pero no detectan que falte contenido o la clave.']],
 fuentes:[['CISA · Copias de los datos de la empresa (inglés)','https://www.cisa.gov/back-business-data'],['INCIBE · Copias de seguridad, una guía para el empresario','https://www.incibe.es/empresas/blog/copias-seguridad-guia-aproximacion-el-empresario'],['INCIBE · Cómo proteger la información paso a paso','https://www.incibe.es/empresas/blog/copias-de-seguridad-como-proteger-la-informacion-de-tu-empresa-paso-paso']]
 })

@@ -80,8 +80,8 @@ function memory(panel){
   panel.innerHTML=`<h2>Pila y memoria dinámica</h2><p>La función cambiar recibe una lista y modifica su primer elemento. Compara los dos modos. Las direcciones son simbólicas y el modelo simplifica la gestión de memoria.</p>
   <select aria-label="Paso de lista"><option>Referencia compartida</option><option>Copia independiente</option></select>
   <pre id="snippet"></pre><div id="diagram" aria-live="polite"></div>`
-  $('select').onchange=timeline(panel,4,i=>{
-    const copy=$('select').selectedIndex===1
+  $('#experiment select').onchange=timeline(panel,4,i=>{
+    const copy=$('#experiment select').selectedIndex===1
     const called=i===2||i===3,modified=i>=3
     const value=modified&&!copy?9:1
     $('#snippet').textContent='def cambiar(b):\n    b[0] = 9\n\na = [1, 2]\ncambiar('+(copy?'a[:]':'a')+')\nprint(a)'

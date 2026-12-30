@@ -22,7 +22,7 @@ function functionsLab(panel){
     const data=[5,12,20,35,48]
     const operations={
       Filtrar:xs=>xs.filter(n=>n>=field.valueAsNumber),
-      Transformar:xs=>xs.map(n=>$('select').selectedIndex?n/2:n*2)
+      Transformar:xs=>xs.map(n=>$('#experiment select').selectedIndex?n/2:n*2)
     }
     b.innerHTML=[['Filtrar','Transformar'],['Transformar','Filtrar']].map(([first,second])=>{
       const a=operations[first](data),z=operations[second](a)
@@ -46,7 +46,7 @@ function automatonLab(panel){
   panel.innerHTML=`<h2>Autómata determinista</h2><p>Elige una regla y escribe una palabra binaria. Deja el campo vacío para probar ε. La máquina empieza en la primera fila y decide tras el último símbolo.</p>
   <div class="actions"><select aria-label="Regla"><option>Número par de unos</option><option>Termina en 01</option></select><label>Palabra <input id="word" maxlength="24" value="101"></label></div><div id="machine"></div>`
   function draw(){
-    const m=machines[$('select').selectedIndex],word=$('#word').value,container=$('#machine')
+    const m=machines[$('#experiment select').selectedIndex],word=$('#word').value,container=$('#machine')
     let trace
     try{trace=traceWord(m,word)}catch(e){container.textContent=e.message;return}
     container.innerHTML='<aside aria-live="polite"></aside><table><thead><tr><th>Estado</th><th>Lee 0</th><th>Lee 1</th></tr></thead><tbody></tbody></table><small>✓ Estado de aceptación</small>'

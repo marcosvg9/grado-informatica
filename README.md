@@ -2,7 +2,7 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con desarrollo, ejemplo resuelto, código editable, ejercicios, reto de programación y test. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con desarrollo, ejemplo resuelto, código editable, ejercicios, reto de programación y test. Hay 12 rutas de aprendizaje y 30 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
 
@@ -38,6 +38,14 @@ La [sección de TFG](https://marcosvg9.github.io/grado-informatica/#tfg) tiene u
 ## Progreso y copia de seguridad
 
 La página [Mi progreso](https://marcosvg9.github.io/grado-informatica/#progreso) descarga y recupera una copia con todo lo guardado en el navegador. Incluye las claves que empiezan por `grado-informatica-v1`, así que una sección nueva entra en la copia sin hacer nada.
+
+## JavaScript
+
+La [sección de JavaScript](https://marcosvg9.github.io/grado-informatica/#javascript) tiene 12 lecciones con 24 retos que se ejecutan en el navegador. Están en src/secciones/javascript/datos/lecciones.js. `check.mjs` ejecuta los ejemplos, compara su salida y prueba las soluciones.
+
+## Enlaces y datos que caducan
+
+GitHub Actions revisa las direcciones externas el día 1 de cada mes con `node herramientas/revisar-enlaces.mjs`. También avisa de las fichas con `revisada:'AAAA-MM-DD'` que lleven más de seis meses sin repasar. Pon ese campo en la primera línea de una ficha con leyes, precios o versiones.
 
 ## Uso local
 

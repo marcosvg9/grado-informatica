@@ -31,6 +31,9 @@ function header(){
   <div class="menu">${[['plan','Plan de estudios'],['rutas','Rutas'],['lab','Laboratorio'],['repaso','Repaso'+(tocaHoy().length?' · '+tocaHoy().length:'')],...menuSecciones().map(s=>[s.id,s.menu])].map(([id,label])=>`<a href="#${id}" class="${(location.hash||'#plan').split('/')[0]==='#'+id?'active':''}">${label}</a>`).join('')}</div>
   <a class="meter" href="#progreso" aria-label="Mi progreso: ${n} de ${ids.length} fichas completadas">${n} / ${ids.length} <progress value="${n}" max="${ids.length}"></progress></a>
   <button class="tema" aria-label="Cambiar a tema ${oscuro()?'claro':'oscuro'}" title="Tema ${oscuro()?'claro':'oscuro'}">${oscuro()?'☀':'☾'}</button></nav>${warning}`
+  // En el móvil el menú va en una línea que se desliza. Deja a la vista el apartado actual.
+  const menu=$('.menu'),activo=menu.querySelector('.active')
+  if(activo&&menu.scrollWidth>menu.clientWidth)menu.scrollLeft=activo.offsetLeft-menu.offsetLeft-40
 }
 function list(){
   const q=query.trim()

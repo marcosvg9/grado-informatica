@@ -1,6 +1,7 @@
 nuevoBloque("29","Profesión, derecho y empresa","VI. Ampliación y ejercicio profesional",["Propiedad intelectual del software","Licencias de código abierto","Protección de datos en la práctica","Regulación digital europea","Ética y responsabilidad profesional","Gestión de producto","Estimación, costes y precios","Empleo, trabajo autónomo y contratos","Comunicación técnica y trabajo en equipo","Porfolio y entrevistas técnicas"])
 
 ampliar('29.01',{
+revisada:'2026-12-30',
 minutos:55,
 clave:'El código tiene dueño desde que se escribe, sin registrarlo. La ley protege cómo está expresado el programa, no la idea. Saber quién tiene los derechos, el empleado, la empresa o el cliente, evita los conflictos más caros de un proyecto.',
 objetivos:['Distinguir expresión protegida e idea libre.','Saber a quién pertenece el código en cada relación.','Reconocer qué puede hacer un usuario legítimo.','Separar derecho de autor, marca, patente y secreto.'],
@@ -258,6 +259,7 @@ fuentes:[['AEPD · Guía del RGPD para responsables de tratamiento','https://www
 })
 
 ampliar('29.04',{
+revisada:'2026-12-30',
 minutos:65,
 clave:'Europa regula el software según el papel que cumples y el riesgo que creas. El Reglamento de IA, la ley de ciberresiliencia y las normas de datos y plataformas tienen calendarios distintos. Lo útil no es memorizarlos, sino saber qué preguntas te sitúan.',
 objetivos:['Situar un sistema de IA en su nivel de riesgo.','Conocer el calendario vigente a finales de 2026.','Saber qué pide la ciberresiliencia a un producto digital.','Comprobar una norma en su fuente oficial.'],
@@ -347,6 +349,7 @@ fuentes:[['Comisión Europea · Calendario de aplicación del Reglamento de IA (
 })
 
 ampliar('29.05',{
+revisada:'2026-12-30',
 minutos:55,
 clave:'La ley marca un mínimo y llega tarde. Cada día tomas decisiones técnicas que afectan a personas que no están en la reunión. La ética profesional consiste en verlas a tiempo, analizarlas con método y saber decir que no con argumentos.',
 objetivos:['Identificar a los afectados por un sistema.','Analizar un dilema paso a paso.','Medir un trato desigual entre grupos.','Plantear una objeción de forma eficaz.'],
@@ -612,6 +615,7 @@ fuentes:[['Scrum.org · Monte Carlo forecasting in Scrum (inglés)','https://www
 })
 
 ampliar('29.08',{
+revisada:'2026-12-30',
 minutos:65,
 clave:'Un empleo y un trabajo por cuenta propia reparten de forma distinta la seguridad, la libertad y los costes. Antes de firmar conviene saber leer un contrato y una factura, y comprobar los datos del año, porque las cuotas y las normas cambian.',
 objetivos:['Leer las cláusulas clave de un contrato laboral.','Calcular una factura con IVA y retención.','Comparar un salario con ingresos por cuenta propia.','Reconocer a un falso autónomo.'],

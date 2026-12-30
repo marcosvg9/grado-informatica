@@ -4,9 +4,9 @@ import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
+const {potenciaModular,buscarExponente,vuelta,mejorGiro,vecinoCercano,recocido,semilla,repartir,razonContraste,triangular,simularProyecto,muelle,buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
+  '\nreturn {potenciaModular,buscarExponente,vuelta,mejorGiro,vecinoCercano,recocido,semilla,repartir,razonContraste,triangular,simularProyecto,muelle,buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,300)
 assert.deepEqual(Object.keys(ampliadas).sort(),[...ids].sort())
@@ -72,6 +72,21 @@ for(const [gates,p] of [['',0],['H',0.5],['HH',0],['XHH',1],['XX',0]]){
   assert(Math.abs(a*a+b*b-1)<1e-10)
   assert.equal(p1,p)
 }
+assert.equal(potenciaModular(5,6,23),8)
+assert.equal(potenciaModular(potenciaModular(5,6,23),15,23),potenciaModular(potenciaModular(5,15,23),6,23))
+assert.equal(buscarExponente(5,8,23),6)
+assert.equal(potenciaModular(2,buscarExponente(2,777,1000003),1000003),777)
+const cuadrado=[[0,0],[10,10],[10,0],[0,10]]
+assert.equal(vuelta(cuadrado,mejorGiro(cuadrado,[0,1,2,3])),40)
+assert.equal(vuelta(cuadrado,vecinoCercano(cuadrado)),40)
+assert.equal(vuelta(cuadrado,recocido(cuadrado,[0,1,2,3],semilla(1),500)),40)
+assert(Math.abs(repartir([1,2,3],1,3).reduce((a,b)=>a+b)-1)<1e-12&&repartir([1,2,3],.1,3)[2]>.99&&repartir([1,2,3],1,2)[0]===0)
+assert.equal(Math.round(razonContraste('#000000','#ffffff')),21)
+assert.equal(razonContraste('#767676','#ffffff').toFixed(2),'4.54')
+assert.deepEqual([triangular(2,3,6,0),triangular(2,3,6,1),triangular(4,4,4,.5)],[2,6,4])
+const medias=simularProyecto([[2,3,6]],20000,semilla(3))
+assert(Math.abs(medias.reduce((a,b)=>a+b)/20000-11/3)<.03)
+assert(Math.abs(muelle('rk4',.1,100).at(-1)[0]-Math.cos(10))<1e-4&&muelle('euler',.1,100).at(-1)[0]**2>1)
 const {default:initSqlJs}=await import('./vendor/sql-asm.js')
 let output
 const worker={}

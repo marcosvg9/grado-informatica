@@ -1,32 +1,32 @@
 .cf-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.cf-tarjeta{display:flex;flex-direction:column;gap:6px;background:#fafcfb;border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:#10312b;font-weight:400;font-size:15px;line-height:1.5}
-.cf-tarjeta:hover{background:#e2eee8;text-decoration:none}
+.cf-tarjeta{display:flex;flex-direction:column;gap:6px;background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--tinta);font-weight:400;font-size:15px;line-height:1.5}
+.cf-tarjeta:hover{background:var(--suave);text-decoration:none}
 .cf-tarjeta:focus-visible{outline:3px solid #4aa88f;outline-offset:2px}
 .cf-tarjeta strong{font:600 18px/1.35 system-ui}
 .cf-tarjeta em{font:600 14px system-ui;color:var(--green);margin-top:auto;padding-top:6px}
 .fa .cf-enlaces{margin-top:52px}
 .cf a.row{font-size:15px}
-.cf .cf-diagrama{background:#fafcfb;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cf .cf-diagrama{background:var(--papel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .cf .cf-actores{display:grid;background:#103b34;color:#b4edcf}
 .cf .cf-actores b{font:600 14px/1.3 system-ui;padding:12px 4px;text-align:center;overflow-wrap:anywhere}
 .cf .cf-pasos{position:relative;padding:8px 0}
 .cf .cf-pasos>i{position:absolute;top:0;bottom:0;border-left:2px dashed var(--line)}
-.cf .cf-pasos button{position:relative;display:block;width:100%;height:56px;padding:6px 10px;border:0;background:none;font:14px/1.4 system-ui;color:#10312b}
-.cf .cf-pasos button:hover{background:#e2eee899}
+.cf .cf-pasos button{position:relative;display:block;width:100%;height:56px;padding:6px 10px;border:0;background:none;font:14px/1.4 system-ui;color:var(--tinta)}
+.cf .cf-pasos button:hover{background:var(--suave)}
 .cf .cf-pasos button:focus-visible{outline-offset:-3px}
-.cf .cf-pasos [aria-pressed=true]{background:#cfe9dc;font-weight:600}
-.cf .cf-pasos [aria-pressed=true]:hover{background:#cfe9dc}
-.cf .cf-rotulo{position:absolute;top:8px;max-width:100%;white-space:nowrap;background:#fafcfb;border-radius:4px;padding:1px 6px}
+.cf .cf-pasos [aria-pressed=true]{background:var(--acierto);font-weight:600}
+.cf .cf-pasos [aria-pressed=true]:hover{background:var(--acierto)}
+.cf .cf-rotulo{position:absolute;top:8px;max-width:100%;white-space:nowrap;background:var(--papel);border-radius:4px;padding:1px 6px}
 .cf [aria-pressed=true] .cf-rotulo{background:none}
-.cf .cf-flecha{position:absolute;bottom:13px;border-top:2px solid #5f8178}
+.cf .cf-flecha{position:absolute;bottom:13px;border-top:2px solid var(--borde)}
 .cf [aria-pressed=true] .cf-flecha{border-top:4px solid var(--green)}
-.cf .cf-flecha:after{content:'';position:absolute;right:0;top:-7px;border:6px solid transparent;border-left:10px solid #5f8178;border-right:0}
-.cf .cf-flecha.atras:after{right:auto;left:0;border:6px solid transparent;border-right:10px solid #5f8178;border-left:0}
+.cf .cf-flecha:after{content:'';position:absolute;right:0;top:-7px;border:6px solid transparent;border-left:10px solid var(--borde);border-right:0}
+.cf .cf-flecha.atras:after{right:auto;left:0;border:6px solid transparent;border-right:10px solid var(--borde);border-left:0}
 .cf [aria-pressed=true] .cf-flecha:after{top:-8px;border-left-color:var(--green)}
 .cf [aria-pressed=true] .cf-flecha.atras:after{border-left-color:transparent;border-right-color:var(--green)}
 .cf .cf-flecha.punto,.cf [aria-pressed=true] .cf-flecha.punto{border:0}
-.cf .cf-flecha.punto:after,.cf [aria-pressed=true] .cf-flecha.punto:after{border:0;width:14px;height:14px;border-radius:50%;background:#5f8178;left:-7px;top:-8px}
-.cf [aria-pressed=true] .cf-flecha.punto:after{background:var(--green)}
+.cf .cf-flecha.punto:after,.cf [aria-pressed=true] .cf-flecha.punto:after{border:0;width:14px;height:14px;border-radius:50%;background:var(--borde);left:-7px;top:-8px}
+.cf [aria-pressed=true] .cf-flecha.punto:after{background:var(--boton)}
 .cf .cf-ahora{border-left:4px solid var(--green);padding:2px 0 2px 18px;margin:18px 0}
 .cf .cf-ahora [aria-live]{min-height:150px}
 @media(max-width:800px){

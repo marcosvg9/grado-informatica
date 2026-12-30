@@ -35,6 +35,8 @@ const sections=readdirSync('src/secciones',{withFileTypes:true}).filter(d=>d.isD
   }
   if(existsSync(dir+'datos'))for(const file of readdirSync(dir+'datos').filter(f=>f.endsWith('.js')).sort())
     vm.runInContext('{'+read(dir+'datos/'+file)+'\n}',context,{filename:dir+'datos/'+file})
+  // Un motor.js se guarda como texto porque se ejecuta en un trabajador aparte.
+  if(existsSync(dir+'motor.js'))data.motor=read(dir+'motor.js')
   return {name,data,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
 })
 // Índice del buscador: fichas y todo dato de una sección que tenga titulo.
@@ -52,7 +54,7 @@ const texto=s=>JSON.stringify(s).replaceAll('<','\\u003c')
 const motorPython=texto('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js'))
 const motorSql=texto('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js'))
 // Código que siempre se carga, antes y después del contenido.
-const nucleo=['hardware','experimentos','lenguajes','ingenieria','especializacion','buscador','editor','partes','secciones','progreso','repaso','labs','ampliadas'].map(f=>read(`src/${f}.js`)).join('\n')
+const nucleo=['hardware','experimentos','lenguajes','ingenieria','especializacion','laboratorios','buscador','editor','partes','secciones','progreso','repaso','labs','ampliadas'].map(f=>read(`src/${f}.js`)).join('\n')
 const datosBase=`const {blocks,routes}=${embed(JSON.stringify({blocks,routes}))}`
 
 // Qué añade cada sección y dónde. Se ejecuta una vez aquí para no tener que cargarlas al abrir la web.

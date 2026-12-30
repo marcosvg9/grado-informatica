@@ -93,11 +93,12 @@ function faPruebas(casos){
   return `\n\nprint("@@pruebas")\n_bien = 0\nfor _texto, _da, _espera in [\n${lista}\n]:\n    try:\n        _r = _da()\n        _v = _espera()\n        if _r == _v and (_r is None) == (_v is None):\n            _bien += 1\n            print("✓ " + _texto)\n        else:\n            print("✗ " + _texto + " devuelve " + repr(_r) + " y se esperaba " + repr(_v))\n    except Exception as _x:\n        print("✗ " + _texto + " da un error. " + str(_x))\nprint("@@" + str(_bien) + "/${casos.length}")\n`
 }
 
+// motor sirve para otro lenguaje: {lenguaje, fuente, mensaje(codigo, casos), ayuda(texto)}. Sin motor se usa Python.
 // antes devuelve código que se ejecuta delante del editor sin mostrarse. Los números de línea de los errores se corrigen.
-function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
-  host.innerHTML=`<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código Python editable"></textarea>
+function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>'',motor}){
+  host.innerHTML=`<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código editable"></textarea>
   <div class="actions"><button class="btn">${casos?'▶ Comprobar':'▶ Ejecutar'}</button><button class="suave">${casos?'Empezar de nuevo':'Restaurar ejemplo'}</button></div><pre class="salida" aria-live="polite" hidden></pre>`
-  editorComodo(host.querySelector('textarea'))
+  editorComodo(host.querySelector('textarea'),motor?.lenguaje)
   const campo=host.querySelector('textarea'),[correr,volver]=host.querySelectorAll('button'),out=host.querySelector('.salida')
   const nombre=correr.textContent,borrador=key+'-codigo-'+id
   let trabajador,reloj
@@ -114,25 +115,25 @@ function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
   volver.onclick=()=>{parar();out.hidden=true;campo.value=codigo;try{localStorage.removeItem(borrador)}catch{}}
   correr.onclick=()=>{
     if(trabajador)return parar('Ejecución detenida.')
-    if(falta('python')){
+    if(!motor&&falta('python')){
       correr.disabled=true;decir('Preparando Python…')
       cargar('python').then(()=>{correr.disabled=false;if(correr.isConnected)correr.click()},()=>{correr.disabled=false;decir('Python no se ha podido descargar. Comprueba la conexión y vuelve a pulsar.')})
       return
     }
-    const url=URL.createObjectURL(new Blob([faTrabajador()],{type:'text/javascript'}))
+    const url=URL.createObjectURL(new Blob([motor?motor.fuente:faTrabajador()],{type:'text/javascript'}))
     try{
       const previo=antes(),saltadas=previo.split('\n').length-1
       trabajador=new Worker(url)
       correr.textContent='Detener';decir('Ejecutando…')
       trabajador.onmessage=({data})=>{
         if(saltadas)data.text=data.text.replace(/on line (\d+)/g,(_,n)=>n>saltadas?'on line '+(n-saltadas):'en el código de un paso anterior')
-        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/),ayuda=data.error?explicaError(data.text):''
+        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/),ayuda=data.error?(motor?motor.ayuda(data.text):explicaError(data.text)):''
         parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd()+(ayuda?'\n\n'+ayuda:''))
         if(nota&&nota[1]===nota[2])alAprobar(campo.value)
       }
       trabajador.onerror=e=>parar('Error del intérprete. '+e.message)
       reloj=setTimeout(()=>parar('Tiempo agotado. Revisa si algún bucle no termina.'),9000)
-      trabajador.postMessage(previo+campo.value+(casos?faPruebas(casos):''))
+      trabajador.postMessage(motor?motor.mensaje(campo.value,casos):previo+campo.value+(casos?faPruebas(casos):''))
     }catch(e){parar(e.message)}finally{URL.revokeObjectURL(url)}
   }
   return ()=>parar()
@@ -172,7 +173,7 @@ function fichaAmpliada(id){
     ['En la práctica',faBloques(f.practica)],
     ['Errores típicos',f.errores.map(([t,x])=>`<details><summary><strong>${faTexto(t)}</strong></summary><p>${faTexto(x)}</p></details>`).join('')],
     ['Test',`<p>Con ${minimo} aciertos de ${f.test.length} la ficha queda completada. Puedes repetirlo las veces que quieras.</p><div class="quiz"></div>`],
-    ['Para profundizar',`<ul class="fuentes">${f.fuentes.map(([t,u])=>`<li><a href="${faEscapar(u)}" target="_blank" rel="noopener noreferrer">${faTexto(t)} ↗</a></li>`).join('')}</ul>`]
+    ['Para profundizar',`${f.revisada?`<p class="nota">Esta ficha tiene datos que cambian con el tiempo. Se revisaron el ${new Date(f.revisada+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}. Si vas a usarlos, comprueba la fuente.</p>`:''}<ul class="fuentes">${f.fuentes.map(([t,u])=>`<li><a href="${faEscapar(u)}" target="_blank" rel="noopener noreferrer">${faTexto(t)} ↗</a></li>`).join('')}</ul>`]
   ]
   main.innerHTML=`<article class="fa">${back}<label>Ficha ${id} · ${blocks.find(b=>b.id===id.slice(0,2)).name} · ${f.minutos} min</label>
   <h1>${title(id)}</h1>

@@ -13,7 +13,7 @@ function save(){
 function header(){
   const n=ids.filter(id=>progress[id]===true).length
   $('header').innerHTML=`<nav><a href="#plan" class="brand"><b>&lt;/&gt;</b> Informática</a>
-  ${[['plan','Plan de estudios'],['rutas','Rutas'],['lab','Laboratorio'],['repaso','Repaso']].map(([id,label])=>`<a href="#${id}" class="${(location.hash||'#plan')==='#'+id?'active':''}">${label}</a>`).join('')}
+  <div class="menu">${[['plan','Plan de estudios'],['rutas','Rutas'],['lab','Laboratorio'],['repaso','Repaso'],...seccionesEnOrden().map(s=>[s.id,s.menu])].map(([id,label])=>`<a href="#${id}" class="${(location.hash||'#plan').split('/')[0]==='#'+id?'active':''}">${label}</a>`).join('')}</div>
   <span class="meter">${n} / ${ids.length} <progress value="${n}" max="${ids.length}"></progress></span></nav>${warning}`
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -29,7 +29,7 @@ function list(){
     const completed=b.topics.filter(t=>progress[t.id]===true).length
     return heading+`<details id="b${b.id}" ${q||pendingOnly||b.id==='01'||b.id==='09'?'open':''}>
     <summary><small>${b.id}</small><strong>${b.name}</strong><span>${completed}/${b.topics.length} completados</span></summary>
-    ${rows.map(t=>ids.includes(t.id)?link(t.id):`<div class="row pending"><small>${t.id}</small>${t.name}<span>Pendiente</span></div>`).join('')}</details>`
+    ${rows.map(t=>ids.includes(t.id)?link(t.id):`<div class="row pending"><small>${t.id}</small>${t.name}<span>Pendiente</span></div>`).join('')}${anadidos('bloque',b)}</details>`
   }).join('')||'<p>No hay coincidencias. Prueba otro término o desactiva el filtro.</p>'
   if(!count&&pendingOnly&&!q)$('#list').innerHTML='<p>Has completado todas las fichas. <a href="#repaso">Ir al repaso →</a></p>'
   $('#count').textContent=count+(count===1?' tema':' temas')
@@ -105,10 +105,16 @@ function render(){
   cleanup=()=>{}
   const page=location.hash.slice(1)
   header()
-  if(ids.includes(page))lesson(page)
+  const [first,...rest]=page.split('/')
+  if(Object.hasOwn(secciones,first))secciones[first].pintar(rest.join('/'))
+  else if(ids.includes(page)){
+    lesson(page)
+    const extra=anadidos('ficha',page)
+    if(extra)$('article').lastElementChild.insertAdjacentHTML('beforebegin',extra)
+  }
   else if(['lab','python','texto','orden',...Object.keys(hardware)].includes(page))labs(page)
   else if(page==='rutas'){
-    main.innerHTML='<h1>Rutas de aprendizaje</h1><p>Elige una ruta para explorar sus bloques y su proyecto final.</p>'+routes.map(([name,order,project],i)=>`<details><summary><strong>${name}</strong></summary><p>Proyecto final · ${project}</p>${(i?order.match(/\d\d/g):['01','09',...blocks.map(b=>b.id).filter(id=>!['01','09'].includes(id))]).map(id=>`<a class="row" href="#b${id}">${id} · ${blocks[Number(id)-1].name} →</a>`).join('')}</details>`).join('')
+    main.innerHTML='<h1>Rutas de aprendizaje</h1><p>Elige una ruta para explorar sus bloques y su proyecto final.</p>'+routes.map(([name,order,project],i)=>`<details><summary><strong>${name}</strong></summary><p>Proyecto final · ${project}</p>${(i?order.match(/\d\d/g):['01','09',...blocks.map(b=>b.id).filter(id=>!['01','09'].includes(id))]).map(id=>`<a class="row" href="#b${id}">${id} · ${blocks[Number(id)-1].name} →</a>`).join('')}${anadidos('ruta',i,name)}</details>`).join('')
   }else if(page==='repaso'){
     main.innerHTML='<h1>Repaso</h1><p>Una ficha se completa con cuatro aciertos de cinco en su test. Si no llegas al repetirlo, vuelve a la lista de repaso. El progreso se guarda en este navegador.</p>'+[[false,'Para repasar'],[undefined,'Sin intentar'],[true,'Completadas']].map(([state,name])=>{
       const group=ids.filter(id=>progress[id]===state)

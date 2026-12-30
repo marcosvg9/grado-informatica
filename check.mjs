@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,existsSync} from 'node:fs'
 import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,routes,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
+const {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,routes,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
+  '\nreturn {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,300)
 assert.equal(Object.keys(fichas).length,240)
@@ -86,5 +86,11 @@ for(const [query,re] of [
   output=undefined
   await worker.onmessage({data:query})
   assert.match(output,re)
+}
+for(const [name,datos] of Object.entries(datosSecciones)){
+  assert(secciones[name]?.menu&&secciones[name].pintar,'La sección '+name+' no se ha registrado')
+  const file=new URL('src/secciones/'+name+'/comprobar.mjs',import.meta.url)
+  if(existsSync(file))await (await import(file)).default({datos,blocks,routes,ids,assert})
+  console.log('Sección',name,'verificada.')
 }
 console.log(Object.keys(fichas).length,'fichas y',Object.keys(ampliadas).length,'ampliadas verificadas. Pruebas de laboratorios superadas.')

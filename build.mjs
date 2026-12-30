@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
+import {readFileSync, writeFileSync, readdirSync, existsSync} from 'node:fs'
 import vm from 'node:vm'
 const read = file => readFileSync(file,'utf8')
 const plan=read('PLAN_INFORMATICA.md')
@@ -23,10 +23,23 @@ context.nuevoBloque=(id,name,area,names)=>{
 }
 for(const file of readdirSync('src/bloques').filter(f=>/^\d\d\.js$/.test(f)).sort())
   vm.runInContext(read('src/bloques/'+file),context,{filename:'src/bloques/'+file})
-const extended=vm.runInContext('JSON.stringify(ampliadas)',context).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029')
+const embed=json=>json.replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029')
+const extended=embed(vm.runInContext('JSON.stringify(ampliadas)',context))
+// Secciones: una carpeta en src/secciones por cada una. Ver src/secciones/LEEME.md.
+const sections=readdirSync('src/secciones',{withFileTypes:true}).filter(d=>d.isDirectory()).map(({name})=>{
+  const dir='src/secciones/'+name+'/',data={}
+  context.dato=(id,value)=>{
+    if(Object.hasOwn(data,id))throw Error('Dato repetido en '+name+': '+id)
+    data[id]=value
+  }
+  if(existsSync(dir+'datos'))for(const file of readdirSync(dir+'datos').filter(f=>f.endsWith('.js')).sort())
+    vm.runInContext('{'+read(dir+'datos/'+file)+'\n}',context,{filename:dir+'datos/'+file})
+  return {name,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
+})
 writeFileSync('index.html',`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informática · Grado autodidacta</title>
 <style>${read('src/style.css')}
-${read('src/ampliadas.css')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
+${read('src/ampliadas.css')}
+${sections.map(s=>s.css).join('\n')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
 <script>const {blocks,routes}=${JSON.stringify({blocks,routes})}
 ${read('src/fichas.js')}
 ${read('src/fase3.js')}
@@ -44,4 +57,7 @@ const workerSource=${JSON.stringify('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+re
 ${read('src/labs.js')}
 ${read('src/ampliadas.js')}
 Object.assign(ampliadas,${extended})
+${read('src/secciones.js')}
+const datosSecciones={}
+${sections.map(s=>s.js).join('\n')}
 ${read('src/app.js')}</script></body></html>`)

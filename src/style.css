@@ -4,11 +4,13 @@ nav,main,footer{width:min(1060px,93%);margin:auto}
 header{background:#f9fbfa;border-bottom:1px solid var(--line)}
 nav,.hero,.tools,summary,.row,.meter{display:flex;align-items:center;gap:20px}
 nav{min-height:74px;font-size:14px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 a{color:var(--green);text-decoration:none;font-weight:550}
 a:hover{text-decoration:underline}
 .brand{font: bold 22px Georgia;color:#10312b;margin-right:auto}
 .brand b{font: bold 18px monospace;background:#10312b;color:#b1efd2;padding:6px;border-radius:6px}
 .active{border-bottom:2px solid}
+.brand,.meter{white-space:nowrap}
 .meter{font:13px monospace;margin-left:auto;gap:10px}
 progress{width:80px;accent-color:var(--green)}
 main{margin:32px auto 70px}
@@ -57,7 +59,7 @@ footer{padding:24px 0;border-top:1px solid var(--line)}
 nav{flex-wrap:wrap;padding:16px 0;gap:12px;font-size:12px;justify-content:space-between}
 .brand{order:-2;font-size:19px}
 .meter{order:-1}
-nav:before{content:'';width:100%;order:-1}
+.menu{width:100%;justify-content:flex-start;gap:8px 16px;font-size:13px}
 .hero{display:block;padding:22px}
 .hero aside{width:100%;margin-top:24px;padding:14px}
 .tools{gap:12px}

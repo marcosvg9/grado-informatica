@@ -26,4 +26,4 @@ seccion('examenes', {
 - Progreso: `leerSeccion(id)` y `guardarSeccion(id, objeto)`. Usan la clave `grado-informatica-v1-<nombre>`. No escribas en `progress`.
 - Si dejas algo en marcha (temporizadores, programas), asigna `cleanup=()=>…` dentro de `pintar`.
 - Puedes usar `$`, `main`, `title(id)`, `link(id)`, `faTexto`, `faBloques`, `faEditor` y las clases `.btn`, `.row`, `.quiz` y `article.fa`.
-- No subas `index.html`: lo genera la construcción y produce conflictos entre ramas. Compruébalo en local con `node build.mjs && node check.mjs` y descártalo con `git checkout index.html`.
+- `index.html` no está en el repositorio: lo genera la construcción. Compruébalo en local con `node build.mjs && node check.mjs`.

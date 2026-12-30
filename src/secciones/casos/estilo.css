@@ -1,16 +1,16 @@
 .casos .tools label{display:flex;align-items:center;gap:8px}
 .caso-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.caso-tarjeta{display:flex;flex-direction:column;gap:6px;background:#fafcfb;border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:#10312b;font-weight:400;font-size:15px;line-height:1.5}
-.caso-tarjeta:hover{background:#e2eee8;text-decoration:none}
+.caso-tarjeta{display:flex;flex-direction:column;gap:6px;background:var(--papel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--tinta);font-weight:400;font-size:15px;line-height:1.5}
+.caso-tarjeta:hover{background:var(--suave);text-decoration:none}
 .caso-tarjeta:focus-visible{outline:3px solid #4aa88f;outline-offset:2px}
 .caso-tarjeta strong{font:600 18px/1.35 system-ui}
 .caso-tarjeta em{font:600 14px system-ui;color:var(--green);margin-top:auto;padding-top:6px}
 .casos .caso-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
 .casos .caso-datos div{border-top:2px solid var(--green);padding-top:8px}
-.casos .caso-datos dt{font-size:14px;line-height:1.4;color:#49645f}
+.casos .caso-datos dt{font-size:14px;line-height:1.4;color:var(--gris)}
 .casos .caso-datos dd{margin:2px 0 0;font-weight:600;line-height:1.4}
 .casos .caso-rotulo{font:600 16px/1.5 system-ui;text-transform:none;letter-spacing:0;margin-top:22px}
-.casos .caso-notas{font:16px/1.6 system-ui;background:white;color:#10312b;border:1px solid #8fa8a0;white-space:pre-wrap;min-height:110px}
-.casos blockquote{margin:12px 0;padding:14px 18px;background:#e2eee8;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.casos .caso-notas{font:16px/1.6 system-ui;background:var(--campo);color:var(--tinta);border:1px solid var(--borde);white-space:pre-wrap;min-height:110px}
+.casos blockquote{margin:12px 0;padding:14px 18px;background:var(--suave);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .casos a.row{font-size:15px}
 .fa .caso-enlaces{margin-top:52px}

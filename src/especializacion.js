@@ -13,13 +13,6 @@ for(const [lab,topics] of Object.entries({
   qubit:['24.01','24.02','24.03']
 }))for(const id of topics)experimentLinks[id]=lab
 
-const furtherReading={
-  '20.03':['pandas · drop_duplicates','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html'],
-  '21.06':['Google · Descenso de gradiente','https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent'],
-  '24.01':['IBM Quantum · Información cuántica','https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information'],
-  '24.02':['IBM Quantum · Operación de Hadamard','https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information']
-}
-
 function chart(lines,xTitle,yTitle){
   const values=lines.flatMap(line=>line.values).filter(v=>v!==null)
   const min=Math.floor(Math.min(0,...values)),max=Math.ceil(Math.max(1,...values))

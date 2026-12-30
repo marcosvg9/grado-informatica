@@ -1,4 +1,5 @@
-import {readFileSync, writeFileSync, readdirSync, existsSync} from 'node:fs'
+import {readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, cpSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import vm from 'node:vm'
 const read = file => readFileSync(file,'utf8')
 const plan=read('PLAN_INFORMATICA.md')
@@ -34,30 +35,91 @@ const sections=readdirSync('src/secciones',{withFileTypes:true}).filter(d=>d.isD
   }
   if(existsSync(dir+'datos'))for(const file of readdirSync(dir+'datos').filter(f=>f.endsWith('.js')).sort())
     vm.runInContext('{'+read(dir+'datos/'+file)+'\n}',context,{filename:dir+'datos/'+file})
-  return {name,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
+  return {name,data,css:existsSync(dir+'estilo.css')?read(dir+'estilo.css'):'',js:`datosSecciones[${JSON.stringify(name)}]=${embed(JSON.stringify(data))}\n;(datos=>{\n${read(dir+'seccion.js')}\n})(datosSecciones[${JSON.stringify(name)}])`}
 })
-writeFileSync('index.html',`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informática · Grado autodidacta</title>
-<style>${read('src/style.css')}
+// Índice del buscador: fichas y todo dato de una sección que tenga titulo.
+const lista=x=>typeof x==='string'?[x]:Array.isArray(x)?x.flatMap(lista):x&&typeof x==='object'?Object.entries(x).flatMap(([k,v])=>['figura','src','codigo','solucion','plantilla','casos','fuentes','py','orden'].includes(k)?[]:lista(v)):[]
+const fichas=JSON.parse(vm.runInContext('JSON.stringify(ampliadas)',context))
+const documentos=Object.entries(fichas).map(([id,f])=>({
+  href:id,titulo:topics.find(t=>t.id===id).name,apartados:[...f.desarrollo.map(s=>s.t),...f.formal.map(x=>x.n),f.ejemplo.t,f.reto.t],texto:lista(f).join(' ')}))
+for(const s of sections)for(const [id,x] of Object.entries(s.data))
+  if(typeof x?.titulo==='string')documentos.push({href:s.name+'/'+id,titulo:x.titulo,apartados:(x.pasos||[]).map(p=>p.t).filter(Boolean),texto:lista(x).join(' ')})
+vm.runInContext(read('src/buscador.js'),context,{filename:'src/buscador.js'})
+context.documentos=documentos
+const indice=embed(vm.runInContext('JSON.stringify(construirIndice(documentos))',context))
+
+const texto=s=>JSON.stringify(s).replaceAll('<','\\u003c')
+const motorPython=texto('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js'))
+const motorSql=texto('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js'))
+// Código que siempre se carga, antes y después del contenido.
+const nucleo=['hardware','experimentos','lenguajes','ingenieria','especializacion','buscador','editor','partes','secciones','progreso','repaso','labs','ampliadas'].map(f=>read(`src/${f}.js`)).join('\n')
+const datosBase=`const {blocks,routes}=${embed(JSON.stringify({blocks,routes}))}`
+
+// Qué añade cada sección y dónde. Se ejecuta una vez aquí para no tener que cargarlas al abrir la web.
+const resumen=new Function(`${datosBase}
+const partes={},resumen={secciones:{}},workerSource='',sqlSource=''
+${nucleo}
+const topics=blocks.flatMap(b=>b.topics),ids=topics.map(t=>t.id),title=id=>topics.find(t=>t.id===id).name,progress={},query='',pendingOnly=false,link=id=>id
+const datosSecciones={},salida={}
+let antes=[]
+${sections.map(s=>s.js+`\nfor(const id of Object.keys(secciones).filter(id=>!antes.includes(id)))salida[id]='s-${s.name}'\nantes=Object.keys(secciones)`).join('\n')}
+return Object.fromEntries(Object.entries(secciones).map(([id,s])=>[id,{menu:s.menu,orden:s.orden,parte:salida[id],
+  bloque:s.bloque?Object.fromEntries(blocks.map(b=>[b.id,s.bloque(b)]).filter(x=>x[1])):{},
+  ruta:s.ruta?Object.fromEntries(routes.map((r,i)=>[i,s.ruta(i,r[0])]).filter(x=>x[1])):{},
+  fichas:s.ficha?ids.filter(id=>s.ficha(id)):[]}]))`)()
+const datosResumen=`const resumen=${embed(JSON.stringify({secciones:resumen,minutos:Object.fromEntries(Object.entries(fichas).map(([id,f])=>[id,f.minutos]))}))}`
+
+// El tema se pone antes de pintar nada para que no haya un destello.
+const temaInicial="try{var t=(JSON.parse(localStorage.getItem('grado-informatica-v1-tema'))||{}).tema}catch(e){}if(t==='oscuro'||t!=='claro'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.tema='oscuro'"
+const pagina=(cabecera,guion)=>`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informática · Grado autodidacta</title>
+<meta name="description" content="Grado autodidacta de Informática e Ingeniería del Software: ${topics.length} fichas con código, ejercicios y test, exámenes, proyectos y laboratorios.">
+${cabecera}<style>${read('src/style.css')}
+${read('src/estudio.css')}
 ${read('src/ampliadas.css')}
-${sections.map(s=>s.css).join('\n')}</style><body><header></header><main></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
-<script>const {blocks,routes}=${JSON.stringify({blocks,routes})}
-${read('src/fichas.js')}
-${read('src/fase3.js')}
-${read('src/hardware.js')}
-${read('src/fase4.js')}
-${read('src/experimentos.js')}
-${read('src/fase5.js')}
-${read('src/lenguajes.js')}
-${read('src/fase6.js')}
-${read('src/ingenieria.js')}
-${read('src/fase7.js')}
-${read('src/especializacion.js')}
-const sqlSource=${JSON.stringify('/*'+read('vendor/LICENSE-sql.js.txt')+'*/\n'+read('vendor/sql-asm.js')+'\n'+read('src/sql-worker.js')).replaceAll('<','\\u003c')}
-const workerSource=${JSON.stringify('/*'+read('vendor/LICENSE-skulpt')+'*/\n'+read('vendor/skulpt.min.js')+'\n'+read('vendor/skulpt-stdlib.js')+'\n'+read('src/worker.js')).replaceAll('<','\\u003c')}
-${read('src/labs.js')}
-${read('src/ampliadas.js')}
+${sections.map(s=>s.css).join('\n')}</style><body><script id="tema">${temaInicial}</script><a class="saltar" href="#contenido">Saltar al contenido</a><header></header><main id="contenido" tabindex="-1"></main><footer>Grado autodidacta · Informática e Ingeniería del Software</footer>
+<script>${guion}</script></body></html>`
+
+// index.html lo lleva todo dentro. Sirve para abrirlo sin servidor y lo leen las pruebas. En la web se publica como completa.html.
+const completa=pagina('',`${datosBase}
+const partes={}
+${datosResumen}
+const sqlSource=${motorSql}
+const workerSource=${motorPython}
+const indiceBusqueda=${indice}
+${nucleo}
 Object.assign(ampliadas,${extended})
-${read('src/secciones.js')}
 const datosSecciones={}
 ${sections.map(s=>s.js).join('\n')}
-${read('src/app.js')}</script></body></html>`)
+${read('src/app.js')}`)
+writeFileSync('index.html',completa)
+
+// dist es lo que se publica: una página ligera y el contenido en partes con la huella de su contenido en el nombre.
+rmSync('dist',{recursive:true,force:true})
+mkdirSync('dist/partes',{recursive:true})
+const partes={}
+function parte(nombre,js){
+  const url=`partes/${nombre}.${createHash('sha256').update(js).digest('hex').slice(0,10)}.js`
+  writeFileSync('dist/'+url,js)
+  partes[nombre]={url,bytes:Buffer.byteLength(js)}
+}
+for(const b of blocks)parte('b'+b.id,`Object.assign(ampliadas,${embed(JSON.stringify(Object.fromEntries(Object.entries(fichas).filter(([id])=>id.startsWith(b.id+'.')))))})`)
+for(const s of sections)parte('s-'+s.name,s.js)
+parte('python','workerSource='+motorPython)
+parte('sql','sqlSource='+motorSql)
+parte('buscar','indiceBusqueda='+indice)
+const ligera=pagina(`<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/icono-192.png"><meta name="theme-color" content="#10312b">
+`,`${datosBase}
+const partes=${JSON.stringify(partes)}
+${datosResumen}
+let sqlSource,workerSource,indiceBusqueda
+${nucleo}
+const datosSecciones={}
+${read('src/app.js')}`)
+writeFileSync('dist/index.html',ligera)
+writeFileSync('dist/completa.html',completa)
+cpSync('src/iconos','dist/iconos',{recursive:true})
+writeFileSync('dist/manifest.webmanifest',JSON.stringify({name:'Informática · Grado autodidacta',short_name:'Informática',lang:'es',start_url:'./',scope:'./',display:'standalone',background_color:'#edf1ef',theme_color:'#10312b',
+  icons:[{src:'iconos/icono-192.png',sizes:'192x192',type:'image/png'},{src:'iconos/icono-512.png',sizes:'512x512',type:'image/png'},{src:'iconos/icono-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))
+writeFileSync('dist/sw.js',read('src/sw.js').replace('/*PARTES*/',Object.values(partes).map(p=>JSON.stringify(p.url)).join(','))
+  .replace('/*VERSION*/',createHash('sha256').update(ligera).digest('hex').slice(0,10)))
+console.log(`Página inicial de ${Math.round(Buffer.byteLength(ligera)/1024)} KB y ${Object.keys(partes).length} partes.`)

@@ -35,9 +35,13 @@ La [serie «¿Cómo funciona?»](https://marcosvg9.github.io/grado-informatica/#
 
 La [sección de TFG](https://marcosvg9.github.io/grado-informatica/#tfg) tiene una guía, ocho líneas con un experimento en Python y un cuaderno para un tema propio. El contenido está en src/secciones/tfg. Si cambias un experimento, ejecuta `node src/secciones/tfg/actualizar.mjs` y revisa las cifras citadas en datos/lineas.js. Los cuadernos se guardan en la clave grado-informatica-v1-tfg, separada del progreso.
 
+## Progreso y copia de seguridad
+
+La página [Mi progreso](https://marcosvg9.github.io/grado-informatica/#progreso) descarga y recupera una copia con todo lo guardado en el navegador. Incluye las claves que empiezan por `grado-informatica-v1`, así que una sección nueva entra en la copia sin hacer nada.
+
 ## Uso local
 
-Ejecuta `node build.mjs` para generar index.html y ábrelo en el navegador. También puedes guardar la página publicada como HTML. El progreso y los borradores se guardan en el almacenamiento local del navegador. La copia descargada y la web pública mantienen datos independientes.
+Ejecuta `node build.mjs` para generar index.html y ábrelo en el navegador. También puedes descargar [la web completa en un solo archivo](https://marcosvg9.github.io/grado-informatica/completa.html). El progreso y los borradores se guardan en el almacenamiento local del navegador. La copia descargada y la web pública mantienen datos independientes.
 
 El editor utiliza Skulpt 1.2.0 y admite Python básico. Los ejemplos se ejecutan en un trabajador web con tiempo limitado. Consulta la [licencia incluida](vendor/LICENSE-skulpt).
 
@@ -52,6 +56,9 @@ Con Node.js 22, ejecuta desde la raíz del proyecto:
 ```sh
 node build.mjs
 node check.mjs
+node herramientas/validar-fichas.mjs
 ```
 
-El primer comando genera index.html a partir del plan, src y vendor. Las fichas ampliadas están en src/bloques, un archivo por bloque. src/ampliadas.js las muestra y sustituyen en pantalla a la ficha corta con el mismo identificador. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo, permisos, series, entrenamiento, proyección, control y medición cuántica. GitHub Actions repite ambos pasos al actualizar main y publica únicamente el HTML generado en GitHub Pages.
+El tercero necesita python3. Ejecuta el código de las fichas con el intérprete de la página y con Python 3, resuelve los ejercicios y prueba los retos. Acepta números de bloque, por ejemplo `node herramientas/validar-fichas.mjs 12`.
+
+El primer comando genera index.html, con todo dentro, y dist, que es lo que se publica: una página ligera y el contenido en partes que se cargan cuando hacen falta. Las fichas están en src/bloques, un archivo por bloque, y src/ampliadas.js las muestra. src/partes.js carga las partes y src/sw.js las guarda para usar la web sin conexión. El segundo comprueba la estructura del temario y ejemplos de grafos, planificación, autómatas, compilación, SQL, diseño adaptable, pruebas, balanceo, permisos, series, entrenamiento, proyección, control y medición cuántica. GitHub Actions repite estos pasos en cada pull request y al actualizar main, y publica dist en GitHub Pages.

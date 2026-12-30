@@ -11,11 +11,6 @@ for(const [lab,topics] of Object.entries({
   sql:['16.09','17.08'],red:['16.08','18.01']
 }))for(const id of topics)experimentLinks[id]=lab
 
-const owasp={
-  '19.01':'Threat_Modeling','19.03':'Multifactor_Authentication',
-  '19.04':'Authorization','19.05':'Cryptographic_Storage',
-  '19.07':'Secrets_Management','19.09':'Logging'
-}
 function slider(id,label,min,max,value){
   return `<label class="adjust">${label}<input type="range" id="${id}" min="${min}" max="${max}" value="${value}"><output for="${id}">${value}</output></label>`
 }

@@ -1,0 +1,52 @@
+/* Editor, buscador y progreso */
+.ed{position:relative;background:#10312b;border-radius:10px;margin-top:8px}
+.ed .ed-fondo,.ed textarea.ed-campo{margin:0;padding:16px;border:0;font:15px/1.6 ui-monospace,Menlo,monospace;tab-size:4;white-space:pre;letter-spacing:0}
+.ed .ed-fondo{position:absolute;inset:0;overflow:hidden;background:none;color:#cdffe7;pointer-events:none}
+.ed textarea.ed-campo{position:relative;display:block;background:none;color:transparent;caret-color:#fff;overflow:auto}
+.ed textarea.ed-campo::selection{background:#4aa88f66}
+.c-clave{color:#ffd58a}.c-texto{color:#a9e5ff}.c-numero{color:#ffb8a3}.c-nota{color:#8fb8ab}.c-funcion{color:#8ff0c4}
+.resultado div{flex:1;min-width:0}
+.resultado em{display:block;font:14px/1.4 system-ui;color:var(--gris)}
+.resultado small{min-width:62px}
+.suelto{font:14px system-ui;border:1px solid var(--line);background:var(--papel);border-radius:7px;padding:10px 14px;color:var(--green)}
+a.meter{color:inherit;font-weight:400}
+.progreso .row{font-size:16px}.progreso .row div{flex:1;min-width:0}
+.progreso .row span{min-width:64px;text-align:right;margin-left:0}
+@media(max-width:800px){.progreso .row progress{width:56px}}
+.saltar{position:absolute;left:-999px;background:var(--papel);padding:12px 16px;z-index:5}
+.saltar:focus{left:8px;top:8px}
+main:focus{outline:none}
+.tema{border:1px solid var(--line);background:none;border-radius:7px;padding:5px 9px;font:14px system-ui}
+.hero .hoy{margin:18px 0 0}
+.hero .hoy a{color:#b4edcf}
+.repaso .row{font-size:16px}.repaso .row div{flex:1;min-width:0}.repaso .row span{max-width:none}
+.repaso summary>span{margin-left:auto}
+.rutas summary em{font:600 12px system-ui;color:var(--bien);background:var(--acierto);border-radius:5px;padding:3px 7px;margin-left:8px;white-space:nowrap}
+.rutas details>.actions{padding:0 20px}
+.cargando{text-align:center;margin:80px 0;color:var(--gris)}
+/* Barra con el índice, visible al bajar por una ficha */
+.fa .guia{position:sticky;top:0;z-index:3;height:0}
+.fa .guia details{margin:0;border-radius:0 0 8px 8px;border-top:0;box-shadow:0 4px 14px #0002;visibility:hidden}
+.fa .guia.visible details{visibility:visible}
+.fa .guia summary{padding:10px 16px;font:600 14px/1.5 system-ui}
+.fa .guia summary:after{content:'Índice';font:600 14px system-ui;color:var(--green)}
+.fa .guia [open] summary:after{content:'Cerrar'}
+.fa .guia details>div{margin:0;max-height:65vh;overflow:auto;border-top:1px solid var(--line)}
+.fa .guia details button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 16px;font:15px system-ui;color:var(--green)}
+.fa .guia details button:hover{background:var(--suave)}
+.fa .guia [aria-current]{font-weight:700;background:var(--suave)}
+@media print{
+:root,:root[data-tema=oscuro]{color-scheme:light;--fondo:#fff;--papel:#fff;--campo:#fff;--suave:#f1f4f3;--tinta:#000;--gris:#333;--line:#bbb;--green:#0b4f46;--bien:#0b4f46;--mal:#6b2d0b}
+header,footer,.guia,.fa .indice,.actions,.saltar,.btn,.respuesta,#anadidos{display:none!important}
+body{font-size:11pt}
+main,article{max-width:none;width:auto;margin:0}
+aside,.fa .clave{background:#fff!important;color:#000;border:1px solid #888}
+.fa .clave label{color:#333}
+.fa section{margin-top:24px}
+.fa pre,.ed{background:#f4f6f5!important;color:#000}
+.ed .ed-fondo,.ed .ed-fondo *{color:#000!important}
+.fa pre,figure,table,.fa .caja{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
+input[type=search],input[type=file]{background:var(--campo);color:var(--tinta)}
+@media(max-width:800px){.tema{order:-1}.meter{margin-left:auto}}

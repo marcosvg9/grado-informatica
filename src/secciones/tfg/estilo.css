@@ -1,22 +1,22 @@
 /* Trabajos de fin de grado */
 .tfg .entrada{font-size:18px;max-width:720px}
 .tfg .lineas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:28px 0}
-.tfg .lineas a{display:flex;flex-direction:column;background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:22px;color:inherit;font-weight:400}
-.tfg .lineas a:hover{background:#e2eee8;text-decoration:none}
+.tfg .lineas a{display:flex;flex-direction:column;background:var(--papel);border:1px solid var(--line);border-radius:10px;padding:22px;color:inherit;font-weight:400}
+.tfg .lineas a:hover{background:var(--suave);text-decoration:none}
 .tfg .lineas h2{font-size:23px;line-height:1.2;margin:10px 0}
 .tfg .lineas p{margin:0 0 18px}
 .tfg .lineas span{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--green)}
-.tfg .prosa{font:16px/1.6 system-ui;white-space:pre-wrap;background:white;color:#10312b;border:1px solid #8fa8a0;border-radius:7px;padding:12px;min-height:90px}
-.tfg .prosa[readonly]{background:#edf1ef}
+.tfg .prosa{font:16px/1.6 system-ui;white-space:pre-wrap;background:var(--campo);color:var(--tinta);border:1px solid var(--borde);border-radius:7px;padding:12px;min-height:90px}
+.tfg .prosa[readonly]{background:var(--fondo)}
 .tfg .caja h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px}
 .tfg h3 label,.tfg .turno label,.tfg .criterio label,.tfg .campos label{font:inherit;text-transform:none;letter-spacing:0;color:inherit}
 .tfg .apartado{scroll-margin-top:16px}
 .tfg .campos{display:flex;flex-wrap:wrap;gap:12px;align-items:end;font-size:15px}
-.tfg .campos input,.tfg .campos select,.tfg .criterio select,.tfg #tfg-titulo{display:block;font:16px system-ui;padding:8px 11px;border:1px solid #8fa8a0;border-radius:7px;background:white;color:#10312b}
+.tfg .campos input,.tfg .campos select,.tfg .criterio select,.tfg #tfg-titulo{display:block;font:16px system-ui;padding:8px 11px;border:1px solid var(--borde);border-radius:7px;background:var(--campo);color:var(--tinta)}
 .tfg #tfg-titulo{width:100%}
 .tfg .hitos{margin:16px 0}
-.tfg .hitos button{display:grid;grid-template-columns:1fr 100px 110px;gap:10px;width:100%;text-align:left;font-size:15px;background:#fafcfb;border:0;border-top:1px solid var(--line);padding:11px 14px}
-.tfg .hitos button:hover{background:#e2eee8}
+.tfg .hitos button{display:grid;grid-template-columns:1fr 100px 110px;gap:10px;width:100%;text-align:left;font-size:15px;background:var(--papel);border:0;border-top:1px solid var(--line);padding:11px 14px}
+.tfg .hitos button:hover{background:var(--suave)}
 .tfg .pareja pre{font-size:13px;margin:6px 0 16px;padding:16px}
 .tfg [data-var][aria-pressed=true]{background:#103b34;color:#b4edcf}
 .tfg #tfg-tribunal{margin-top:26px;scroll-margin-top:16px}

@@ -6,6 +6,7 @@ function editor(example,id,sql=false){
   <div class="actions"><button id="run" class="btn">▶ Ejecutar</button><button id="restore">Restaurar ejemplo</button></div>
   <pre id="result" aria-live="polite">Pulsa Ejecutar para ver el resultado.</pre>
   <small>${sql?'Máximo de 100 filas de salida. Los borradores de cada ejemplo se guardan por separado.':'Entorno local limitado a Python básico. Usa variables en lugar de input(). Sin acceso a archivos del equipo ni paquetes externos.'}</small>`
+  editorComodo($('#source'),sql?'sql':'python')
   const field=$('#source'), out=$('#result'),run=$('#run')
   const draft=key+'-codigo-'+id
   field.value=example
@@ -30,14 +31,20 @@ function editor(example,id,sql=false){
   }
   run.onclick=()=>{
     if(worker)return stop('Ejecución detenida.')
+    const motor=sql?'sql':'python'
+    if(falta(motor)){
+      run.disabled=true;out.textContent='Preparando el entorno…'
+      cargar(motor).then(()=>{run.disabled=false;if(run.isConnected)run.click()},()=>{run.disabled=false;out.textContent='No se ha podido descargar. Comprueba la conexión y vuelve a pulsar.'})
+      return
+    }
     const url=URL.createObjectURL(new Blob([sql?sqlSource:workerSource],{type:'text/javascript'}))
     try{
       worker=new Worker(url)
       run.textContent='Detener'
       out.textContent='Ejecutando…'
-      worker.onmessage=({data})=>stop(data.text)
+      worker.onmessage=({data})=>{const ayuda=!sql&&data.error?explicaError(data.text):'';stop(data.text+(ayuda?'\n\n'+ayuda:''))}
       worker.onerror=e=>stop('Error del intérprete. '+e.message)
-      timer=setTimeout(()=>stop('Tiempo agotado. Revisa el código.'),3500)
+      timer=setTimeout(()=>stop('Tiempo agotado. Revisa el código.'),9000)
       worker.postMessage(field.value)
     }catch(e){stop(e.message)}finally{URL.revokeObjectURL(url)}
   }

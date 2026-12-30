@@ -97,6 +97,7 @@ function faPruebas(casos){
 function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
   host.innerHTML=`<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código Python editable"></textarea>
   <div class="actions"><button class="btn">${casos?'▶ Comprobar':'▶ Ejecutar'}</button><button class="suave">${casos?'Empezar de nuevo':'Restaurar ejemplo'}</button></div><pre class="salida" aria-live="polite" hidden></pre>`
+  editorComodo(host.querySelector('textarea'))
   const campo=host.querySelector('textarea'),[correr,volver]=host.querySelectorAll('button'),out=host.querySelector('.salida')
   const nombre=correr.textContent,borrador=key+'-codigo-'+id
   let trabajador,reloj
@@ -113,6 +114,11 @@ function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
   volver.onclick=()=>{parar();out.hidden=true;campo.value=codigo;try{localStorage.removeItem(borrador)}catch{}}
   correr.onclick=()=>{
     if(trabajador)return parar('Ejecución detenida.')
+    if(falta('python')){
+      correr.disabled=true;decir('Preparando Python…')
+      cargar('python').then(()=>{correr.disabled=false;if(correr.isConnected)correr.click()},()=>{correr.disabled=false;decir('Python no se ha podido descargar. Comprueba la conexión y vuelve a pulsar.')})
+      return
+    }
     const url=URL.createObjectURL(new Blob([faTrabajador()],{type:'text/javascript'}))
     try{
       const previo=antes(),saltadas=previo.split('\n').length-1
@@ -120,12 +126,12 @@ function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
       correr.textContent='Detener';decir('Ejecutando…')
       trabajador.onmessage=({data})=>{
         if(saltadas)data.text=data.text.replace(/on line (\d+)/g,(_,n)=>n>saltadas?'on line '+(n-saltadas):'en el código de un paso anterior')
-        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/)
-        parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd())
+        const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/),ayuda=data.error?explicaError(data.text):''
+        parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd()+(ayuda?'\n\n'+ayuda:''))
         if(nota&&nota[1]===nota[2])alAprobar(campo.value)
       }
       trabajador.onerror=e=>parar('Error del intérprete. '+e.message)
-      reloj=setTimeout(()=>parar('Tiempo agotado. Revisa si algún bucle no termina.'),3500)
+      reloj=setTimeout(()=>parar('Tiempo agotado. Revisa si algún bucle no termina.'),9000)
       trabajador.postMessage(previo+campo.value+(casos?faPruebas(casos):''))
     }catch(e){parar(e.message)}finally{URL.revokeObjectURL(url)}
   }
@@ -174,13 +180,16 @@ function fichaAmpliada(id){
   <p class="datos"><strong>Al terminar sabrás</strong></p><ul>${f.objetivos.map(o=>`<li>${faTexto(o)}</li>`).join('')}</ul>
   <p class="datos">${f.requiere.length?`<strong>Conviene saber antes</strong> ${f.requiere.map(faEnlace).join(' · ')}<br>`:''}${f.abre.length?`<strong>Te servirá para</strong> ${f.abre.map(faEnlace).join(' · ')}`:''}</p>
   <div class="indice" role="navigation" aria-label="Índice de la ficha">${partes.map(([t],i)=>`<button data-ir="${i}">${i+1} · ${t}</button>`).join('')}</div>
+  <div class="guia"><details><summary></summary><div>${partes.map(([t],i)=>`<button data-ir="${i}">${i+1} · ${t}</button>`).join('')}</div></details></div>
   ${partes.map(([t,html],i)=>`<section id="fa-${i}"><h2 tabindex="-1">${i+1} · ${t}</h2>${html}</section>`).join('')}
-  <p style="margin-top:40px"><a class="btn" href="#${next||'repaso'}">${next?'Siguiente · '+title(next):'Ir al repaso'} →</a></p></article>`
+  <p class="fa-fin" style="margin-top:40px"><a class="btn" href="#${next||'repaso'}">${next?'Siguiente · '+title(next):'Ir al repaso'} →</a></p></article>`
 
   const paradas=[]
   cleanup=()=>paradas.forEach(p=>p())
+  paradas.push(faGuia(id,partes.map(p=>p[0])))
   main.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
     const s=$('#fa-'+b.dataset.ir)
+    $('.guia details').open=false
     s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
     s.querySelector('h2').focus({preventScroll:true})
   })
@@ -196,6 +205,32 @@ function fichaAmpliada(id){
     form.parentElement.querySelector('.veredicto').innerHTML=ok?'<span class="bien">✓ Correcto.</span>':'<span class="mal">Todavía no. Prueba con la pista.</span>'
   })
   faTest($('.quiz'),id,f.test,minimo)
+}
+// Barra que acompaña al bajar. Recuerda el apartado por el que ibas en cada ficha.
+function faGuia(id,nombres){
+  const guia=$('.guia'),resumenGuia=guia.querySelector('summary'),botones=[...guia.querySelectorAll('button')]
+  const lugares=leerSeccion('lectura').fichas||{},antes=lugares[id]
+  let actual=-1,pedido=0
+  const mirar=()=>{
+    pedido=0
+    if(!guia.isConnected)return
+    const n=nombres.findLastIndex((_,i)=>$('#fa-'+i).getBoundingClientRect().top<140)
+    guia.classList.toggle('visible',n>=0)
+    if(n<0){guia.querySelector('details').open=false;return}
+    if(n===actual)return
+    actual=n
+    resumenGuia.textContent=`${id} · ${nombres[n]}`
+    botones.forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+    const l=leerSeccion('lectura').fichas||{}
+    delete l[id];l[id]=n
+    guardarSeccion('lectura',{fichas:l})
+  }
+  const alMover=()=>{pedido||=requestAnimationFrame(mirar)}
+  addEventListener('scroll',alMover,{passive:true})
+  if(antes>0){
+    $('.indice').insertAdjacentHTML('beforebegin',`<p><button class="suave" data-ir="${antes}">Seguir por «${nombres[antes]}» ↓</button></p>`)
+  }
+  return ()=>{removeEventListener('scroll',alMover);cancelAnimationFrame(pedido)}
 }
 function faTraza(host,{cab,filas,pie}){
   let n=1
@@ -229,6 +264,7 @@ function faTest(host,id,test,minimo){
       else if(elegidas[b.dataset.n]===Number(b.dataset.i))b.classList.add('wrong')
     })
     progress[id]=bien>=minimo
+    anotarTest(id,bien>=minimo,test.flatMap((q,n)=>elegidas[n]===q[2]?[]:[n]),test.length)
     save()
     estado.textContent=`${bien} de ${test.length} aciertos. ${bien>=minimo?'✓ Ficha completada.':'Repasa las explicaciones y vuelve a intentarlo.'}`
     boton.textContent='Repetir test'

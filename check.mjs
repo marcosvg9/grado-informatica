@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict'
-import {readFileSync,existsSync} from 'node:fs'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import {Script} from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const script=html.split('<script>')[1].split('</script>')[0]
 new Script(script)
-const {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
+const {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}=new Function(
   script.slice(0,script.indexOf('const $=s=>document.querySelector(s)'))+
-  '\nreturn {blocks,routes,secciones,datosSecciones,ampliadas,fichas,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
+  '\nreturn {buscar,indiceBusqueda,explicaError,blocks,routes,secciones,datosSecciones,ampliadas,resumen,reSiguiente,crearCopia,leerCopia,aplicarCopia,schedule,pathToE,experimentLinks,hardware,traceWord,machines,compileExpression,sqlExamples,gridCount,verdict,balance,routePolicy,movingMean,trainLinear,projectCube,altitude,qubitState}')()
 const ids=new Set(blocks.flatMap(b=>b.topics.map(t=>t.id)))
 assert.equal(ids.size,300)
-assert.equal(Object.keys(fichas).length,240)
-// Los bloques del 25 en adelante solo tienen formato ampliado y se publican completos.
-for(const b of blocks.filter(b=>b.id>'24'))assert([0,b.topics.length].includes(b.topics.filter(t=>ampliadas[t.id]).length),b.id)
+assert.deepEqual(Object.keys(ampliadas).sort(),[...ids].sort())
 for(const [id,f] of Object.entries(ampliadas)){
   assert(ids.has(id),id)
   for(const k of ['minutos','clave','objetivos','requiere','abre','desarrollo','formal','ejemplo','codigo','ejercicios','reto','practica','errores','test','fuentes'])assert(f[k],id+' sin '+k)
@@ -23,13 +21,17 @@ for(const [id,f] of Object.entries(ampliadas)){
   }
   for(const [,url] of f.fuentes)assert(url.startsWith('https://'),id+' '+url)
 }
-for(const [id,[idea,practice,question,opts,index,reason]] of Object.entries(fichas)){
-  assert(ids.has(id),id)
-  assert([idea,practice,question,reason,...opts].every(x=>x?.trim()),id)
-  assert.equal(new Set(opts).size,3,id)
-  assert(opts[index],id)
+// Ninguna ficha puede pedirse a sí misma a través de sus conocimientos previos.
+const visto={}
+const seguir=(id,camino)=>{
+  assert(visto[id]!==1,'Conocimientos previos en círculo: '+[...camino,id].join(' → '))
+  if(visto[id])return
+  visto[id]=1
+  ampliadas[id]?.requiere.forEach(otra=>seguir(otra,[...camino,id]))
+  visto[id]=2
 }
-for(const [id,lab] of Object.entries(experimentLinks))assert(fichas[id]&&hardware[lab])
+Object.keys(ampliadas).forEach(id=>seguir(id,[]))
+for(const [id,lab] of Object.entries(experimentLinks))assert(ampliadas[id]&&hardware[lab])
 assert.deepEqual(schedule([6,3,2],Infinity).wait,[0,6,9])
 assert.deepEqual(schedule([6,3,2],2).finish,[11,9,6])
 const edges=[['A','E',9],['A','B',1],['B','E',2]]
@@ -93,4 +95,47 @@ for(const [name,datos] of Object.entries(datosSecciones)){
   if(existsSync(file))await (await import(file)).default({datos,blocks,routes,ids,assert})
   console.log('Sección',name,'verificada.')
 }
-console.log(Object.keys(fichas).length,'fichas y',Object.keys(ampliadas).length,'ampliadas verificadas. Pruebas de laboratorios superadas.')
+// El buscador encuentra palabras que no están en los títulos, sin confundir «git» con «digital».
+const busca=q=>buscar(indiceBusqueda,q).map(r=>r.href)
+assert(busca('dijkstra').includes('12.07')&&busca('quicksort').length&&busca('deadlock').includes('07.07'))
+assert.equal(busca('búsqueda binaria')[0],'12.03')
+assert.equal(busca('12.0').length,9)
+assert(!busca('git').includes('05.01')&&!busca('zzzz').length)
+assert.match(explicaError("IndexError: list index out of range on line 2"),/^Línea 2\. /)
+assert.equal(explicaError('10'),'')
+// Repaso: sube de nivel solo si ya tocaba, y un fallo vuelve al principio.
+assert.deepEqual(reSiguiente(undefined,true,100),[0,100])
+assert.deepEqual(reSiguiente([0,100],true,102),[0,100])
+assert.deepEqual(reSiguiente([0,100],true,103),[1,103])
+assert.deepEqual(reSiguiente([3,100],true,160),[3,160])
+assert.deepEqual(reSiguiente([2,100],false,101),[0,101])
+// Copia de seguridad: ida y vuelta, sin tocar otras webs del mismo dominio y sin perder nada si no cabe.
+class Almacen{
+  constructor(datos,limite=Infinity){this.m=new Map(Object.entries(datos));this.limite=limite}
+  get length(){return this.m.size}
+  key(i){return [...this.m.keys()][i]??null}
+  getItem(k){return this.m.get(k)??null}
+  removeItem(k){this.m.delete(k)}
+  setItem(k,v){if(v.length>this.limite)throw Error('lleno');this.m.set(k,v)}
+}
+const origen=new Almacen({'grado-informatica-v1':'{"01.01":true}','grado-informatica-v1-codigo-x':'print(1)','otra-web':'1'})
+const copia=leerCopia(JSON.stringify(crearCopia(origen)))
+assert.equal(Object.keys(copia.datos).length,2)
+const destino=new Almacen({'grado-informatica-v1':'{"02.02":true}','otra-web':'2'})
+aplicarCopia(destino,copia)
+assert.deepEqual([...destino.m.entries()].sort(),[['grado-informatica-v1','{"01.01":true}'],['grado-informatica-v1-codigo-x','print(1)'],['otra-web','2']])
+const lleno=new Almacen({'grado-informatica-v1':'{}'},5)
+assert.throws(()=>aplicarCopia(lleno,copia))
+assert.equal(lleno.getItem('grado-informatica-v1'),'{}')
+for(const malo of ['x','{}','{"web":"grado-informatica","version":1,"datos":{"otra-web":"1"}}','{"web":"grado-informatica","version":1,"datos":{"grado-informatica-v1":"x"}}'])assert.throws(()=>leerCopia(malo))
+// Lo que se publica: la página inicial es ligera, y cada parte existe y se puede leer.
+const ligera=readFileSync('dist/index.html','utf8')
+assert(ligera.length<600000,'La página inicial pesa demasiado: '+ligera.length)
+new Script(ligera.split('<script>')[1].split('</script>')[0])
+const partes=JSON.parse(ligera.match(/^const partes=(.+)$/m)[1])
+assert.deepEqual(readdirSync('dist/partes').map(f=>'partes/'+f).sort(),Object.values(partes).map(p=>p.url).sort())
+for(const {url} of Object.values(partes))new Script(readFileSync('dist/'+url,'utf8'))
+for(const b of blocks)assert(partes['b'+b.id])
+for(const s of Object.values(resumen.secciones))assert(partes[s.parte])
+new Script(readFileSync('dist/sw.js','utf8'))
+console.log(Object.keys(ampliadas).length+' fichas y '+Object.keys(partes).length+' partes verificadas. Pruebas de laboratorios superadas.')

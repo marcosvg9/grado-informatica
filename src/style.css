@@ -1,13 +1,15 @@
+:root{color-scheme:light;--fondo:#edf1ef;--papel:#fafcfb;--campo:#fff;--suave:#e0ebe6;--tinta:#10312b;--gris:#49645f;--line:#cbd6d2;--borde:#8fa8a0;--green:#0e6e62;--boton:#0e6e62;--acierto:#cef4df;--fallo:#ffe5cf;--bien:#0b5a4f;--mal:#8a3d12}
+:root[data-tema=oscuro]{color-scheme:dark;--fondo:#0c1a17;--papel:#142622;--campo:#1a302b;--suave:#1f3a34;--tinta:#dfece7;--gris:#a3bab3;--line:#2b463f;--borde:#5d7c73;--green:#7fd8b8;--boton:#0e6e62;--acierto:#1c5443;--fallo:#5d3216;--bien:#8fe3c2;--mal:#ffb48a}
 *{box-sizing:border-box}
-body{margin:0;background:#edf1ef;color:#10312b;font:15px/1.55 system-ui;--line:#cbd6d2;--green:#0e6e62}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.55 system-ui}
 nav,main,footer{width:min(1060px,93%);margin:auto}
-header{background:#f9fbfa;border-bottom:1px solid var(--line)}
+header{background:var(--papel);border-bottom:1px solid var(--line)}
 nav,.hero,.tools,summary,.row,.meter{display:flex;align-items:center;gap:20px}
 nav{min-height:74px;font-size:14px}
 .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 a{color:var(--green);text-decoration:none;font-weight:550}
 a:hover{text-decoration:underline}
-.brand{font: bold 22px Georgia;color:#10312b;margin-right:auto}
+.brand{font: bold 22px Georgia;color:var(--tinta);margin-right:auto}
 .brand b{font: bold 18px monospace;background:#10312b;color:#b1efd2;padding:6px;border-radius:6px}
 .active{border-bottom:2px solid}
 .brand,.meter{white-space:nowrap}
@@ -25,7 +27,7 @@ small,label,output,footer,#count{font:13px/1.5 ui-monospace,Menlo,monospace}
 label{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
 button,input{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-.btn{display:inline-block;background:var(--green);color:white;padding:12px 17px;border:none;border-radius:7px;font:600 14px system-ui}
+.btn{display:inline-block;background:var(--boton);color:white;padding:12px 17px;border:none;border-radius:7px;font:600 14px system-ui}
 .hero .btn,.digits button[aria-pressed=true]{color:#10312b;background:#b4edcf}
 .digits{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}
 .digits button{font:21px monospace;border:1px solid #ffffff50;background:#ffffff0b;border-radius:5px;padding:9px 0}
@@ -35,24 +37,24 @@ output{display:block;margin-bottom:12px}
 .tools{margin:24px 0;flex-wrap:wrap}
 input[type=search]{flex:1;padding:13px;border:1px solid var(--line);border-radius:8px;min-width:0}
 .tools label{text-transform:none;letter-spacing:0;font:14px system-ui}
-details,.row,.quiz{background:#fafcfb;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+details,.row,.quiz{background:var(--papel);border:1px solid var(--line);border-radius:8px;margin:8px 0}
 summary,.row{padding:16px 20px}
 summary:after{content:'+';font:22px monospace}
 [open] summary:after{content:'−'}
 summary strong{flex:1}
 small{color:var(--green)}
-summary span,.row span,#count,footer{font-size:12px;color:#49645f;margin-left:auto}
-details .row{margin:0;border:none;border-top:1px solid #dfe7e4;border-radius:0;padding-block:12px}
-.pending{color:#586c68;background:#f4f7f6}
-summary:hover,a.row:hover{background:#e2eee8}
+summary span,.row span,#count,footer{font-size:12px;color:var(--gris);margin-left:auto}
+details .row{margin:0;border:none;border-top:1px solid var(--line);border-radius:0;padding-block:12px}
+.pending{color:var(--gris);background:var(--papel)}
+summary:hover,a.row:hover{background:var(--suave)}
 article{max-width:740px;margin:auto;font-size:17px;line-height:1.75}
 article>label{margin-top:32px}
 pre{background:#10312b;color:#cdffe7;padding:22px;border-radius:8px;overflow:auto}
 .quiz{padding:24px;margin:28px 0}
-.quiz button{display:block;text-align:left;background:white;width:100%;margin:7px 0;border:1px solid var(--line);padding:10px;border-radius:6px}
+.quiz button{display:block;text-align:left;background:var(--campo);width:100%;margin:7px 0;border:1px solid var(--line);padding:10px;border-radius:6px}
 .quiz button:hover{border-color:var(--green)}
-.quiz .right{background:#cef4df}
-.quiz .wrong{background:#ffe5cf}
+.quiz .right{background:var(--acierto)}
+.quiz .wrong{background:var(--fallo)}
 details p,footer{padding:0 20px}
 footer{padding:24px 0;border-top:1px solid var(--line)}
 @media(max-width:800px){
@@ -71,29 +73,29 @@ article{font-size:16px}
 }
 .actions,#bytes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .actions{margin:16px 0}
-.actions button:not(.btn),select,#sample{font:inherit;border:1px solid var(--line);border-radius:7px;background:white;padding:8px 12px;color:var(--green)}
+.actions button:not(.btn),select,#sample{font:inherit;border:1px solid var(--line);border-radius:7px;background:var(--campo);padding:8px 12px;color:var(--green)}
 #sample{width:100%;margin-top:8px}
 #editor{margin:22px 0}
 textarea{width:100%;font:15px/1.6 ui-monospace,Menlo,monospace;background:#10312b;color:#cdffe7;resize:vertical;min-height:120px;padding:16px;border:0;border-radius:10px;margin-top:8px}
-#result{white-space:pre-wrap;overflow-wrap:anywhere;background:#dce9e3;color:#10312b;padding:15px;font-size:15px}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--suave);color:var(--tinta);padding:15px;font-size:15px}
 #bytes div{background:#b4edcf;color:#10312b;border-radius:6px;padding:10px;font:16px monospace;white-space:pre}
 #bars{height:220px;display:flex;align-items:end;gap:6px;margin-top:18px}
-#bars div{flex:1;background:#a5d5c3;text-align:center;border-radius:5px 5px 0 0}
+#bars div{flex:1;color:#10312b;background:#a5d5c3;text-align:center;border-radius:5px 5px 0 0}
 #bars .marked{background:#103b34;color:white}
 button:disabled{opacity:.55;cursor:default}
-#experiment table{border-collapse:collapse;width:100%;font:15px monospace;text-align:center;background:#fafcfb}
+#experiment table{border-collapse:collapse;width:100%;font:15px monospace;text-align:center;background:var(--papel)}
 #experiment td,#experiment th,.cell{padding:9px 5px;border-bottom:1px solid var(--line)}
 #experiment .lit,#experiment [aria-pressed=true]{background:#126659;color:white}
 #experiment input[type=number]{font:18px monospace;width:80px;padding:8px;border:1px solid var(--line);border-radius:6px}
 .banks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cell{padding:12px;background:#fafcfb;font:15px/1.6 monospace}
+.cell{padding:12px;background:var(--papel);font:15px/1.6 monospace}
 #experiment hr{border:0;border-top:1px solid #ffffff50}
 #experiment aside label{color:#b4edcf}
 #experiment svg{display:block;width:100%;max-width:530px;margin:auto;text-anchor:middle;font:bold 15px monospace}
-#experiment canvas{width:min(100%,360px);display:block;margin:auto;background:white;border:1px solid var(--line)}
+#experiment canvas{width:min(100%,360px);display:block;margin:auto;background:#fff;border:1px solid var(--line)}
 .slots{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}
 .slots span{flex:1;min-width:28px;padding:8px 0;text-align:center;font:14px/1.5 monospace}
-.p0{background:#103b34;color:white}.p1{background:#a5d5c3}.p2{background:#ecd3a2}
+.p0{background:#103b34;color:white}.p1{color:#10312b;background:#a5d5c3}.p2{color:#10312b;background:#ecd3a2}
 #expr,#word{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:8px;font:16px monospace}
 #vm,#machine,#pipelines{overflow-wrap:anywhere}
 .tape{font:20px monospace;letter-spacing:3px;margin:12px 0}
@@ -106,9 +108,9 @@ button:disabled{opacity:.55;cursor:default}
 #tiles{display:grid;transform-origin:top left}
 #tiles b{background:#103b34;color:#b4edcf;padding:18px;text-align:center;border-radius:6px}
 #cssSample{white-space:pre-wrap;overflow-wrap:anywhere}
-.miss{background:#ffe5cf;color:#773415}
+.miss{background:var(--fallo);color:var(--mal)}
 .queueTrack{display:flex;height:110px;gap:3px;align-items:end;border-bottom:1px solid var(--line);margin:23px 0 5px}
-.queueTrack span{position:relative;flex:1;background:var(--green)}
+.queueTrack span{position:relative;flex:1;background:var(--boton)}
 .queueTrack b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:11px monospace}
 @media(max-width:500px){
 #experiment table:has(+ .actions [data-op]),#experiment #condition+table{font-size:11px}

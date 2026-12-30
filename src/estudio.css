@@ -50,3 +50,4 @@ h2,h3{break-after:avoid}
 }
 input[type=search],input[type=file]{background:var(--campo);color:var(--tinta)}
 @media(max-width:800px){.tema{order:-1}.meter{margin-left:auto}}
+@media(max-width:800px){.menu{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:6px;scrollbar-width:none}.menu a{white-space:nowrap;padding:4px 0}}

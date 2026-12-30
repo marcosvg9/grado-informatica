@@ -1,0 +1,21 @@
+name: Revisar enlaces
+
+# GitHub avisa por correo si falla, y el informe queda en el resumen de la ejecución.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node herramientas/revisar-enlaces.mjs

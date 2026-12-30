@@ -33,14 +33,14 @@ function graphLab(panel){
     $('#experiment label span').textContent=w+' min'
     const edges=[['A','B',2],['B','C',1],['C','E',2],['A','D',3],['D','E',5],['A','E',w]]
     const results=[true,false].map(flag=>pathToE(edges,flag))
-    const {path,order}=results[$('select').selectedIndex]
+    const {path,order}=results[$('#experiment select').selectedIndex]
     $('#experiment svg').innerHTML=edges.map(([a,b,n])=>{
       const [x,y]=points[a],[u,v]=points[b],active=path.includes(a+b)||path.includes(b+a)
       return `<path d="M${x} ${y} L${u} ${v}" stroke="${active?'#0e6e62':'#8fa6a1'}" stroke-width="${active?6:2}"/><text x="${(x+u)/2}" y="${(y+v)/2-8}">${n}</text>`
     }).join('')+Object.entries(points).map(([id,[x,y]])=>`<circle cx="${x}" cy="${y}" r="18" fill="#10312b"/><text x="${x}" y="${y+5}" fill="white">${id}</text>`).join('')
-    $('#route').innerHTML=results.map(({path,cost},i)=>`<div class="cell ${i===$('select').selectedIndex?'lit':''}">${i?'BFS':'Dijkstra'} · ${[...path].join(' → ')} · ${cost} min</div>`).join('')+'<p>Orden de visita · '+order.join(' → ')+'</p>'
+    $('#route').innerHTML=results.map(({path,cost},i)=>`<div class="cell ${i===$('#experiment select').selectedIndex?'lit':''}">${i?'BFS':'Dijkstra'} · ${[...path].join(' → ')} · ${cost} min</div>`).join('')+'<p>Orden de visita · '+order.join(' → ')+'</p>'
   }
-  $('select').onchange=$('#experiment input').oninput=draw
+  $('#experiment select').onchange=$('#experiment input').oninput=draw
   draw()
 }
 function monteLab(panel){

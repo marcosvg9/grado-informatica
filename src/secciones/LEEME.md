@@ -22,6 +22,7 @@ seccion('examenes', {
 })
 ```
 
+- Usa los colores de `:root` en `src/style.css` (`var(--papel)`, `var(--tinta)`, `var(--gris)`…) para que funcione el tema oscuro.
 - `bloque` y `ruta` se calculan una vez al construir la web, así que no pueden depender del progreso. `ficha` sí puede.
 - La web publicada carga la sección cuando se abre o cuando una ficha la necesita. No uses sus datos desde fuera.
 - Un `dato` con `titulo` entra solo en el buscador, con la dirección `#<nombre>/<clave>`.

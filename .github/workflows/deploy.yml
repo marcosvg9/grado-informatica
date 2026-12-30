@@ -24,7 +24,7 @@ jobs:
       - run: node build.mjs
       - run: node check.mjs
       - name: Ejecutar el Python de las fichas
-        run: node herramientas/validar-fichas.mjs
+        run: seq -w 1 30 | xargs -P 4 -n 3 node herramientas/validar-fichas.mjs
       - name: Ejecutar el Python de los exámenes
         run: node src/secciones/examenes/validar.mjs
       - uses: actions/upload-pages-artifact@v4

@@ -51,7 +51,8 @@ function editor(example,id,sql=false){
 }
 function labs(page){
   const tabs=[['lab','Binario'],['python','Python'],['texto','UTF-8'],['orden','Ordenación'],...Object.entries(hardware).map(([id,[name]])=>[id,name])]
-  main.innerHTML=`<article>${back}<h1>Laboratorio</h1><div class="actions">${tabs.map(([id,name])=>`<a class="${id===page?'btn':''}" href="#${id}">${name}</a>`).join('')}</div><div id="experiment"></div></article>`
+  main.innerHTML=`<article>${back}<h1>Laboratorio</h1><div class="actions"><label for="que-lab">Experimento</label><select id="que-lab">${tabs.map(([id,name])=>`<option value="${id}"${id===page?' selected':''}>${name}</option>`).join('')}</select><small>${tabs.length} laboratorios</small></div><div id="experiment"></div></article>`
+  $('#que-lab').onchange=e=>{location.hash=e.target.value}
   const panel=$('#experiment')
   if(Object.hasOwn(hardware,page)){
     const [,mount,lessonId]=hardware[page]
@@ -124,12 +125,12 @@ function sortLab(panel){
     pause()
     comparisons=swaps=0
     a=initial.slice()
-    const selection=$('select').selectedIndex
+    const selection=$('#experiment select').selectedIndex
     $('#hint').textContent=selection?'Selección busca el menor elemento pendiente y lo coloca al principio de la parte sin ordenar.':'Burbuja intercambia vecinos desordenados. Al final de cada pasada, el mayor pendiente queda colocado.'
     steps=sequence(selection)
     step()
   }
-  $('select').onchange=$('#again').onclick=reset
+  $('#experiment select').onchange=$('#again').onclick=reset
   $('#step').onclick=()=>{pause();step()}
   $('#play').onclick=()=>{if(timer)return pause();timer=setInterval(step,420);$('#play').textContent='Pausar'}
   $('#mix').onclick=()=>{

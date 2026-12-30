@@ -249,6 +249,7 @@ fuentes:[['IBM Quantum Learning · Bits, puertas y circuitos (inglés)','https:/
 })
 
 ampliar('24.03',{
+revisada:'2026-12-30',
 minutos:60,
 clave:'Simular un ordenador cuántico en uno normal es posible hasta que la memoria se acaba, y se acaba deprisa: cada qubit la duplica. Al otro lado, la máquina real tiene qubits de sobra y se equivoca. Entre los dos límites se decide qué se puede calcular hoy.',
 objetivos:['Calcular la memoria que exige una simulación exacta.','Estimar si un circuito sobrevive al ruido.','Distinguir qubits físicos y lógicos.','Valorar un anuncio de ventaja cuántica.'],
@@ -369,6 +370,7 @@ fuentes:[['IBM · Novedades de la Quantum Developer Conference 2026 (inglés)','
 })
 
 ampliar('24.04',{
+revisada:'2026-12-30',
 minutos:60,
 clave:'Una cadena de bloques permite que varias partes que no se fían entre sí mantengan una misma lista de anotaciones sin nombrar un encargado. Si existe un encargado aceptado por todos, una base de datos normal es más sencilla, rápida y barata.',
 objetivos:['Explicar cómo se enlazan los bloques y qué detecta el enlace.','Comparar prueba de trabajo y prueba de participación.','Comprobar un dato con un árbol de Merkle.','Decidir cuándo no hace falta.'],
@@ -637,6 +639,7 @@ fuentes:[['Solidity · Consideraciones de seguridad (inglés)','https://docs.sol
 })
 
 ampliar('24.06',{
+revisada:'2026-12-30',
 minutos:55,
 clave:'Una red neuronal normal hace todas sus cuentas en cada paso, haya novedades o no. Una red de impulsos solo trabaja cuando llega algo. Si el mundo está casi siempre quieto, el ahorro puede ser enorme. Si no lo está, desaparece.',
 objetivos:['Simular una neurona que acumula, pierde y dispara.','Explicar cómo se codifica un dato en impulsos.','Relacionar actividad y consumo.','Situar la tecnología en su momento actual.'],
@@ -987,6 +990,7 @@ fuentes:[['McMahan y otros · Artículo original de FedAvg (inglés)','https://a
 })
 
 ampliar('24.09',{
+revisada:'2026-12-30',
 minutos:55,
 clave:'Cada operación gasta energía y cada equipo gastó mucha al fabricarse. Un programa eficiente hace menos trabajo, aprovecha las máquinas encendidas y, si puede esperar, elige la hora con electricidad más limpia.',
 objetivos:['Convertir vatios en energía y en emisiones.','Calcular la huella por unidad útil de un servicio.','Encontrar dónde se va la energía.','Valorar cifras públicas sobre consumo digital.'],
@@ -1091,6 +1095,7 @@ fuentes:[['Agencia Internacional de la Energía · Key Questions on Energy and A
 })
 
 ampliar('24.10',{
+revisada:'2026-12-30',
 minutos:60,
 clave:'Ante una tecnología nueva la pregunta útil es para qué problema, comparada con qué y a qué coste. Con unas pocas cuentas y una prueba pequeña se descarta la mayoría de las promesas y se reconoce la que merece la pena.',
 objetivos:['Descomponer una afirmación y buscar su prueba.','Calcular la mejora real de un proceso completo.','Estimar cuándo se recupera una inversión y de qué depende.','Diseñar una prueba piloto que pueda salir mal.'],

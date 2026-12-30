@@ -99,7 +99,7 @@ function cubeLab(panel){
   ${slider('yaw','Giro Y en grados',-180,180,30)}${slider('pitch','Giro X en grados',-90,90,20)}${slider('distance','Distancia al centro',4,12,6)}
   <div id="cube"></div><div class="cell" id="projection" aria-live="polite"></div>`
   controls(panel,({yaw,pitch,distance})=>{
-    const points=projectCube(yaw,pitch,distance,!$('select').selectedIndex)
+    const points=projectCube(yaw,pitch,distance,!$('#experiment select').selectedIndex)
     const [x,y,z]=points[7]
     const edges=points.map(([a,b],i)=>[1,2,4].filter(mask=>!(i&mask)).map(mask=>{
       const [c,d]=points[i|mask]

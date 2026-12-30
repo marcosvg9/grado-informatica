@@ -266,7 +266,7 @@ desarrollo:[
 {t:'Corregir errores con muchos qubits malos',p:[
 'Un ordenador normal protege un bit con copias. Un qubit no se puede copiar, pero su información se puede repartir entre varios. Midiendo relaciones entre ellos se descubre qué ha fallado sin mirar el dato. Eso es la **corrección de errores cuántica**.',
 'Un **qubit lógico** está formado por muchos **físicos**. Si los físicos son mejores que un cierto umbral, añadir más reduce el error muy deprisa. Si son peores, añadir más lo empeora.',
-'¿Cómo va? A finales de 2026, el procesador más reciente de IBM, Nighthawk r2, tiene 120 qubits programables y la empresa habla de más de 7.500 operaciones por circuito. Su primera máquina con corrección completa, Starling, está anunciada para 2029, con circuitos de 100 millones de operaciones. Son datos y planes del propio fabricante: apunta la fecha y comprueba si se cumplen.']},
+'¿Cómo va? **Datos de IBM del 11 de noviembre de 2026.** Su procesador actual, Nighthawk r2, tiene 120 qubits programables y está pensado para circuitos de más de 7.500 operaciones. El siguiente, Nighthawk r3, se diseña para 520 qubits y 10.000 operaciones, y en 2027 quieren enlazar dos. Starling, la primera máquina con corrección completa, tiene como objetivo 2029, con 200 qubits lógicos y circuitos de 100 millones de operaciones. Lo primero es un producto y lo demás son planes del propio fabricante: comprueba si se cumplen.']},
 {t:'¿Para qué servirá?',p:[
 {lista:['**Química y materiales:** simular moléculas es un problema cuántico. Es la aplicación más natural.','**Factorizar números grandes:** el algoritmo de Shor rompería RSA. Ya existen normas de cifrado resistente y conviene ir cambiando, porque lo que se intercepta hoy se podría leer mañana.','**Optimización y aprendizaje automático:** hay investigación y pocas pruebas de ventaja práctica.']},
 {nota:'Cuando se anuncia una ventaja, suele aparecer meses después un método clásico mejor. No es trampa. Así avanzan los dos campos.'}]}
@@ -386,7 +386,7 @@ desarrollo:[
 {t:'¿Quién añade el siguiente?',p:[
 {tabla:{cab:['Método','Quién decide','Qué cuesta atacar'],filas:[['Prueba de trabajo','Quien resuelve antes un acertijo','Más potencia de cálculo que el resto'],['Prueba de participación','Validadores que depositan dinero','Una parte enorme del depósito, que se puede perder'],['Permisos entre conocidos','Miembros identificados que votan','Que más de un tercio se ponga de acuerdo para mentir']]}},
 'En la **prueba de trabajo** se busca un número que haga que el resumen empiece por muchos ceros. Encontrarlo exige millones de intentos y comprobarlo, uno. Bitcoin funciona así, con un gasto eléctrico comparable al de un país.',
-'Ethereum cambió a la **prueba de participación** en septiembre de 2022. Según los datos que publica ethereum.org, su consumo anual bajó más de un 99,98 %, de unos 21 TWh a 0,0026.']},
+'Ethereum cambió a la **prueba de participación** en septiembre de 2022. **Dato de junio de 2026:** la Universidad de Cambridge estima que ahora gasta unos 7,9 GWh al año, con un margen de 1,3 a 11,5. Justo antes del cambio demandaba 2,4 GW, que mantenidos un año serían unos 21.000 GWh. La caída supera el 99,9 %. Una estimación anterior, que aún cita ethereum.org, daba 2,6 GWh: el orden de magnitud coincide y la cifra exacta depende del método.']},
 {t:'¿Lo necesitas?',p:[
 'Hazte estas preguntas por orden:',
 {pasos:[['¿Varias partes escriben?','Si solo escribe una, basta una base de datos.'],['¿Desconfían entre sí?','Si no, basta una base de datos compartida.'],['¿No hay un tercero que todas acepten?','Si lo hay, que la administre él.'],['¿Las reglas se comprueban dentro del sistema?','Si dependen de un dato exterior, la cadena no puede saber si es verdad.']]},
@@ -506,9 +506,9 @@ test:[
 ['¿Qué detecta el enlace entre bloques?',['Cambios en bloques anteriores','Datos falsos desde el origen','Errores de red'],0,'Cambia el resumen y el siguiente no coincide.'],
 ['¿Qué resuelve el consenso?',['Qué bloque se añade a continuación','Cómo cifrar los datos','El tamaño del disco'],0,'Acuerda un único orden entre copias.'],
 ['Solo escribe tu empresa. ¿Qué usas?',['Una base de datos','Una cadena pública','Prueba de trabajo'],0,'No hay desconfianza entre quienes escriben.'],
-['¿Qué efecto tuvo la prueba de participación en Ethereum?',['Una caída enorme del consumo eléctrico','La desaparición de los validadores','Bloques sin enlace'],0,'Más de un 99,98 % según ethereum.org.'],
+['¿Qué efecto tuvo la prueba de participación en Ethereum?',['Una caída enorme del consumo eléctrico','La desaparición de los validadores','Bloques sin enlace'],0,'Más de un 99,9 %, según la estimación de Cambridge de junio de 2026.'],
 ['Un árbol de Merkle permite…',['Probar que un dato está incluido con pocos resúmenes','Descifrar mensajes','Minar más deprisa'],0,'La prueba crece con el logaritmo.']],
-fuentes:[['NIST · Blockchain Technology Overview, NISTIR 8202 (inglés)','https://csrc.nist.gov/pubs/ir/8202/final'],['Ethereum · Consumo energético','https://ethereum.org/es/energy-consumption/'],['Ethereum · Introducción','https://ethereum.org/es/developers/docs/intro-to-ethereum/']]
+fuentes:[['NIST · Blockchain Technology Overview, NISTIR 8202 (inglés)','https://csrc.nist.gov/pubs/ir/8202/final'],['Universidad de Cambridge · Ethereum after the Merge, junio de 2026 (inglés, PDF)','https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/ccaf-2026-ethereum-after-the-merge-report.pdf'],['Ethereum · Introducción','https://ethereum.org/es/developers/docs/intro-to-ethereum/']]
 })
 
 ampliar('24.05',{
@@ -655,7 +655,7 @@ desarrollo:[
 {tabla:{cab:['Codificación','Cómo','Ventaja y precio'],filas:[['Por frecuencia','Más valor, más impulsos por segundo','Robusta. Necesita muchos impulsos'],['Por tiempo','Más valor, impulso más temprano','Un solo impulso. Sensible al ruido'],['Por cambios','Impulso cuando la señal sube o baja','Ideal para cámaras y audio']]}},
 'Entrenar es más difícil que en una red común. El disparo es un escalón: 0 o 1. Su derivada es cero en casi todas partes, y sin derivada no hay retropropagación. Lo habitual es sustituirla durante el entrenamiento por una curva suave, el **gradiente sustituto**. La biblioteca `snnTorch` lo trae hecho.']},
 {t:'¿En qué punto está?',p:[
-'En abril de 2024 Intel presentó Hala Point, un sistema de investigación con 1.152 procesadores Loihi 2, hasta 1.150 millones de neuronas y un consumo máximo de 2.600 vatios. Son cifras del fabricante y de un equipo de laboratorio. No es algo que se compre en una tienda.',
+'**Situación en diciembre de 2026.** El chip más reciente que Intel muestra en su web de investigación es Loihi 2, de 2021. Su sistema más grande sigue siendo Hala Point, presentado en abril de 2024: 1.152 de esos procesadores, hasta 1.150 millones de neuronas y un consumo máximo de 2.600 vatios. Son cifras del fabricante sobre un equipo de laboratorio que no se vende en tiendas.',
 'Lo más cercano al uso diario son los sensores de eventos, cámaras que solo comunican los píxeles que cambian, y chips pequeños para detectar una palabra o una vibración gastando muy poco.',
 {nota:'Compara siempre a igualdad de acierto y contando el sistema completo. Una red que gasta diez veces menos y falla el doble resuelve otro problema.'}]}
 ],
@@ -997,9 +997,9 @@ desarrollo:[
 'Un **vatio** mide a qué ritmo se gasta. Un **kilovatio hora** mide cuánto se ha gastado: un aparato de 1.000 vatios durante una hora. Confundirlos es como confundir velocidad y distancia.',
 'Las emisiones dependen además de cómo se genera esa electricidad. Un kilovatio hora puede suponer menos de 50 gramos de CO_{2} en una red con mucha renovable o nuclear y más de 600 en una de carbón. En la misma red cambia de una hora a otra.']},
 {t:'¿Cuánto gasta la informática?',p:[
-'Los **centros de datos** consumieron unos 415 TWh en 2024, alrededor del 1,5 % de la electricidad mundial, según la Agencia Internacional de la Energía. Para 2025 la cifra ronda los 485. Su escenario central llega a unos 945 en 2030, cerca del 3 %.',
-'La media mundial engaña. En Irlanda los centros de datos superan el 20 % de la electricidad del país. El problema suele ser local: una red concreta que no da abasto.',
-{nota:'Fíjate en qué incluye cada cifra. Otra estimación para 2025 sube a 790 TWh porque cuenta la minería de criptomonedas y usa otro método. Las dos se citan sin explicar la diferencia.'}]},
+'Los **centros de datos** consumieron unos 485 TWh en 2025, alrededor del 1,5 % de la electricidad mundial. La previsión para 2030 es de unos 950, cerca del 3 %. **Son datos del informe de 2026 de la Agencia Internacional de la Energía.** El del año anterior calculaba 415 TWh para 2024.',
+'La media mundial engaña. En Irlanda los centros de datos usaron el 23 % de la electricidad medida en 2025, según su instituto de estadística (dato de julio de 2026). El problema suele ser local: una red concreta que no da abasto.',
+{nota:'Fíjate en qué incluye cada cifra. Otra estimación para 2025, del Energy Institute, sube a 790 TWh. Cuenta la minería de criptomonedas, que explica casi dos tercios de la diferencia, y usa otro método. Las dos se citan a menudo sin aclararlo.'}]},
 {t:'Encendido y sin hacer nada',p:[
 'Un servidor parado puede gastar entre un tercio y la mitad que a plena carga. Diez servidores al 10 % consumen mucho más que uno al 100 %, y hacen lo mismo.',
 {tabla:{cab:['Medida','Por qué ahorra','Cuidado con'],filas:[['Apagar lo que sobra','Elimina el gasto en reposo','Dejar margen para picos'],['Mejor algoritmo o índice','Menos trabajo','Medir antes y después'],['Guardar resultados','No repetir cálculos','Datos caducados'],['Enviar menos datos','Red y dispositivos trabajan menos','Calidad suficiente'],['Mover tareas de hora','Electricidad más limpia','Los plazos'],['Alargar la vida de los equipos','Reparte la fabricación','Seguridad y consumo de los viejos']]}},
@@ -1087,7 +1087,7 @@ test:[
 ['Mueves una tarea a la hora con más sol. ¿Qué baja?',['Las emisiones','La energía de la tarea','La fabricación'],0,'Gasta lo mismo con electricidad más limpia.'],
 ['¿Qué indica un PUE de 1,5?',['Medio kWh extra por cada kWh de los equipos','Un 15 % de ahorro','Que hay 1,5 servidores'],0,'Se va sobre todo en refrigeración.'],
 ['La huella por petición baja un 20 % y las peticiones se duplican. ¿Y el total?',['Sube','Baja','No cambia'],0,'0,8 × 2 = 1,6.']],
-fuentes:[['Agencia Internacional de la Energía · Energía e IA, resumen (inglés)','https://www.iea.org/reports/energy-and-ai/executive-summary'],['Our World in Data · Consumo de los centros de datos, julio de 2026 (inglés)','https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use'],['Green Software Foundation · Especificación SCI (inglés)','https://sci.greensoftware.foundation/']]
+fuentes:[['Agencia Internacional de la Energía · Key Questions on Energy and AI, 2026 (inglés)','https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary'],['Oficina de Estadística de Irlanda · Consumo de los centros de datos en 2025 (inglés)','https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/'],['Our World in Data · Consumo de los centros de datos, julio de 2026 (inglés)','https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use'],['Green Software Foundation · Especificación SCI (inglés)','https://sci.greensoftware.foundation/']]
 })
 
 ampliar('24.10',{
@@ -1106,7 +1106,7 @@ desarrollo:[
 'Es la **ley de Amdahl**, que nació para ordenadores en paralelo. Vale para cualquier proceso. Busca dónde se va el tiempo antes de buscar la tecnología. En este caso ayudaría más acortar la espera de la firma, y no cuesta nada.']},
 {t:'Madurez y moda',p:[
 'La NASA usa una escala de nueve niveles de madurez, los **TRL**. El 1 es un principio observado. En torno al 4 funciona en laboratorio. En el 6 o el 7 se demuestra un prototipo en un entorno parecido o igual al real. El 9 es un sistema que ya ha cumplido su misión. Preguntar «¿en qué nivel está y quién lo dice?» ordena una reunión entera.',
-'El **ciclo de sobreexpectación** de Gartner dibuja un pico de entusiasmo, un valle de decepción y una subida. Es una imagen cómoda y se le critica la falta de base. Un análisis de The Economist de 2024 encontró que solo alrededor de una de cada cinco tecnologías recorre el camino completo. Que algo esté en el valle no significa que vaya a salir de él.']},
+'El **ciclo de sobreexpectación** de Gartner dibuja un pico de entusiasmo, un valle de decepción y una subida. Es una imagen cómoda y se le critica la falta de base. Un análisis de The Economist de 2024, citado en Wikipedia, encontró que solo alrededor de una de cada cinco tecnologías recorre el camino completo. Que algo esté en el valle no significa que vaya a salir de él.']},
 {t:'Una prueba que pueda fallar',p:[
 {pasos:[['Escribe el problema sin nombrar la tecnología','«Los clientes esperan tres días la respuesta.»'],['Mide cómo está hoy','Sin ese dato no habrá comparación.'],['Fija antes el éxito y el abandono','«Seguimos si baja a un día sin más errores. Si no, paramos el 30 de abril.»'],['Prueba en pequeño','Con casos reales, incluidos los difíciles.'],['Decide y escríbelo','También cuando la respuesta es no.']]},
 'Añade las preguntas que no salen en la presentación: a quién perjudica si falla, quién queda fuera, qué datos entrega tu organización, qué ocurre si el proveedor sube el precio o cierra, y cómo se vuelve atrás.',

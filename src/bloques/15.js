@@ -89,9 +89,9 @@ errores:[
 ['Deducir las reglas de los datos actuales','Que hasta hoy nadie tenga dos teléfonos no significa que esté prohibido. Confirma la cardinalidad con quien conoce el caso.']],
 test:[
 ['¿Cómo se representa en tablas una relación N:M?',['Con una tabla intermedia que lleva las dos claves','Con una columna en cualquiera de las dos tablas','Con una lista separada por comas'],0,'Cada pareja ocupa una fila de la tabla intermedia, donde también van los atributos de la relación.'],
-['¿Dónde se guarda la nota de un alumno en una asignatura?',['En alumno','En asignatura','En la matrícula que une a los dos'],2,'La nota depende de la pareja. Un alumno tiene muchas notas y una asignatura también.'],
+['¿Dónde se guarda la nota de un alumno en una asignatura?',['En el alumno, porque la nota es suya','En la asignatura, con las demás notas','En la matrícula que une a los dos'],2,'La nota depende de la pareja. Un alumno tiene muchas notas y una asignatura también.'],
 ['En una relación 1:N entre autor y artículo, ¿qué tabla lleva la clave ajena?',['autor','artículo','Una tabla nueva obligatoria'],1,'Cada artículo tiene un solo autor, así que le cabe en una columna.'],
-['¿Qué caracteriza a una entidad débil?',['Que tiene pocos atributos','Que su identificador necesita el de otra entidad','Que se borra a menudo'],1,'El número de habitación 12 solo identifica algo si se sabe de qué hotel es.'],
+['¿Qué caracteriza a una entidad débil?',['Que solo se relaciona con una entidad como mucho','Que su identificador necesita el de otra entidad','Que puede tener atributos sin valor'],1,'El número de habitación 12 solo identifica algo si se sabe de qué hotel es.'],
 ['Una participación 0..1 en el lado del club indica que…',['un corredor puede no tener club','un club puede no tener nombre','todo corredor tiene exactamente un club'],0,'El mínimo 0 hace opcional la relación. Con 1..1 sería obligatoria.']],
 fuentes:[['Adrienne Watt · Database Design, capítulo 8, The Entity Relationship Data Model (inglés)','https://opentextbc.ca/dbdesign01/chapter/chapter-8-entity-relationship-model/'],['Rensselaer Polytechnic Institute · Entity-Relationship Models (inglés)','https://www.cs.rpi.edu/~sibel/csci4380/fall2022/course_notes/er.html'],['Modelo entidad-relación · Wikipedia','https://es.wikipedia.org/wiki/Modelo_entidad-relaci%C3%B3n']]
 })
@@ -190,11 +190,11 @@ errores:[
 ['Usar valores inventados en lugar de NULL','Una fecha 01/01/1900 para «no se sabe» acaba entrando en medias y filtros. El nulo expresa la ausencia y el gestor sabe tratarlo.'],
 ['Poner CASCADE en todas partes','Es adecuado cuando el hijo no tiene sentido sin el padre. En datos contables o históricos conviene impedir el borrado.']],
 test:[
-['¿Qué distingue a una clave candidata de una superclave?',['No le sobra ninguna columna','Es siempre numérica','Puede repetirse'],0,'Toda clave candidata es superclave. Además es mínima.'],
+['¿Qué distingue a una clave candidata de una superclave?',['No le sobra ninguna columna','Está formada por una sola columna','Puede repetirse en varias filas'],0,'Toda clave candidata es superclave. Además es mínima.'],
 ['¿Qué hace `CHECK (precio > 0)` con un precio nulo?',['Lo rechaza','Lo acepta','Lo cambia por 0'],1,'La condición resulta desconocida y solo se rechaza lo que es falso.'],
 ['¿Qué efecto tiene por defecto borrar una fila a la que apuntan otras?',['Se borran todas','El gestor lo impide','Las referencias pasan a valer 0'],1,'El comportamiento por defecto es `NO ACTION`, que produce un error si quedan referencias.'],
 ['¿Para qué sirve `UNIQUE (carrera_id, dorsal)`?',['Para que cada dorsal sea único dentro de su carrera','Para que cada dorsal exista una vez en toda la tabla','Para ordenar por dorsal'],0,'La unicidad se aplica a la pareja, no a cada columna por separado.'],
-['¿Por qué el correo suele ser mala clave primaria?',['Porque es texto','Porque puede cambiar y habría que actualizar todas las referencias','Porque no admite UNIQUE'],1,'La clave se copia en otras tablas. Un valor estable evita propagar cambios.']],
+['¿Por qué el correo suele ser mala clave primaria?',['Porque una clave primaria tiene que ser un número para poder indexarse','Porque puede cambiar y habría que actualizar todas las referencias','Porque dos personas no pueden tener el mismo'],1,'La clave se copia en otras tablas. Un valor estable evita propagar cambios.']],
 fuentes:[['PostgreSQL · Constraints (inglés)','https://www.postgresql.org/docs/current/ddl-constraints.html'],['Adrienne Watt · Integrity Rules and Constraints (inglés)','https://opentextbc.ca/dbdesign01/chapter/chapter-9-integrity-rules-and-constraints/'],['Clave primaria · Wikipedia','https://es.wikipedia.org/wiki/Clave_primaria']]
 })
 ampliar('15.03',{
@@ -296,11 +296,11 @@ errores:[
 ['Quitar un histórico por parecer repetido','El precio cobrado o la dirección de envío de un pedido son hechos del pasado. No deben cambiar cuando cambie el dato actual.'],
 ['Desnormalizar por intuición','Antes mide. Un índice adecuado resuelve muchas consultas lentas sin crear copias que haya que mantener al día.']],
 test:[
-['¿Qué significa X → Y?',['Dos filas con el mismo X tienen el mismo Y','X e Y se ordenan igual','Cada Y tiene un solo X'],0,'La dependencia no dice nada del sentido contrario.'],
+['¿Qué significa X → Y?',['Dos filas con el mismo X tienen el mismo Y','Cada valor de Y aparece con un solo valor de X','Las filas se ordenan por X y después por Y'],0,'La dependencia no dice nada del sentido contrario.'],
 ['Clave (pedido, producto) y columna `nombre_producto`. ¿Qué forma normal se incumple?',['La primera','La segunda','Ninguna'],1,'El nombre depende solo de producto, que es una parte de la clave.'],
 ['Clave `empleado`, con departamento y ciudad del departamento. ¿Qué se incumple?',['La primera','La segunda','La tercera'],2,'La ciudad depende del departamento, que no es clave. La clave tiene una sola columna, así que la segunda forma se cumple.'],
-['¿Cuándo es sin pérdida un corte en dos tablas?',['Cuando las columnas comunes son clave de una de ellas','Cuando las dos tienen las mismas filas','Siempre'],0,'Así cada fila de una parte encuentra una sola pareja en la otra y la unión no inventa nada.'],
-['¿Por qué se guarda el precio en la línea de pedido?',['Porque unir tablas está prohibido','Porque es el precio que se cobró, que no debe variar después','Por error de diseño'],1,'Es un hecho distinto del precio actual del producto.']],
+['¿Cuándo es sin pérdida un corte en dos tablas?',['Cuando las columnas comunes son clave de una de ellas','Cuando las dos tablas quedan con el mismo número de filas','Cuando no comparten ninguna columna'],0,'Así cada fila de una parte encuentra una sola pareja en la otra y la unión no inventa nada.'],
+['¿Por qué se guarda el precio en la línea de pedido?',['Porque así la tabla de pedidos cumple la tercera forma normal','Porque es el precio que se cobró, que no debe variar después','Porque unir la tabla de productos daría filas repetidas'],1,'Es un hecho distinto del precio actual del producto.']],
 fuentes:[['Adrienne Watt · Functional Dependencies (inglés)','https://opentextbc.ca/dbdesign01/chapter/chapter-11-functional-dependencies/'],['Adrienne Watt · Normalization (inglés)','https://opentextbc.ca/dbdesign01/chapter/chapter-12-normalization/'],['Normalización de bases de datos · Wikipedia','https://es.wikipedia.org/wiki/Normalizaci%C3%B3n_de_bases_de_datos']]
 })
 ampliar('15.04',{
@@ -404,7 +404,7 @@ test:[
 ['¿Por qué falla `SELECT precio * 2 AS doble FROM p WHERE doble > 10`?',['Porque el alias se crea después de evaluar WHERE','Porque falta ORDER BY','Porque los alias no se pueden usar nunca'],0,'Hay que repetir la expresión en el `WHERE` o usar una subconsulta.'],
 ['¿Qué devuelve `WHERE nota = NULL`?',['Las filas sin nota','Ninguna fila','Un error'],1,'La comparación da desconocido en todos los casos.'],
 ['Hay empates en la columna de orden y usas `LIMIT 10`. ¿Qué ocurre?',['Siempre salen las mismas diez filas','Las filas empatadas del corte pueden variar','El gestor devuelve más de diez'],1,'Se arregla añadiendo al orden una columna única como desempate.'],
-['¿Cómo evitan los parámetros la inyección SQL?',['Borran las comillas del texto','Envían el valor separado de la estructura de la consulta','Cifran la consulta'],1,'El valor se trata como dato, contenga lo que contenga.'],
+['¿Cómo evitan los parámetros la inyección SQL?',['Borran las comillas y los puntos y coma del texto','Envían el valor separado de la estructura de la consulta','Cifran el valor antes de enviarlo al servidor'],1,'El valor se trata como dato, contenga lo que contenga.'],
 ['¿Qué condición selecciona a quien no terminó, si `minutos` es nulo en ese caso?',['`minutos IS NULL`','`NOT (minutos > 0)`','`minutos = 0`'],0,'La segunda da desconocido para los nulos y la fila se descarta.']],
 fuentes:[['PostgreSQL · SELECT, con el orden de procesamiento (inglés)','https://www.postgresql.org/docs/current/sql-select.html'],['PostgreSQL · Table Expressions (inglés)','https://www.postgresql.org/docs/current/queries-table-expressions.html'],['SQLite · SELECT, con diagramas de sintaxis (inglés)','https://www.sqlite.org/lang_select.html']]
 })
@@ -506,7 +506,7 @@ test:[
 ['Una clave aparece 3 veces en una tabla y 4 en la otra. ¿Cuántas filas aporta a la unión?',['7','4','12'],2,'Cada aparición se empareja con todas las de la otra tabla: 3 × 4.'],
 ['¿Dónde va la condición «grupos con más de 5 ventas»?',['En HAVING','En WHERE','En ON'],0,'El recuento solo existe después de agrupar.'],
 ['¿Qué cuenta `COUNT(telefono)`?',['Todas las filas','Los teléfonos distintos','Las filas con teléfono no nulo'],2,'Para los distintos se escribe `COUNT(DISTINCT telefono)`.'],
-['¿Cómo se corrige una suma inflada por unir líneas y pagos?',['Con `SUM(DISTINCT importe)`','Agregando cada tabla por pedido antes de unir','Con `LIMIT`'],1,'Así cada parte aporta una sola fila por pedido y no hay nada que multiplicar.']],
+['¿Cómo se corrige una suma inflada por unir líneas y pagos?',['Sumando con `SUM(DISTINCT importe)`','Agregando cada tabla por pedido antes de unir','Cambiando el `JOIN` por un `LEFT JOIN`'],1,'Así cada parte aporta una sola fila por pedido y no hay nada que multiplicar.']],
 fuentes:[['PostgreSQL · Table Expressions, uniones y GROUP BY (inglés)','https://www.postgresql.org/docs/current/queries-table-expressions.html'],['PostgreSQL · Aggregate Functions (inglés)','https://www.postgresql.org/docs/16/functions-aggregate.html'],['JOIN · Wikipedia','https://es.wikipedia.org/wiki/Join']]
 })
 ampliar('15.06',{
@@ -613,7 +613,7 @@ test:[
 ['¿Qué hace una función de ventana con el número de filas?',['Lo conserva','Lo reduce a una por grupo','Lo duplica'],0,'El cálculo se añade como una columna junto a cada fila.'],
 ['Para una clasificación deportiva 1, 1, 3, ¿qué función usas?',['`ROW_NUMBER`','`DENSE_RANK`','`RANK`'],2,'`DENSE_RANK` daría 1, 1, 2 y `ROW_NUMBER`, 1, 2, 3.'],
 ['¿Qué devuelve `LAG(x)` en la primera fila de cada partición?',['0','Nulo','El último valor'],1,'No hay fila anterior. Se puede indicar otro valor como tercer argumento.'],
-['¿Qué divide las filas en grupos independientes?',['`ORDER BY`','`ROWS`','`PARTITION BY`'],2,'El cálculo empieza de nuevo en cada partición.'],
+['¿Qué divide las filas en grupos independientes?',['`ROWS BETWEEN`','`ORDER BY`','`PARTITION BY`'],2,'El cálculo empieza de nuevo en cada partición.'],
 ['Dos filas empatan en la fecha y usas el acumulado por defecto. ¿Qué ocurre?',['Las dos muestran el mismo acumulado','Una de las dos se descarta','Se produce un error'],0,'El marco `RANGE` incluye las filas empatadas con la actual.']],
 fuentes:[['PostgreSQL · Window Functions, tutorial (inglés)','https://www.postgresql.org/docs/current/tutorial-window.html'],['PostgreSQL · Value Expressions, sintaxis y marcos (inglés)','https://www.postgresql.org/docs/current/sql-expressions.html']]
 })
@@ -725,8 +725,8 @@ errores:[
 ['Reintentar solo la última instrucción','Tras un conflicto, lo leído ya no vale. Hay que repetir la transacción completa desde la primera lectura.'],
 ['Capturar el error y seguir','En PostgreSQL, tras un error la transacción queda inutilizable hasta el `ROLLBACK`. Las instrucciones siguientes también fallan.']],
 test:[
-['¿Qué garantiza la atomicidad?',['Que se aplican todas las operaciones o ninguna','Que las consultas son rápidas','Que nadie más puede leer'],0,'Es la A de ACID. No habla de otras transacciones.'],
-['Dos médicos se dan de baja a la vez y la guardia queda vacía. ¿Qué anomalía es?',['Lectura sucia','Sesgo de escritura','Interbloqueo'],1,'Cada uno modifica una fila distinta tras leer una condición común.'],
+['¿Qué garantiza la atomicidad?',['Que se aplican todas las operaciones o ninguna','Que ninguna otra transacción ve los cambios a medias','Que los cambios sobreviven a un corte de luz'],0,'Es la A de ACID. No habla de otras transacciones.'],
+['Dos médicos se dan de baja a la vez y la guardia queda vacía. ¿Qué anomalía es?',['Lectura no repetible','Sesgo de escritura','Lectura sucia'],1,'Cada uno modifica una fila distinta tras leer una condición común.'],
 ['¿Cuál es el nivel por defecto en PostgreSQL?',['Serializable','Repeatable read','Read committed'],2,'Cada instrucción ve lo confirmado hasta su comienzo.'],
 ['Recibes un error 40001. ¿Qué haces?',['Repetir la transacción entera','Repetir solo la última instrucción','Ignorarlo, porque ya se guardó'],0,'Ese código indica un conflicto de serialización. La transacción se ha cancelado y puede reintentarse.'],
 ['¿Qué opción evita la actualización perdida con una sola instrucción?',['`UPDATE … SET saldo = saldo - 30`','`SELECT saldo` y después `UPDATE … SET saldo = 70`','`SELECT saldo` dos veces seguidas'],0,'El gestor calcula sobre el valor actual con la fila bloqueada.']],
@@ -831,11 +831,11 @@ errores:[
 ['Aplicar una función a la columna indexada','`WHERE EXTRACT(year FROM fecha) = 2026` impide usar el índice de `fecha`. Escribe el intervalo: `fecha >= \'2026-01-01\' AND fecha < \'2027-01-01\'`.'],
 ['Leer el coste como si fueran milisegundos','Es una unidad interna para comparar planes. El tiempo real aparece en `actual time`.']],
 test:[
-['¿Por qué un árbol B necesita tan pocos niveles?',['Porque cada nodo tiene cientos de enlaces','Porque guarda pocas claves','Porque está comprimido'],0,'La altura es un logaritmo de base grande.'],
-['Índice `(pais, ciudad)`. ¿Qué consulta lo aprovecha mejor?',['`WHERE ciudad = \'Jaca\'`','`WHERE pais = \'ES\' AND ciudad = \'Jaca\'`','`ORDER BY ciudad`'],1,'Las dos igualdades siguen el orden del índice desde la izquierda.'],
+['¿Por qué un árbol B necesita tan pocos niveles?',['Porque cada nodo tiene cientos de enlaces','Porque cada nodo guarda una sola clave','Porque las claves se guardan comprimidas en disco'],0,'La altura es un logaritmo de base grande.'],
+['Índice `(pais, ciudad)`. ¿Qué consulta lo aprovecha mejor?',['`WHERE ciudad = \'Jaca\' ORDER BY pais, ciudad`','`WHERE pais = \'ES\' AND ciudad = \'Jaca\'`','`WHERE ciudad = \'Jaca\'`'],1,'Las dos igualdades siguen el orden del índice desde la izquierda.'],
 ['La consulta devuelve el 60 % de la tabla. ¿Qué plan es razonable?',['Recorrido secuencial','Buscar cada fila por el índice','Crear otro índice igual'],0,'Saltar millones de veces cuesta más que leer todo en orden.'],
 ['¿Qué riesgo tiene `EXPLAIN ANALYZE DELETE …`?',['Ninguno, solo estima','Que ejecuta el borrado','Que borra el índice'],1,'`ANALYZE` ejecuta la instrucción. Puedes envolverla en una transacción y hacer `ROLLBACK`.'],
-['El plan estima 10 filas y salen 200.000. ¿Qué pruebas primero?',['Renovar las estadísticas con `ANALYZE`','Comprar más memoria','Reescribir la aplicación'],0,'Una estimación tan mala lleva a elegir mal el método. Suele deberse a estadísticas antiguas o a columnas relacionadas entre sí.']],
+['El plan estima 10 filas y salen 200.000. ¿Qué pruebas primero?',['Renovar las estadísticas con `ANALYZE`','Crear un índice por cada columna de la consulta','Dar más memoria al servidor'],0,'Una estimación tan mala lleva a elegir mal el método. Suele deberse a estadísticas antiguas o a columnas relacionadas entre sí.']],
 fuentes:[['Markus Winand · Use The Index, Luke, el árbol B (inglés)','https://use-the-index-luke.com/sql/anatomy/the-tree'],['PostgreSQL · Using EXPLAIN (inglés)','https://www.postgresql.org/docs/current/using-explain.html'],['PostgreSQL · Multicolumn Indexes (inglés)','https://www.postgresql.org/docs/current/indexes-multicolumn.html']]
 })
 ampliar('15.09',{
@@ -935,11 +935,11 @@ errores:[
 ['Desactivar autovacuum porque consume','El trabajo se acumula y acaba siendo peor. Es preferible que limpie poco y a menudo.'],
 ['Confundir VACUUM con VACUUM FULL','El primero convive con las lecturas y escrituras. El segundo reescribe la tabla y la bloquea por completo mientras dura.']],
 test:[
-['¿Qué permite el archivo continuo de WAL junto a una copia base?',['Volver a un instante concreto','Consultar más rápido','Evitar los índices'],0,'Se restaura la copia y se rehacen los cambios hasta el momento elegido.'],
+['¿Qué permite el archivo continuo de WAL junto a una copia base?',['Volver a un instante concreto','Repartir las consultas entre varias máquinas','Recuperar solo una tabla'],0,'Se restaura la copia y se rehacen los cambios hasta el momento elegido.'],
 ['Alguien borra una tabla por error. ¿Qué ocurre en la réplica?',['Conserva la tabla','También la pierde','Se detiene y avisa'],1,'La réplica aplica los mismos cambios que el servidor principal.'],
-['¿Qué deja un `UPDATE` en PostgreSQL?',['Una versión antigua que habrá que limpiar','Nada, escribe encima','Una copia de la tabla'],0,'Permite que otras transacciones sigan viendo el valor anterior.'],
+['¿Qué deja un `UPDATE` en PostgreSQL?',['Una versión antigua que habrá que limpiar','Una copia de toda la tabla en el archivo WAL','Nada, porque escribe encima de la fila'],0,'Permite que otras transacciones sigan viendo el valor anterior.'],
 ['Aceptas perder como mucho 5 minutos de datos. ¿Qué has fijado?',['El RTO','El RPO','El umbral de autovacuum'],1,'El RTO mide cuánto dura la recuperación.'],
-['¿Con qué rol debe conectarse la aplicación?',['Con el superusuario','Con uno limitado a las operaciones que necesita','Con el de las migraciones'],1,'Si la aplicación tiene un fallo, el daño queda acotado.']],
+['¿Con qué rol debe conectarse la aplicación?',['Con el mismo que ejecuta las migraciones','Con uno limitado a las operaciones que necesita','Con el superusuario, para que nada falle'],1,'Si la aplicación tiene un fallo, el daño queda acotado.']],
 fuentes:[['PostgreSQL · Backup and Restore (inglés)','https://www.postgresql.org/docs/current/backup.html'],['PostgreSQL · Continuous Archiving and PITR (inglés)','https://www.postgresql.org/docs/current/continuous-archiving.html'],['PostgreSQL · Routine Vacuuming (inglés)','https://www.postgresql.org/docs/current/routine-vacuuming.html'],['PostgreSQL · Versioning Policy (inglés)','https://www.postgresql.org/support/versioning/']]
 })
 ampliar('15.10',{
@@ -1032,9 +1032,9 @@ errores:[
 ['Incrustar listas que crecen sin fin','El documento engorda, cada lectura lo trae entero y acaba topando con el límite de tamaño.'],
 ['Particionar por fecha','Concentra en una sola máquina todas las escrituras recientes.']],
 test:[
-['¿Por dónde empieza el diseño en estas bases de datos?',['Por las consultas que hay que atender','Por la tercera forma normal','Por el número de tablas'],0,'La organización física se elige para que cada consulta vaya a pocas máquinas.'],
+['¿Por dónde empieza el diseño en estas bases de datos?',['Por las consultas que hay que atender','Por las entidades y sus relaciones, hasta la tercera forma normal','Por el número de máquinas del clúster'],0,'La organización física se elige para que cada consulta vaya a pocas máquinas.'],
 ['¿Qué conviene incrustar en un pedido?',['Sus líneas','El historial completo del cliente','El catálogo de productos'],0,'Son pocas, solo pertenecen a ese pedido y se leen con él.'],
-['¿Qué problema da la fecha como clave de partición?',['Ocupa mucho','Todas las escrituras de hoy van a la misma máquina','No se puede ordenar'],1,'El resto de las máquinas queda sin trabajo.'],
+['¿Qué problema da la fecha como clave de partición?',['Dos registros del mismo día se sobrescriben','Todas las escrituras de hoy van a la misma máquina','Las fechas ocupan demasiado como clave'],1,'El resto de las máquinas queda sin trabajo.'],
 ['En un almacén clave-valor puro, ¿qué consulta es difícil?',['Obtener la sesión de un usuario por su clave','Buscar todas las sesiones con más de tres productos','Borrar una clave'],1,'El sistema no conoce el contenido del valor y tendría que recorrerlos todos.'],
 ['¿Cuándo compensa copiar un dato en muchos documentos?',['Cuando se lee mucho y cambia poco','Cuando cambia a cada momento','Siempre'],0,'Cada cambio obliga a escribir en todas las copias.']],
 fuentes:[['MongoDB · Data Modeling, buenas prácticas (inglés)','https://www.mongodb.com/docs/manual/data-modeling/best-practices/'],['AWS · Componentes básicos de DynamoDB (inglés)','https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html'],['NoSQL · Wikipedia','https://es.wikipedia.org/wiki/NoSQL']]

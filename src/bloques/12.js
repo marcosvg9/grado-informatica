@@ -96,7 +96,7 @@ test:[
 ['¿Qué describe el peor caso?',['El máximo de operaciones entre las entradas de tamaño n','La entrada más grande que admite el programa','Un error de ejecución'],0,'Se fija el tamaño n y se busca la entrada de ese tamaño que más trabajo da.'],
 ['¿Cuánta memoria auxiliar usa sumar una lista con un acumulador?',['Proporcional a n','Constante','Depende de los valores'],1,'Solo hace falta el acumulador y la posición actual. La lista es la entrada y no se cuenta como auxiliar.'],
 ['En Python, ¿qué puede costar `x in lista` en el peor caso?',['Una comparación','n comparaciones','n^{2} comparaciones'],1,'Una lista no está indexada por valor. Si x no está, hay que mirar todos los elementos.'],
-['¿Por qué `append` tiene coste amortizado constante?',['Porque nunca copia la lista','Porque las copias son poco frecuentes y su suma es proporcional a n','Porque Python usa varios núcleos'],1,'Algunas inserciones copian todo, pero la capacidad crece en proporción y el total de copias queda acotado por una constante por n.']],
+['¿Por qué `append` tiene coste amortizado constante?',['Porque Python reserva desde el principio toda la memoria que va a hacer falta','Porque las copias son poco frecuentes y su suma es proporcional a n','Porque nunca llega a copiar la lista'],1,'Algunas inserciones copian todo, pero la capacidad crece en proporción y el total de copias queda acotado por una constante por n.']],
 fuentes:[['Sedgewick y Wayne · Analysis of Algorithms (inglés)','https://algs4.cs.princeton.edu/14analysis'],['MIT 6.006 · Lección 1, Introduction (inglés)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/'],['Python · Coste de las operaciones con listas, diccionarios y conjuntos (inglés)','https://docs.python.org/es/3/builtins/time-complexity.html']]
 })
 
@@ -200,7 +200,7 @@ errores:[
 test:[
 ['¿Cuál es la cota más ajustada para 2n^{2} + 3n?',['O(n)','O(n^{3})','O(n^{2})'],2,'Para n ≥ 1, la expresión está entre 2n^{2} y 5n^{2}. La cota cúbica es cierta, pero menos precisa.'],
 ['Un programa recorre una lista entera y después hace una búsqueda binaria. ¿Qué orden tiene?',['Θ(n)','Θ(n log n)','Θ(log n)'],0,'Los costes se suman: n + log n. Manda el término lineal.'],
-['¿Qué afirma que un algoritmo sea Θ(n log n)?',['Que n log n es una cota superior e inferior de su crecimiento','Que hace exactamente n log n operaciones','Que solo funciona con potencias de dos'],0,'Θ permite constantes distintas por arriba y por abajo.'],
+['¿Qué afirma que un algoritmo sea Θ(n log n)?',['Que n log n es una cota superior e inferior de su crecimiento','Que hace exactamente n log n operaciones con cualquier entrada de tamaño n','Que n log n es solo una cota superior'],0,'Θ permite constantes distintas por arriba y por abajo.'],
 ['¿Por qué no se escribe la base del logaritmo en O(log n)?',['Porque siempre es la base diez','Porque cambiar de base multiplica por una constante','Porque los logaritmos no afectan al coste'],1,'log_{a} n = log_{b} n / log_{b} a, y ese divisor no depende de n.'],
 ['¿Qué orden tiene T(n) = 2T(n/2) + n?',['Θ(n)','Θ(n^{2})','Θ(n log n)'],2,'Cada nivel de la recursión suma n y hay del orden de log n niveles.']],
 fuentes:[['Notación O grande · Wikipedia','https://es.wikipedia.org/wiki/Cota_superior_asint%C3%B3tica'],['Sedgewick y Wayne · Analysis of Algorithms (inglés)','https://algs4.cs.princeton.edu/14analysis'],['Jeff Erickson · Recursion, capítulo de Algorithms (inglés, libre)','https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf']]
@@ -314,11 +314,11 @@ errores:[
 ['Dar por hecho que devuelve la primera aparición','La versión clásica para en cualquiera de las repetidas. Si importa cuál, usa la búsqueda de frontera.'],
 ['Ordenar para una sola búsqueda','Recorrer cuesta Θ(n) y ordenar comparando, Θ(n log n). Ordena si vas a consultar muchas veces.']],
 test:[
-['¿Qué permite descartar una mitad al mirar el valor central?',['Que la lista tenga longitud par','Que esté ordenada con la misma comparación','Que no haya repetidos'],1,'El orden asegura que los descartados tampoco pueden ser el objetivo. Los repetidos no molestan.'],
+['¿Qué permite descartar una mitad al mirar el valor central?',['Que la lista tenga una cantidad impar de elementos','Que esté ordenada con la misma comparación','Que no haya valores repetidos'],1,'El orden asegura que los descartados tampoco pueden ser el objetivo. Los repetidos no molestan.'],
 ['Si duplicas el tamaño de la lista, ¿cuántos elementos más se examinan en el peor caso?',['Uno','El doble','Diez'],0,'El logaritmo en base dos aumenta en uno al duplicar n.'],
 ['Con intervalo cerrado, `datos[m]` es menor que x. ¿Qué asignación es correcta?',['i = m','j = m − 1','i = m + 1'],2,'La posición m ya está descartada. Con i = m el bucle podría no terminar.'],
-['¿Por qué no se usa en listas enlazadas?',['Porque no se pueden ordenar','Porque llegar al centro exige recorrer nodos','Porque no admiten números'],1,'El ahorro depende de acceder a cualquier posición en tiempo constante.'],
-['¿Cuándo se puede buscar una respuesta numérica por bisección?',['Cuando la condición pasa una sola vez de no cumplirse a cumplirse','Cuando la respuesta es un número par','Siempre que haya un máximo'],0,'Hace falta una única frontera. Si la condición sube y baja, descartar una mitad puede eliminar la solución.']],
+['¿Por qué no se usa en listas enlazadas?',['Porque una lista enlazada no se puede ordenar','Porque llegar al centro exige recorrer nodos','Porque no se sabe cuántos nodos tiene'],1,'El ahorro depende de acceder a cualquier posición en tiempo constante.'],
+['¿Cuándo se puede buscar una respuesta numérica por bisección?',['Cuando la condición pasa una sola vez de no cumplirse a cumplirse','Cuando la respuesta es un número entero y no un decimal','Cuando la condición se cumple al menos en un punto'],0,'Hace falta una única frontera. Si la condición sube y baja, descartar una mitad puede eliminar la solución.']],
 fuentes:[['Python · Módulo bisect (inglés)','https://docs.python.org/3/library/bisect.html'],['Joshua Bloch · Nearly All Binary Searches and Mergesorts are Broken (inglés)','https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/'],['Búsqueda binaria · Wikipedia','https://es.wikipedia.org/wiki/B%C3%BAsqueda_binaria']]
 })
 
@@ -439,7 +439,7 @@ errores:[
 test:[
 ['¿Cuántas comparaciones hace selección con ocho elementos?',['28','7','64'],0,'La suma 7 + 6 + … + 1 vale 28.'],
 ['¿Qué método conviene para 10.000 datos en los que solo dos vecinos están cambiados?',['Selección','Inserción','Da igual'],1,'Hay una inversión, así que inserción hace un desplazamiento y unas 10.000 comparaciones. Selección haría casi cincuenta millones.'],
-['¿Qué garantiza una ordenación estable?',['Que tarda siempre lo mismo','Que los elementos con igual clave conservan su orden relativo','Que no usa memoria extra'],1,'Importa cuando ordenas registros que ya tenían un orden previo.'],
+['¿Qué garantiza una ordenación estable?',['Que tarda lo mismo aunque los datos lleguen desordenados','Que los elementos con igual clave conservan su orden relativo','Que no necesita memoria extra para ordenar'],1,'Importa cuando ordenas registros que ya tenían un orden previo.'],
 ['¿Cuántas inversiones elimina intercambiar dos vecinos desordenados?',['Una','Dos','Depende del resto de la lista'],0,'Cambia solo la relación entre esos dos. Con los demás siguen a la izquierda o a la derecha igual que antes.'],
 ['Tras la primera pasada completa de burbuja, ¿qué es seguro?',['El menor está al principio','La mitad está ordenada','El mayor está al final'],2,'El mayor gana todas las comparaciones y avanza hasta la última posición.']],
 fuentes:[['Sedgewick y Wayne · Elementary Sorts (inglés)','https://algs4.cs.princeton.edu/21elementary'],['Python · Técnicas de ordenación (inglés)','https://docs.python.org/3/howto/sorting.html'],['MIT 6.006 · Lección 3, Sorting (inglés)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec3/']]
@@ -569,10 +569,10 @@ errores:[
 ['Pensar que ordenar por conteo contradice el límite','El límite solo afecta a los métodos que comparan elementos entre sí.']],
 test:[
 ['Al fusionar [1, 9] y [4, 6], ¿qué valor sale en segundo lugar?',['4','6','9'],0,'Después del 1, las cabeceras son 9 y 4. Sale el 4.'],
-['¿Cuándo es cuadrática la ordenación rápida?',['Cuando la lista tiene longitud impar','Cuando los pivotes dejan casi todos los elementos en un lado','Cuando hay números negativos'],1,'La recursión baja de uno en uno y se suman n − 1, n − 2, y así sucesivamente.'],
-['¿Qué necesita la mezcla habitual sobre arrays que rápida puede evitar?',['Datos numéricos','Memoria auxiliar proporcional a n','Que no haya repetidos'],1,'La fusión escribe en un espacio aparte.'],
+['¿Cuándo es cuadrática la ordenación rápida?',['Cuando los pivotes dividen la lista en dos mitades muy parecidas','Cuando los pivotes dejan casi todos los elementos en un lado','Cuando la lista tiene longitud impar'],1,'La recursión baja de uno en uno y se suman n − 1, n − 2, y así sucesivamente.'],
+['¿Qué necesita la mezcla habitual sobre arrays que rápida puede evitar?',['Que los datos sean números y no textos','Memoria auxiliar proporcional a n','Que no haya valores repetidos'],1,'La fusión escribe en un espacio aparte.'],
 ['¿Cuántos niveles que fusionan hay al ordenar 1.024 elementos por mezcla?',['10','32','512'],0,'log_{2} 1.024 = 10. En cada nivel se colocan los 1.024 elementos.'],
-['¿Qué se consigue eligiendo el pivote al azar?',['Eliminar el peor caso','Que la ordenación sea estable','Que ninguna entrada fija provoque siempre malos repartos'],2,'El peor caso sigue siendo posible, pero depende del azar y resulta muy improbable en listas grandes.']],
+['¿Qué se consigue eligiendo el pivote al azar?',['Eliminar por completo la posibilidad del peor caso cuadrático','Que la ordenación sea estable con claves repetidas','Que ninguna entrada fija provoque siempre malos repartos'],2,'El peor caso sigue siendo posible, pero depende del azar y resulta muy improbable en listas grandes.']],
 fuentes:[['Sedgewick y Wayne · Mergesort (inglés)','https://algs4.cs.princeton.edu/22mergesort'],['Sedgewick y Wayne · Quicksort (inglés)','https://algs4.cs.princeton.edu/23quicksort'],['Python · Técnicas de ordenación (inglés)','https://docs.python.org/3/howto/sorting.html']]
 })
 
@@ -849,7 +849,7 @@ test:[
 ['¿Por qué Dijkstra necesita pesos no negativos?',['Porque el montículo no guarda negativos','Porque alargar un camino no debe poder abaratarlo','Porque los grafos dirigidos no los admiten'],1,'Al cerrar un vértice se supone que cualquier rodeo suma cero o más.'],
 ['¿Cuándo es definitiva la distancia de un vértice en Dijkstra?',['Al descubrirlo','Cuando se relaja por segunda vez','Al sacarlo como el menor de los pendientes'],2,'Antes de eso puede aparecer un camino mejor.'],
 ['El coste es tiempo y la velocidad máxima, 120 km/h. ¿Qué heurística es admisible?',['Distancia en línea recta dividida entre 120','Distancia en línea recta multiplicada por 120','Distancia dividida entre la velocidad media'],0,'Es el menor tiempo imaginable. Con la velocidad media se podría estimar por encima en tramos rápidos.'],
-['¿Qué detecta una vuelta extra de Bellman-Ford en la que algo mejora?',['Un vértice aislado','Un ciclo de coste negativo','Una arista repetida'],1,'Sin esos ciclos, V − 1 vueltas bastan para fijar todas las distancias.']],
+['¿Qué detecta una vuelta extra de Bellman-Ford en la que algo mejora?',['Una arista de peso negativo','Un ciclo de coste negativo','Un vértice sin aristas de entrada'],1,'Sin esos ciclos, V − 1 vueltas bastan para fijar todas las distancias.']],
 fuentes:[['Red Blob Games · Introduction to the A* Algorithm (inglés, interactivo)','https://www.redblobgames.com/pathfinding/a-star/introduction.html'],['Sedgewick y Wayne · Shortest Paths (inglés)','https://algs4.cs.princeton.edu/44sp'],['MIT 6.006 · Lección 13, Dijkstra (inglés)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec13/'],['Python · Módulo heapq (inglés)','https://docs.python.org/3/library/heapq.html']]
 })
 
@@ -947,9 +947,9 @@ errores:[
 test:[
 ['¿Qué demuestra que con monedas 1, 3 y 4 el método voraz use tres para dar 6?',['Que no garantiza el mínimo en general','Que no se puede dar 6 con dos monedas','Que el problema no tiene solución'],0,'3 + 3 usa dos monedas. Un contraejemplo descarta la garantía general.'],
 ['¿Qué criterio maximiza el número de actividades compatibles?',['La que dura menos','La que termina antes','La que empieza antes'],1,'Deja libre el resto del tiempo lo antes posible, y el intercambio demuestra que nunca perjudica.'],
-['¿Qué se hace en un argumento de intercambio?',['Probar el algoritmo con dos entradas','Cambiar una pieza de un óptimo por la elección voraz sin empeorarlo','Ordenar los candidatos de dos formas'],1,'Así se ve que alguna solución óptima coincide con la elección del algoritmo.'],
+['¿Qué se hace en un argumento de intercambio?',['Probar el algoritmo con dos entradas y ver que las dos salen bien','Cambiar una pieza de un óptimo por la elección voraz sin empeorarlo','Ordenar los candidatos de dos formas y elegir la mejor'],1,'Así se ve que alguna solución óptima coincide con la elección del algoritmo.'],
 ['¿Cuál es el coste habitual de un voraz que ordena y recorre una vez?',['Θ(n log n)','Θ(2^{n})','Θ(log n)'],0,'Domina la ordenación por comparaciones. El recorrido añade n.'],
-['¿Qué cambia si los objetos de la mochila no se pueden partir?',['Nada, se usa el mismo criterio','Deja de haber solución óptima','El criterio de valor por kilo puede fallar'],2,'Puede quedar un hueco sin aprovechar que otra combinación habría llenado.']],
+['¿Qué cambia si los objetos de la mochila no se pueden partir?',['Nada, se sigue eligiendo por valor por kilo','Deja de haber una solución óptima','El criterio de valor por kilo puede fallar'],2,'Puede quedar un hueco sin aprovechar que otra combinación habría llenado.']],
 fuentes:[['Jeff Erickson · Greedy Algorithms, capítulo de Algorithms (inglés, libre)','https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf'],['Algoritmo voraz · Wikipedia','https://es.wikipedia.org/wiki/Algoritmo_voraz'],['Codificación Huffman · Wikipedia','https://es.wikipedia.org/wiki/Codificaci%C3%B3n_Huffman']]
 })
 
@@ -1065,8 +1065,8 @@ test:[
 ['¿Qué hace útil guardar resultados?',['Que los subproblemas se repitan','Que la función sea recursiva','Que los datos estén ordenados'],0,'Si cada subproblema aparece una vez, guardarlo no ahorra nada.'],
 ['¿Cuánto vale el caso base coste[0] en el cambio de monedas?',['1','0','Infinito'],1,'Para formar cero no se usa ninguna moneda.'],
 ['¿Cuál es el coste de llenar la tabla de monedas para un importe X con k tipos?',['Θ(X + k)','Θ(k^{X})','Θ(X · k)'],2,'Hay X importes y en cada uno se prueban k monedas.'],
-['¿En qué se diferencia de un algoritmo voraz?',['En que compara varias decisiones antes de elegir','En que no necesita casos base','En que siempre usa menos memoria'],0,'El voraz se compromete con una elección. Aquí se consultan los resultados de todas las posibles.'],
-['¿Por qué Θ(n · W) no es polinómico en el tamaño de la entrada de la mochila?',['Porque n puede ser cero','Porque escribir W ocupa pocos dígitos aunque su valor sea enorme','Porque la tabla usa números decimales'],1,'Un dígito más en W multiplica por diez el trabajo.']],
+['¿En qué se diferencia de un algoritmo voraz?',['En que compara varias decisiones antes de elegir','En que elige lo mejor en cada paso sin volver a mirarlo','En que siempre usa menos memoria'],0,'El voraz se compromete con una elección. Aquí se consultan los resultados de todas las posibles.'],
+['¿Por qué Θ(n · W) no es polinómico en el tamaño de la entrada de la mochila?',['Porque la tabla crece como 2^{n} cuando hay muchos objetos distintos','Porque escribir W ocupa pocos dígitos aunque su valor sea enorme','Porque n puede ser mucho mayor que W en la práctica'],1,'Un dígito más en W multiplica por diez el trabajo.']],
 fuentes:[['MIT 6.006 · Lección 15, Dynamic Programming (inglés)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec15/'],['Jeff Erickson · Dynamic Programming, capítulo de Algorithms (inglés, libre)','https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf'],['Python · functools.cache (inglés)','https://docs.python.org/3/library/functools.html#functools.cache']]
 })
 
@@ -1171,7 +1171,7 @@ test:[
 ['¿Qué impediría cortar siempre que se supere la suma objetivo?',['Que haya números negativos pendientes','Que haya números repetidos','Que los datos no estén ordenados'],0,'Un negativo puede reducir la suma y recuperar una rama que parecía perdida.'],
 ['¿Qué recorrido del árbol de decisiones hace la vuelta atrás?',['Por niveles','En profundidad','Al azar'],1,'Completa una rama antes de probar la siguiente y solo guarda el camino actual.'],
 ['¿Qué debe cumplir una poda?',['Eliminar al menos la mitad de las ramas','No descartar ninguna solución posible','Ejecutarse solo en las hojas'],1,'Si corta de menos se pierde tiempo. Si corta de más se pierden soluciones.'],
-['¿Por qué se copia la solución antes de guardarla?',['Para ordenarla','Para ahorrar memoria','Porque la lista parcial se sigue modificando'],2,'Al deshacer decisiones se cambiaría también lo guardado.'],
+['¿Por qué se copia la solución antes de guardarla?',['Porque Python no permite guardar listas dentro de otra','Para que quede ordenada al guardarla','Porque la lista parcial se sigue modificando'],2,'Al deshacer decisiones se cambiaría también lo guardado.'],
 ['Al buscar el máximo, ¿cuándo se abandona una rama?',['Cuando su cota no supera la mejor solución conocida','Cuando su primera decisión vale poco','Cuando ya se ha encontrado una solución'],0,'La cota dice lo máximo que se podría conseguir ahí. Si no mejora lo que hay, no merece la pena seguir.']],
 fuentes:[['Jeff Erickson · Backtracking, capítulo de Algorithms (inglés, libre)','https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf'],['Vuelta atrás · Wikipedia','https://es.wikipedia.org/wiki/Vuelta_atr%C3%A1s'],['Problema de las ocho reinas · Wikipedia','https://es.wikipedia.org/wiki/Problema_de_las_ocho_reinas']]
 })

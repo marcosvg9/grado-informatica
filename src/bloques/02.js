@@ -300,10 +300,10 @@ errores:[
 ['Calcular la inversa para resolver un sistema','Se puede, pero cuesta más y pierde más precisión que la eliminación de [[02.04]].']],
 test:[
 ['¿Se puede multiplicar una matriz de 3 × 4 por otra de 3 × 4?',['Sí, y da 3 × 4','No','Sí, y da 4 × 4'],1,'Las 4 columnas de la primera no coinciden con las 3 filas de la segunda.'],
-['¿Qué hace la matriz identidad?',['Deja igual lo que multiplica','Pone todo a cero','Cambia filas por columnas'],0,'Hace el papel del 1 en la multiplicación.'],
+['¿Qué hace la matriz identidad?',['Deja igual lo que multiplica','Pone a cero lo que está fuera de la diagonal','Cambia filas por columnas'],0,'Hace el papel del 1 en la multiplicación.'],
 ['¿Cuántas multiplicaciones hace el producto directo de dos matrices de 10 × 10?',['100','200','1.000'],2,'Son 100 celdas y cada una necesita 10 multiplicaciones.'],
 ['En ABx, ¿qué matriz actúa primero sobre x?',['A','B','Da igual'],1,'B es la que está pegada al vector. A recibe el resultado.'],
-['¿Cuándo conviene guardar una matriz como dispersa?',['Cuando casi todas las celdas son cero','Cuando es cuadrada','Cuando tiene inversa'],0,'Se ahorra la memoria y el trabajo de los ceros. Si hay pocos ceros, guardar las posiciones sale más caro.']],
+['¿Cuándo conviene guardar una matriz como dispersa?',['Cuando casi todas las celdas son cero','Cuando tiene tantas filas como columnas','Cuando se puede calcular su inversa'],0,'Se ahorra la memoria y el trabajo de los ceros. Si hay pocos ceros, guardar las posiciones sale más caro.']],
 fuentes:[['Interactive Linear Algebra · Matrix Multiplication (inglés)','https://textbooks.math.gatech.edu/ila/matrix-multiplication.html'],['Wikipedia · Multiplicación de matrices','https://es.wikipedia.org/wiki/Multiplicaci%C3%B3n_de_matrices']]
 })
 
@@ -504,7 +504,7 @@ test:[
 ['¿Qué transformación no es lineal?',['Girar 45°','Sumar 2 a cada coordenada','Multiplicar todo por 3'],1,'Mueve el origen a (2, 2).'],
 ['Una matriz tiene columnas (0, 1) y (1, 0). ¿Qué hace con (7, 2)?',['Lo deja en (7, 2)','Lo lleva a (2, 7)','Lo lleva a (−2, 7)'],1,'7 · (0, 1) + 2 · (1, 0) = (2, 7). Intercambia las coordenadas.'],
 ['Quieres girar con G y después estirar con E. ¿Qué producto usas sobre el vector v?',['GEv','EGv','(G + E)v'],1,'La primera que actúa es la que queda junto a v.'],
-['¿Qué indica un determinante igual a cero?',['Que la transformación no hace nada','Que se pierde al menos una dimensión','Que es un giro'],1,'El área se reduce a cero y no se puede invertir.'],
+['¿Qué indica un determinante igual a cero?',['Que la transformación deja todos los puntos en su sitio','Que se pierde al menos una dimensión','Que es un giro'],1,'El área se reduce a cero y no se puede invertir.'],
 ['A duplica las áreas y B las triplica. ¿Qué hace AB?',['Las multiplica por 6','Las multiplica por 5','Depende del orden'],0,'det(AB) = 2 · 3. El factor no depende del orden.']],
 fuentes:[['Interactive Linear Algebra · Matrix Transformations (inglés)','https://textbooks.math.gatech.edu/ila/matrix-transformations.html'],['Interactive Linear Algebra · Linear Transformations (inglés)','https://textbooks.math.gatech.edu/ila/linear-transformations.html'],['Wikipedia · Aplicación lineal','https://es.wikipedia.org/wiki/Aplicaci%C3%B3n_lineal']]
 })
@@ -688,7 +688,7 @@ errores:[
 ['Creer que derivada cero significa máximo','Puede ser un mínimo o ninguna de las dos cosas. Comprueba el signo a los dos lados.'],
 ['Tomar un h diminuto por precaución','Por debajo de cierto tamaño manda el redondeo. Para la centrada suele funcionar un h del orden de 10^{−5}, según la función y la escala.']],
 test:[
-['¿Qué indica f′(4) = −3?',['Que f(4) vale −3','Que cerca de 4 la función baja unas 3 unidades por cada unidad de x','Que f es negativa en 4'],1,'La derivada habla del ritmo de cambio, no del valor.'],
+['¿Qué indica f′(4) = −3?',['Que la función vale −3 en x = 4 y desde ahí empieza a crecer','Que cerca de 4 la función baja unas 3 unidades por cada unidad de x','Que la función toma valores negativos cerca de 4'],1,'La derivada habla del ritmo de cambio, no del valor.'],
 ['¿Cuál es la derivada de x^{5}?',['5x^{4}','x^{4}','5x^{5}'],0,'El exponente baja multiplicando y se resta uno.'],
 ['¿Dónde no es derivable |x|?',['En 0','En ningún punto','En los negativos'],0,'Las pendientes a los dos lados son −1 y 1. Hay un pico.'],
 ['La derivada cambia de negativa a positiva en x = 2. ¿Qué hay ahí?',['Un máximo','Un mínimo','Un punto sin tangente'],1,'La función bajaba y empieza a subir.'],
@@ -787,7 +787,7 @@ test:[
 ['Si f es el caudal en litros por minuto, ¿qué es su integral entre 0 y 10 minutos?',['El caudal final','Los litros que han pasado','La variación del caudal'],1,'Acumula ritmo por tiempo, y el resultado son litros.'],
 ['¿Cuál es una primitiva de 2x?',['x^{2}','2','2x^{2}'],0,'La derivada de x^{2} es 2x. También valen x^{2} + 5 y todas las demás constantes.'],
 ['Una función vale −4 en todo el intervalo de 0 a 3. ¿Cuánto vale su integral?',['12','−12','−4'],1,'El área queda bajo el eje y cuenta con signo negativo.'],
-['Duplicas los tramos en la regla del trapecio con una función suave. ¿Qué pasa con el error?',['Se reduce a la mitad','Se reduce a la cuarta parte más o menos','No cambia'],1,'El error es proporcional al cuadrado del tamaño del tramo.'],
+['Duplicas los tramos en la regla del trapecio con una función suave. ¿Qué pasa con el error?',['Se reduce a la mitad, como el tamaño del tramo','Se reduce a la cuarta parte más o menos','No cambia si la función es suave'],1,'El error es proporcional al cuadrado del tamaño del tramo.'],
 ['¿Qué dice el teorema fundamental del cálculo?',['Que integrar y derivar son operaciones inversas','Que toda función tiene máximo','Que las áreas son siempre positivas'],0,'Gracias a eso, un área se calcula restando dos valores de una primitiva.']],
 fuentes:[['OpenStax · Cálculo volumen 1, integración: conceptos clave','https://openstax.org/books/c%C3%A1lculo-volumen-1/pages/5-conceptos-clave'],['OpenStax · Calculus Volume 1, The Definite Integral (inglés)','https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral'],['Wikipedia · Regla del trapecio','https://es.wikipedia.org/wiki/Regla_del_trapecio']]
 })
@@ -891,7 +891,7 @@ errores:[
 ['Tomar un gradiente casi nulo por un éxito','Puede ser una meseta o un punto de silla. Prueba desde varios puntos de partida.'],
 ['No escalar las variables','Si una va de 0 a 1 y otra de 0 a un millón, el paso que sirve para una es malo para la otra.']],
 test:[
-['¿Hacia dónde apunta el gradiente?',['Hacia donde la función crece más rápido','Hacia el mínimo','Hacia el origen'],0,'Para bajar se avanza en sentido contrario.'],
+['¿Hacia dónde apunta el gradiente?',['Hacia donde la función crece más rápido','Hacia el mínimo más cercano de la función','Hacia el origen de coordenadas'],0,'Para bajar se avanza en sentido contrario.'],
 ['El error aumenta en cada paso y acaba en cifras enormes. ¿Qué pruebas primero?',['Aumentar la tasa','Reducir la tasa','Dar más pasos'],1,'Es el síntoma de un paso demasiado grande, que salta por encima del valle.'],
 ['¿Cuál es el gradiente de f(x, y) = 5x + 2y?',['(5, 2)','(5x, 2y)','7'],0,'Las parciales son constantes. Un plano tiene la misma inclinación en todas partes.'],
 ['¿Cuándo es seguro que un mínimo local es el global?',['Cuando la tasa es pequeña','Cuando la función es convexa','Cuando hay pocas variables'],1,'Una función con forma de cuenco no tiene valles secundarios.'],
@@ -984,9 +984,9 @@ errores:[
 ['Usar una tolerancia fija para todo','0,001 es enorme si comparas tamaños de átomos y ridículo si comparas distancias entre planetas. Usa una relativa.'],
 ['Creer que más cifras lo arreglan todo','Retrasan el problema. Una cancelación fuerte o un problema mal condicionado también pueden agotar 34 cifras.']],
 test:[
-['¿Por qué 0,1 no es exacto en coma flotante binaria?',['Porque es demasiado pequeño','Porque su desarrollo en binario no termina','Porque Python lo redondea al imprimir'],1,'Igual que 1/3 en decimal, hay que cortarlo en algún punto.'],
+['¿Por qué 0,1 no es exacto en coma flotante binaria?',['Porque es menor que el número más pequeño que se puede guardar','Porque su desarrollo en binario no termina','Porque Python lo redondea al imprimir'],1,'Igual que 1/3 en decimal, hay que cortarlo en algún punto.'],
 ['¿Qué operación es más arriesgada para la precisión?',['Multiplicar dos números grandes','Dividir entre 2','Restar dos números casi iguales'],2,'Las cifras correctas se anulan y quedan las dudosas.'],
-['¿Cómo compararías dos resultados decimales?',['Con `a == b`','Comprobando que la diferencia es menor que una tolerancia','Convirtiéndolos en texto'],1,'La tolerancia debe tener en cuenta el tamaño de los números.'],
+['¿Cómo compararías dos resultados decimales?',['Con `a == b`, porque las dos cuentas son equivalentes','Comprobando que la diferencia es menor que una tolerancia','Convirtiéndolos en texto y comparando las cifras'],1,'La tolerancia debe tener en cuenta el tamaño de los números.'],
 ['¿Cuánto da (10^{16} + 1) − 10^{16} con 64 bits?',['1','0','2'],1,'Entre 10^{16} y el siguiente número representable hay 2, y el resultado se redondea a 10^{16}.'],
 ['¿Cómo guardarías el precio 19,99 en una tienda?',['1999 céntimos en un entero','19.99 en coma flotante','20, redondeado'],0,'Los enteros se suman sin error. También valdría un tipo decimal.']],
 fuentes:[['Python · Aritmética de coma flotante, problemas y limitaciones','https://docs.python.org/es/3.11/tutorial/floatingpoint.html'],['Wikipedia · IEEE 754','https://es.wikipedia.org/wiki/IEEE_754'],['Python · Módulo decimal (inglés)','https://docs.python.org/3/library/decimal.html']]

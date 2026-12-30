@@ -18,7 +18,7 @@ dato('vuelo',{
   pasos:[
     {t:'Las fuerzas del aire',fichas:['30.01','02.01'],
       p:['El aire empuja más cuanto más denso es y más rápido vas. Escribe estas funciones con las fórmulas dadas. Los ángulos de ataque van en grados.',
-        {codigo:'densidad(h)  = 1,225 · (1 - 0,0000225577 · h)^{4,2559}\ncl(alfa)     = 0,3 + 0,085 · alfa                si alfa ≤ 15\n             = máximo(0,6, 1,575 - 0,1·(alfa-15)) si alfa > 15\ncd(alfa)     = 0,03 + 0,055 · cl²\npresión      = densidad · v² / 2\nsustentación = presión · 16 · cl      resistencia = presión · 16 · cd'.replace('^{4,2559}','^4,2559')},
+        {codigo:'densidad(h)  = 1,225 · (1 - 0,0000225577 · h)^4,2559\ncl(alfa)     = 0,3 + 0,085 · alfa                si alfa ≤ 15\n             = máximo(0,6, 1,575 - 0,1·(alfa-15)) si alfa > 15\ncd(alfa)     = 0,03 + 0,055 · cl²\npresión      = densidad · v² / 2\nsustentación = presión · 16 · cl      resistencia = presión · 16 · cd'},
         '`fuerzas(v, h, alfa)` devuelve `(sustentación, resistencia)`. `perdida(h)` devuelve la velocidad mínima a la que el ala puede sostener el peso, con el mayor `cl` posible, que es 1,575.'],
       plantilla:String.raw`import math
 

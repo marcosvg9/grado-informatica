@@ -219,7 +219,7 @@ def indice_de(*pares):
       comentario:'Buscar cuesta unas 17 comparaciones con 80.000 piezas. Insertar en una lista obliga a desplazar lo que viene detrás. Las bases de datos usan árboles B, que hacen lo mismo en bloques del tamaño que lee el disco. La idea está en [[11.08]].'},
     {t:'Entender una consulta',fichas:['14.03','15.04'],
       p:['Escribe `entender(texto)` para consultas con esta forma. Todo lo que va entre corchetes es opcional:',
-        {codigo:'SELECT columnas FROM tabla [WHERE condición [AND condición …]] [ORDER BY columna] [LIMIT n]'.replace(' …','')},
+        {codigo:'SELECT columnas FROM tabla [WHERE condición [AND condición]] [ORDER BY columna] [LIMIT n]'},
         'Una condición es `columna operador valor`, con los operadores `=`, `<`, `>`, `<=` y `>=`. El valor es un número entero o un texto entre comillas simples. Puede haber varios `AND`. Las palabras clave valen en mayúsculas o minúsculas.',
         'Devuelve un diccionario con `columnas` (lista), `tabla`, `donde` (lista de tuplas), `orden` (o `None`) y `limite` (o `None`). Si algo no encaja, lanza `ValueError`.'],
       plantilla:String.raw`import re

@@ -8,7 +8,7 @@ dato('servidor',{
   encargo:[
     'Un museo tiene una exposición con pantallas que muestran una web local, sin conexión a Internet. El equipo que la sirve es pequeño y el servidor que usaban se quedaba bloqueado cuando una tableta perdía el wifi a mitad de una petición.',
     'Te piden uno mínimo que solo sirva archivos y aguante eso. A cambio, quieren entender cada línea, porque lo mantendrán ellos.',
-    {codigo:'GET /salas/uno.html HTTP/1.1\nHost: museo.local\nConnection: keep-alive\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 5120\n\n<!doctype html>…'.replace('…','')},
+    {codigo:'GET /salas/uno.html HTTP/1.1\nHost: museo.local\nConnection: keep-alive\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 5120\n\n<!doctype html>'},
     {nota:'Es para aprender y para una red cerrada. En Internet usa uno mantenido por profesionales, como nginx o Caddy, que además se ocupan de HTTPS.'}
   ],
   decision:{
@@ -143,7 +143,7 @@ DOS = "POST /a HTTP/1.0\r\nContent-Length: 4\r\n\r\nholaGET /b HTTP/1.0\r\n\r\n"
       comentario:'El segundo caso entrega la petición letra a letra. Muchos servidores caseros funcionan en el ordenador de su autor, donde todo llega de golpe, y fallan con una red lenta. Los límites evitan que alguien llene la memoria enviando una cabecera infinita.'},
     {t:'No salir de la carpeta',fichas:['07.09','19.08'],
       p:['Una petición a `/../../etc/passwd` intenta leer archivos ajenos. Escribe `resolver(camino)`, que devuelve la ruta relativa del archivo o `None` si hay que rechazarla:',
-        {pasos:[['Quita la consulta','Todo lo que va desde `?`.'],['Descifra una vez','Los `%XX` se convierten en letras. Si no van seguidos de dos cifras hexadecimales, `None`.'],['Rechaza lo peligroso','Si aparece `\\\\`, `:` o un carácter de código menor que 32, `None`.'.replace('\\\\\\\\','\\\\')],['Recorre las partes','Ignora las vacías y los `.`. Un `..` quita la parte anterior. Si no hay ninguna que quitar, `None`. Un nombre que empieza por punto se rechaza.']]},
+        {pasos:[['Quita la consulta','Todo lo que va desde `?`.'],['Descifra una vez','Los `%XX` se convierten en letras. Si no van seguidos de dos cifras hexadecimales, `None`.'],['Rechaza lo peligroso','Si aparece `\\`, `:` o un carácter de código menor que 32, `None`.'],['Recorre las partes','Ignora las vacías y los `.`. Un `..` quita la parte anterior. Si no hay ninguna que quitar, `None`. Un nombre que empieza por punto se rechaza.']]},
         'Si el camino descifrado termina en `/`, añade `index.html`.'],
       plantilla:String.raw`def descifrar(texto):
     """Cambia los %XX. Trabaja con bytes para que las tildes funcionen."""
@@ -257,7 +257,7 @@ def con(version, conexion=None):
       comentario:'El largo es la única forma que tiene el navegador de saber dónde acaba el archivo si la conexión sigue abierta. Cuenta bytes, no letras: `año` ocupa 4. Si te quedas corto, la página se corta. Si te pasas, el navegador espera para siempre.'},
     {t:'No enviar lo que ya tienen',fichas:['18.04','08.08'],
       p:['Las tabletas piden una y otra vez las mismas imágenes, y el vídeo se pide a trozos. Escribe `decidir(peticion, largo, etiqueta)`. Devuelve `(código, desde, hasta)`, con `hasta` sin incluir:',
-        {lista:['Si `if-none-match` contiene la etiqueta, o es `*`, devuelve `(304, 0, 0)`. Puede traer varias separadas por comas, y alguna con `W/` delante.','Si hay `range` con la forma `bytes=a-b`, `bytes=a-` o `bytes=-n`, devuelve `(206, …)` con ese trozo. `b` está incluido y se recorta al final del archivo. `-n` son los últimos `n` bytes.'.replace('`(206, …)`','un 206'),'Si el trozo empieza fuera del archivo, o pide los últimos 0 bytes, `(416, 0, 0)`.','Si la forma no se entiende o pide varios trozos, ignora la cabecera y devuelve `(200, 0, largo)`.']}],
+        {lista:['Si `if-none-match` contiene la etiqueta, o es `*`, devuelve `(304, 0, 0)`. Puede traer varias separadas por comas, y alguna con `W/` delante.','Si hay `range` con la forma `bytes=a-b`, `bytes=a-` o `bytes=-n`, devuelve un 206 con ese trozo. `b` está incluido y se recorta al final del archivo. `-n` son los últimos `n` bytes.','Si el trozo empieza fuera del archivo, o pide los últimos 0 bytes, `(416, 0, 0)`.','Si la forma no se entiende o pide varios trozos, ignora la cabecera y devuelve `(200, 0, largo)`.']}],
       plantilla:String.raw`def decidir(peticion, largo, etiqueta):
     return None
 

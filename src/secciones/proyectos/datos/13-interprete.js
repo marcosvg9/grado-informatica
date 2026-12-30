@@ -19,7 +19,7 @@ dato('interprete',{
     {t:'De letras a piezas',fichas:['14.02','13.04'],
       p:['Escribe `piezas(texto)`. Devuelve una lista de tuplas `(tipo, valor, línea)`:',
         {lista:['`("num", 3.5, 1)` para los números, con decimales opcionales. Los enteros se guardan como `int`.','`("nombre", "total", 1)` para letras, cifras y guion bajo, sin empezar por cifra.','`("sea", "sea", 1)`: las palabras reservadas de `RESERVADAS` usan la propia palabra como tipo.','`("<=", "<=", 1)` para los símbolos. Los de dos caracteres tienen prioridad sobre los de uno.']},
-        'Los espacios se saltan y `#` ignora hasta el final de la línea. Termina siempre con `("fin", "", línea)`. Un carácter desconocido lanza `ErrorMini` con el texto `línea N: no entiendo '.replace('`línea N: no entiendo ','`línea N: no entiendo «@»`.')],
+        'Los espacios se saltan y `#` ignora hasta el final de la línea. Termina siempre con `("fin", "", línea)`. Un carácter desconocido lanza `ErrorMini` con el texto `línea N: no entiendo «@»`.'],
       plantilla:String.raw`RESERVADAS = {"sea", "si", "sino", "mientras", "fun", "devuelve", "muestra", "y", "o", "no"}
 SIMBOLOS = ["<=", ">=", "==", "!=", "+", "-", "*", "/", "%", "<", ">", "=", "(", ")", "{", "}", ",", ";"]
 LETRAS = "abcdefghijklmnñopqrstuvwxyzABCDEFGHIJKLMNÑOPQRSTUVWXYZ_áéíóúü"
@@ -714,7 +714,7 @@ verdadero"
 printf 'sea x = 4\\nx * 2\\nfun g() { devuelve 1 }\\ng + 1\\nsalir\\n' | python3 ejecuta.py > s 2> e; grep -q 8 s; grep -q 'no son números' e
 if printf 'muestra y;' > b.mini && python3 ejecuta.py b.mini 2> e; then exit 1; fi; grep -q 'esperaba' e`}
   ],
-  memoria:['Escribe el manual de Mini en dos páginas para alguien que nunca ha programado: un ejemplo por cada instrucción y una tabla con los cinco errores más probables y cómo arreglarlos. Al final, para quien lo mantenga, explica qué archivo y qué función tocarías para añadir la instrucción `repite 5 { … }`.'.replace('`repite 5 { … }`','`repite 5 { muestra 1 }`')],
+  memoria:['Escribe el manual de Mini en dos páginas para alguien que nunca ha programado: un ejemplo por cada instrucción y una tabla con los cinco errores más probables y cómo arreglarlos. Al final, para quien lo mantenga, explica qué archivo y qué función tocarías para añadir la instrucción `repite 5 { muestra 1 }`.'],
   rubrica:[['Los cinco pasos pasan todas las pruebas con mi código',3],['La terminal ejecuta un archivo mío de más de veinte líneas',2],['He añadido una instrucción nueva con sus pruebas',3],['El manual lo ha entendido alguien que no programa',1],['Sé explicar con el ejemplo del contador qué es una clausura',1]],
   seguir:['Guarda la línea en cada nodo del árbol y dala en los errores de ejecución.','Añade textos y listas. Decide qué ocurre al sumar un texto y un número.','Compila el árbol a instrucciones de pila y mide cuánto acelera. Sigue [[14.09]] y [[14.10]].','Comprueba los tipos antes de ejecutar, con las ideas de [[14.06]].']
 })

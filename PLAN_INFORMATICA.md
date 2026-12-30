@@ -430,16 +430,16 @@ Cada ruta reutiliza las fichas del plan y comparte el progreso con las demás. L
 |---|---|---|
 | Ingeniería Informática completa | 01 y 09 en paralelo, después el resto del plan | Plataforma distribuida de datos |
 | Programación desde cero | 01 → 09 → 10 → 11 → 12 | Gestor de gastos |
-| Desarrollo full stack | 09 → 15 → 16 → 17 → 19 | Web con usuarios y base de datos |
-| Ingeniería del software | 09 → 10 → 11 → 12 → 17 → 18 | Motor de búsqueda con pruebas |
+| Desarrollo full stack | 09 → 15 → 16 → 28 → 17 → 19 | Web con usuarios y base de datos |
+| Ingeniería del software | 09 → 10 → 11 → 12 → 17 → 18 → 29 | Motor de búsqueda con pruebas |
 | Ciencia de datos | 09 → 02 → 04 → 15 → 20 | Panel de indicadores económicos |
-| Inteligencia artificial | 09 → 02 → 04 → 12 → 20 → 21 | Sistema de recomendación |
-| Ciberseguridad defensiva | 06 → 07 → 08 → 16 → 19 | Plan de recuperación probado en un entorno local |
+| Inteligencia artificial | 09 → 02 → 04 → 12 → 20 → 21 → 27 | Sistema de recomendación |
+| Ciberseguridad defensiva | 06 → 07 → 08 → 16 → 19 → 26 | Plan de recuperación probado en un entorno local |
 | Sistemas y redes | 05 → 06 → 07 → 08 → 18 | Servicio de monitorización |
 | Arquitectura cloud | 07 → 08 → 15 → 17 → 18 → 19 | API con balanceo de carga |
 | Videojuegos | 09 → 02 → 10 → 11 → 12 → 22 | Motor gráfico 3D |
 | Robótica | 09 → 02 → 05 → 06 → 23 | Simulador de vuelo |
-| Análisis financiero cuantitativo | 09 → 02 → 04 → 15 → 20 → 21 | Simulador de mercados |
+| Análisis financiero cuantitativo | 09 → 02 → 04 → 15 → 20 → 21 → 25 → 30 | Simulador de mercados |
 
 ## Academia de lenguajes
 

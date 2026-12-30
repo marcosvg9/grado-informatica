@@ -16,9 +16,8 @@
 .cf .cf-pasos button:focus-visible{outline-offset:-3px}
 .cf .cf-pasos [aria-pressed=true]{background:#cfe9dc;font-weight:600}
 .cf .cf-pasos [aria-pressed=true]:hover{background:#cfe9dc}
-.cf .cf-rotulo{display:block}
-.cf .cf-rotulo>span{background:#fafcfb;border-radius:4px;padding:1px 6px}
-.cf [aria-pressed=true] .cf-rotulo>span{background:none}
+.cf .cf-rotulo{position:absolute;top:8px;max-width:100%;white-space:nowrap;background:#fafcfb;border-radius:4px;padding:1px 6px}
+.cf [aria-pressed=true] .cf-rotulo{background:none}
 .cf .cf-flecha{position:absolute;bottom:13px;border-top:2px solid #5f8178}
 .cf [aria-pressed=true] .cf-flecha{border-top:4px solid var(--green)}
 .cf .cf-flecha:after{content:'';position:absolute;right:0;top:-7px;border:6px solid transparent;border-left:10px solid #5f8178;border-right:0}

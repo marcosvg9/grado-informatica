@@ -36,7 +36,7 @@ function recorrido(host,{actores,pasos}){
   host.innerHTML=`<div class="cf-diagrama"><div class="cf-actores" style="grid-template-columns:repeat(${n},1fr)">${actores.map(a=>`<b>${faTexto(a)}</b>`).join('')}</div>
   <div class="cf-pasos">${actores.map((_,i)=>`<i style="left:${centro(i)}%"></i>`).join('')}${pasos.map(([de,a,rotulo],k)=>{
     const izq=Math.min(centro(de),centro(a)),ancho=Math.abs(centro(de)-centro(a)),medio=izq+ancho/2
-    return `<button data-k="${k}" aria-pressed="false"><span class="cf-rotulo" style="text-align:${medio<40?'left':medio>60?'right':'center'}"><span>${k+1} · ${faTexto(rotulo)}</span></span><span class="cf-flecha ${de===a?'punto':a<de?'atras':''}" style="left:${izq}%;width:${ancho}%"></span></button>`
+    return `<button data-k="${k}" aria-pressed="false"><span class="cf-rotulo" style="left:${medio}%;transform:translateX(-${medio}%)">${k+1} · ${faTexto(rotulo)}</span><span class="cf-flecha ${de===a?'punto':a<de?'atras':''}" style="left:${izq}%;width:${ancho}%"></span></button>`
   }).join('')}</div></div>
   <div class="cf-ahora"><div aria-live="polite"></div><div class="actions"><button class="suave">← Anterior</button><button class="btn">Siguiente →</button></div></div>
   <details><summary>Leer los ${pasos.length} pasos seguidos</summary>${faBloques([{pasos:pasos.map(p=>[p[2],p[3]])}])}</details>`

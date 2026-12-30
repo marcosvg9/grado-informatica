@@ -91,8 +91,8 @@ errores:[
 ['Olvidar las cabeceras al calcular','El tiempo de envío depende de todos los bytes, no solo de los datos.']],
 test:[
 ['¿Qué capa se ocupa de llegar a un equipo de otra red?',['Física','Red','Transporte'],1,'El protocolo IP dirige los paquetes entre redes.'],
-['¿Qué hace un router con la envoltura de enlace?',['La conserva hasta el destino','La sustituye por otra para el siguiente tramo','La cifra'],1,'Cada enlace tiene su tecnología y sus direcciones.'],
-['¿Para qué sirve el puerto?',['Para saber a qué programa va el mensaje','Para medir la señal','Para elegir el cable'],0,'La IP identifica el equipo y el puerto, el programa dentro de él.'],
+['¿Qué hace un router con la envoltura de enlace?',['La conserva intacta hasta el equipo de destino','La sustituye por otra para el siguiente tramo','La cifra antes de pasarla al siguiente tramo'],1,'Cada enlace tiene su tecnología y sus direcciones.'],
+['¿Para qué sirve el puerto?',['Para saber a qué programa va el mensaje','Para saber a qué equipo de la red va el mensaje','Para elegir por qué cable sale'],0,'La IP identifica el equipo y el puerto, el programa dentro de él.'],
 ['La MTU es 1.500 y las cabeceras IP y TCP ocupan 40. ¿Cuántos datos caben por segmento?',['1.540','1.500','1.460'],2,'Las cabeceras viajan dentro del contenido de la trama.'],
 ['Funciona el acceso por IP y no por nombre. ¿Dónde buscarías primero?',['En el cable','En el DNS','En la capa física del servidor'],1,'La red llega. Lo que falla es traducir nombres.']],
 fuentes:[['Familia de protocolos de internet · Wikipedia','https://es.wikipedia.org/wiki/Familia_de_protocolos_de_internet'],['Modelo OSI · Wikipedia','https://es.wikipedia.org/wiki/Modelo_OSI'],['Encapsulation (networking) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Encapsulation_(networking)']]
@@ -181,9 +181,9 @@ errores:[
 test:[
 ['¿Qué parte del tiempo de entrega baja al aumentar los bits por segundo?',['La transmisión','La propagación','Las dos'],0,'La propagación depende de la distancia y del medio.'],
 ['Una señal pierde 3 dB. ¿Cuánta potencia queda?',['Un tercio','Más o menos la mitad','Tres cuartas partes'],1,'10^{−0,3} es 0,501.'],
-['¿Qué dice el teorema de Shannon?',['Que el ruido y el ancho de banda fijan una capacidad máxima','Que la fibra no tiene pérdidas','Que todo canal admite cualquier velocidad'],0,'Por debajo de ese límite, los errores se pueden reducir cuanto haga falta.'],
-['¿Por qué no se usan miles de niveles en cualquier canal?',['Porque el ruido haría confundirlos','Porque los bits se gastan','Porque está prohibido'],0,'Cuantos más niveles, menos separación hay entre ellos.'],
-['¿Qué mantiene la luz dentro de la fibra?',['Un espejo metálico','La reflexión interna total','La gravedad'],1,'El núcleo tiene mayor índice de refracción que el revestimiento.']],
+['¿Qué dice el teorema de Shannon?',['Que el ruido y el ancho de banda fijan una capacidad máxima','Que la fibra puede transmitir sin errores a cualquier velocidad','Que el ruido hace inevitables los errores en todo canal'],0,'Por debajo de ese límite, los errores se pueden reducir cuanto haga falta.'],
+['¿Por qué no se usan miles de niveles en cualquier canal?',['Porque el ruido haría confundirlos','Porque cada nivel necesita su propio cable','Porque cuantos más niveles, menos bits'],0,'Cuantos más niveles, menos separación hay entre ellos.'],
+['¿Qué mantiene la luz dentro de la fibra?',['Un revestimiento de espejo metálico','La reflexión interna total','La refracción hacia el exterior'],1,'El núcleo tiene mayor índice de refracción que el revestimiento.']],
 fuentes:[['Fibra óptica · Wikipedia','https://es.wikipedia.org/wiki/Fibra_%C3%B3ptica'],['Teorema de Shannon-Hartley · Wikipedia','https://es.wikipedia.org/wiki/Teorema_de_Shannon-Hartley'],['Decibelio · Wikipedia','https://es.wikipedia.org/wiki/Decibelio'],['Passive optical network · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Passive_optical_network']]
 })
 
@@ -277,10 +277,10 @@ errores:[
 ['Confundir switch, router y punto de acceso','El aparato de casa suele reunir los tres. Sus funciones siguen siendo distintas.'],
 ['Esperar la velocidad de la caja','Incluye condiciones ideales y suma de bandas. Lo que obtienes depende del equipo, la distancia y los vecinos.']],
 test:[
-['¿De qué dato aprende un switch?',['De la MAC de origen de cada trama','De la IP de destino','Del nombre del equipo'],0,'Es el único del que sabe por qué boca ha entrado.'],
-['¿Qué hace si no conoce el destino?',['Descarta la trama','La envía por todas las bocas menos la de entrada','La devuelve'],1,'El destinatario la recibirá y los demás no le harán caso.'],
-['¿Cómo se comporta el wifi ante las colisiones?',['Las detecta mientras transmite','Intenta evitarlas con escucha y esperas aleatorias','No le afectan'],1,'Un equipo no puede oír bien mientras emite.'],
-['¿Para qué sirve ARP?',['Para averiguar la MAC de una IP de la red local','Para cifrar el wifi','Para elegir el canal'],0,'Pregunta a todos y contesta el dueño de la dirección.'],
+['¿De qué dato aprende un switch?',['De la MAC de origen de cada trama','De la MAC de destino de cada trama','De la IP de origen del paquete'],0,'Es el único del que sabe por qué boca ha entrado.'],
+['¿Qué hace si no conoce el destino?',['Descarta la trama y avisa al equipo de origen','La envía por todas las bocas menos la de entrada','La devuelve por la boca de entrada'],1,'El destinatario la recibirá y los demás no le harán caso.'],
+['¿Cómo se comporta el wifi ante las colisiones?',['Las detecta mientras transmite y corta el envío al momento','Intenta evitarlas con escucha y esperas aleatorias','No le afectan, porque usa el aire y no un cable'],1,'Un equipo no puede oír bien mientras emite.'],
+['¿Para qué sirve ARP?',['Para averiguar la MAC de una IP de la red local','Para averiguar la IP que corresponde a un nombre','Para asignar una IP a cada equipo nuevo'],0,'Pregunta a todos y contesta el dueño de la dirección.'],
 ['Tu equipo envía algo a un servidor de otra red. ¿Qué MAC de destino pone?',['La del servidor','La del router','La suya'],1,'El router es el siguiente salto. La IP de destino sí es la del servidor.']],
 fuentes:[['Ethernet · Wikipedia','https://es.wikipedia.org/wiki/Ethernet'],['Carrier-sense multiple access with collision avoidance · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Carrier-sense_multiple_access_with_collision_avoidance'],['Protocolo de resolución de direcciones · Wikipedia','https://es.wikipedia.org/wiki/Protocolo_de_resoluci%C3%B3n_de_direcciones'],['Dirección MAC · Wikipedia','https://es.wikipedia.org/wiki/Direcci%C3%B3n_MAC']]
 })
@@ -386,10 +386,10 @@ errores:[
 ['Asignar a un equipo la primera o la última dirección','Son la de red y la de difusión.'],
 ['Tratar NAT como una protección suficiente','No revisa el contenido ni impide que un equipo de dentro abra conexiones. Hace falta un cortafuegos.']],
 test:[
-['¿Qué indica /24?',['Que hay 24 equipos','Que los primeros 24 bits identifican la red','Que quedan 24 bits para equipos'],1,'Los otros 8 bits son del equipo.'],
+['¿Qué indica /24?',['Que quedan 24 bits para numerar los equipos','Que los primeros 24 bits identifican la red','Que en la red caben 24 equipos'],1,'Los otros 8 bits son del equipo.'],
 ['¿Cuántas direcciones asignables tiene un /30?',['2','4','30'],0,'Cuatro en total, menos red y difusión.'],
 ['Un destino no está en tu red local. ¿A quién entregas el paquete?',['A la puerta de enlace','A todos los vecinos','Al servidor DHCP'],0,'El router sabe por dónde seguir.'],
-['¿Qué cambia NAT al salir un paquete de casa?',['La dirección de origen y a menudo el puerto','El contenido de la página','La dirección de destino'],0,'Pone la pública y anota la equivalencia para la vuelta.'],
+['¿Qué cambia NAT al salir un paquete de casa?',['La dirección de origen y a menudo el puerto','La dirección de destino y el contenido del mensaje','La dirección MAC del servidor de destino'],0,'Pone la pública y anota la equivalencia para la vuelta.'],
 ['¿Cuántos bits tiene una dirección IPv6?',['32','64','128'],2,'Son cuatro veces los de IPv4.']],
 fuentes:[['Dirección IP · Wikipedia','https://es.wikipedia.org/wiki/Direcci%C3%B3n_IP'],['Classless Inter-Domain Routing · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing'],['Traducción de direcciones de red · Wikipedia','https://es.wikipedia.org/wiki/Traducci%C3%B3n_de_direcciones_de_red'],['IPv6 · Wikipedia','https://es.wikipedia.org/wiki/IPv6']]
 })
@@ -505,9 +505,9 @@ errores:[
 test:[
 ['Encajan una ruta /8 y una /24. ¿Cuál se usa?',['La /8','La /24','La que se escribió antes'],1,'Gana el prefijo más largo, que es el más concreto.'],
 ['¿Qué necesita cada router en un protocolo de estado del enlace?',['El mapa de la red con sus costes','Solo la distancia que dicen los vecinos','La lista de usuarios'],0,'Con ese mapa calcula los caminos por su cuenta.'],
-['¿Para qué sirve el TTL?',['Para que un paquete no circule para siempre','Para cifrarlo','Para darle prioridad'],0,'Baja en cada salto, y al llegar a cero el paquete se descarta.'],
+['¿Para qué sirve el TTL?',['Para que un paquete no circule para siempre','Para medir cuántos milisegundos tarda el paquete','Para dar prioridad a los paquetes urgentes'],0,'Baja en cada salto, y al llegar a cero el paquete se descarta.'],
 ['¿Qué protocolo une los sistemas autónomos de Internet?',['ARP','OSPF','BGP'],2,'OSPF se usa dentro de una organización.'],
-['¿Qué es la cuenta al infinito?',['Un problema del vector de distancias cuando se cae un enlace','Una factura muy alta','El número de direcciones IPv6'],0,'Los routers se dan información antigua unos a otros y la distancia crece poco a poco.']],
+['¿Qué es la cuenta al infinito?',['Un problema del vector de distancias cuando se cae un enlace','Un paquete que da vueltas porque nadie le ha puesto un TTL inicial','El número de rutas posibles en una red muy grande'],0,'Los routers se dan información antigua unos a otros y la distancia crece poco a poco.']],
 fuentes:[['Encaminamiento · Wikipedia','https://es.wikipedia.org/wiki/Encaminamiento'],['Longest prefix match · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Longest_prefix_match'],['Border Gateway Protocol · Wikipedia','https://es.wikipedia.org/wiki/Border_Gateway_Protocol'],['Distance-vector routing protocol · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Distance-vector_routing_protocol']]
 })
 
@@ -863,10 +863,10 @@ errores:[
 ['Pensar que el candado certifica la honradez','Una web fraudulenta también puede tener certificado válido. Comprueba el dominio.']],
 test:[
 ['¿Qué método es idempotente?',['POST','PUT','Ninguno'],1,'Sustituir varias veces por el mismo contenido deja el mismo resultado.'],
-['¿Qué significa un 304?',['Que la copia del navegador sigue valiendo','Que la página se ha borrado','Que falta la contraseña'],0,'El servidor evita enviar otra vez el contenido.'],
+['¿Qué significa un 304?',['Que la copia del navegador sigue valiendo','Que la página se ha movido a otra dirección','Que falta iniciar sesión para verla'],0,'El servidor evita enviar otra vez el contenido.'],
 ['¿A quién señala un código 5xx?',['Al servidor','Al usuario','Al teclado'],0,'La petición podía ser correcta y no se ha podido completar.'],
 ['¿Qué demuestra el certificado en HTTPS?',['Que el servidor controla ese dominio','Que la tienda es de fiar','Que la página no tiene errores'],0,'Una autoridad reconocida lo ha firmado después de comprobarlo.'],
-['¿Cómo mantiene una web tu sesión si HTTP no recuerda nada?',['Con una cookie que el navegador envía en cada petición','Con la dirección MAC','Dejando la pantalla encendida'],0,'El identificador permite al servidor recuperar tus datos.']],
+['¿Cómo mantiene una web tu sesión si HTTP no recuerda nada?',['Con una cookie que el navegador envía en cada petición','Con la conexión TCP, que queda abierta hasta que cierras la sesión','Con la dirección IP de tu equipo'],0,'El identificador permite al servidor recuperar tus datos.']],
 fuentes:[['Protocolo de transferencia de hipertexto · Wikipedia','https://es.wikipedia.org/wiki/Protocolo_de_transferencia_de_hipertexto'],['List of HTTP status codes · Wikipedia (inglés)','https://en.wikipedia.org/wiki/List_of_HTTP_status_codes'],['Transport Layer Security · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Transport_Layer_Security'],['HTTP ETag · Wikipedia (inglés)','https://en.wikipedia.org/wiki/HTTP_ETag']]
 })
 
@@ -992,10 +992,10 @@ errores:[
 ['Leer sin límite de tiempo','Un cliente que se conecta y calla puede ocupar el servidor para siempre.'],
 ['Escuchar en `0.0.0.0` sin necesidad','Expone el servicio a toda la red. Para pruebas, usa `127.0.0.1`.']],
 test:[
-['¿Qué devuelve `accept()`?',['Un socket nuevo para hablar con ese cliente','El mensaje del cliente','El puerto del router'],0,'El de escucha sigue libre para aceptar a otros.'],
+['¿Qué devuelve `accept()`?',['Un socket nuevo para hablar con ese cliente','El primer mensaje que ha enviado el cliente','El mismo socket de escucha, ya conectado'],0,'El de escucha sigue libre para aceptar a otros.'],
 ['`recv(1000)` ha devuelto 300 bytes. ¿Qué sabes?',['Que el mensaje era de 300 bytes','Que por ahora había 300 disponibles','Que se han perdido 700'],1,'Pueden llegar más. El final del mensaje lo decide tu protocolo.'],
 ['`recv` devuelve cero bytes. ¿Qué significa?',['Que hay que esperar un segundo','Que el otro extremo ha cerrado su envío','Un error de memoria'],1,'Es el equivalente al final de un archivo.'],
-['¿Qué ventaja tiene poner la longitud delante?',['Admite cualquier byte en el contenido','Evita usar TCP','No necesita búfer'],0,'No hay que buscar una marca que podría aparecer dentro.'],
+['¿Qué ventaja tiene poner la longitud delante?',['Admite cualquier byte en el contenido','Evita tener que juntar varios `recv`','Funciona sin que el otro lado lo sepa'],0,'No hay que buscar una marca que podría aparecer dentro.'],
 ['¿Quién puede conectarse a un servidor que escucha en 127.0.0.1?',['Cualquiera de Internet','Solo programas del mismo equipo','Los equipos de la misma wifi'],1,'Es la dirección de bucle local y no sale a la red.']],
 fuentes:[['Socket de Internet · Wikipedia','https://es.wikipedia.org/wiki/Socket_de_Internet'],['Berkeley sockets · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Berkeley_sockets'],['Endianness · Wikipedia','https://es.wikipedia.org/wiki/Endianness']]
 })
@@ -1101,9 +1101,9 @@ errores:[
 ['Dar acceso a toda la red a cualquiera que se conecte','Limita qué puede alcanzar cada persona. Es el mínimo privilegio de [[07.10]].']],
 test:[
 ['¿Qué viaja dentro del paquete exterior de una VPN de red?',['Solo la contraseña','El paquete original completo, cifrado','La dirección MAC del servidor web'],1,'Incluye sus direcciones privadas, que no se ven desde fuera.'],
-['¿Qué caracteriza a un túnel dividido?',['Solo va por la VPN el tráfico hacia ciertas redes','Se usan dos contraseñas','El paquete se parte por la mitad'],0,'Lo decide la tabla de rutas.'],
-['Visitas una web HTTP sin cifrar usando una VPN. ¿Quién puede leer el contenido?',['Nadie','El proveedor de la VPN y quien esté entre él y la web','Solo tu operadora'],1,'El cifrado del túnel acaba en el servidor VPN.'],
+['¿Qué caracteriza a un túnel dividido?',['Solo va por la VPN el tráfico hacia ciertas redes','Todo el tráfico se reparte entre dos servidores VPN','Cada paquete se parte en dos y se cifra'],0,'Lo decide la tabla de rutas.'],
+['Visitas una web HTTP sin cifrar usando una VPN. ¿Quién puede leer el contenido?',['Nadie, porque el túnel cifra todo el camino hasta la web','El proveedor de la VPN y quien esté entre él y la web','Solo tu operadora, porque ve pasar la conexión'],1,'El cifrado del túnel acaba en el servidor VPN.'],
 ['El `ping` funciona y las descargas grandes se cuelgan. ¿Qué revisarías?',['La MTU del túnel','El color del cable','El TTL del DNS'],0,'Los paquetes grandes no caben con la cabecera añadida.'],
-['¿Qué defiende el enfoque de confianza cero?',['Comprobar identidad y permisos en cada acceso, también dentro de la red','No usar contraseñas','Confiar en todo el que use la VPN'],0,'Estar en la red interna deja de ser prueba suficiente.']],
+['¿Qué defiende el enfoque de confianza cero?',['Comprobar identidad y permisos en cada acceso, también dentro de la red','Confiar en cualquier equipo que ya haya entrado por la VPN de la empresa','Bloquear todo el tráfico que venga de Internet'],0,'Estar en la red interna deja de ser prueba suficiente.']],
 fuentes:[['Red privada virtual · Wikipedia','https://es.wikipedia.org/wiki/Red_privada_virtual'],['WireGuard · Wikipedia (inglés)','https://en.wikipedia.org/wiki/WireGuard'],['Zero trust architecture · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Zero_trust'],['Maximum transmission unit · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Maximum_transmission_unit']]
 })

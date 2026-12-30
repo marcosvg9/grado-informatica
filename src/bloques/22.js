@@ -664,7 +664,7 @@ ampliar('22.07',{
 minutos:65,
 clave:'Un shader es un programa pequeño que se ejecuta a la vez en miles de vértices o píxeles. Cada ejecución trabaja sola, sin ver a sus vecinas. Esa limitación es la que permite repartir el trabajo y hacerlo todo a tiempo.',
 objetivos:['Situar los shaders de vértice y de fragmento en el proceso de dibujo.','Distinguir datos por vértice, uniformes e interpolados.','Crear formas y patrones a partir de una coordenada.','Estimar el coste por fotograma.'],
-requiere:['01.08','22.02','22.04','22.05'],
+requiere:['06.10','22.02','22.04','22.05'],
 abre:['22.10'],
 desarrollo:[
 {t:'Dos millones de respuestas a la misma pregunta',p:[
@@ -770,7 +770,7 @@ ampliar('22.08',{
 minutos:55,
 clave:'Un juego es un bucle que lee al jugador, avanza el mundo un poco y dibuja. El problema es ese «un poco». Si depende de lo rápido que sea el ordenador, el juego cambia de una máquina a otra. La solución es avanzar el mundo a pasos fijos y dibujar cuando se pueda.',
 objetivos:['Escribir las tres fases del bucle.','Hacer que el movimiento no dependa de los fotogramas.','Aplicar un paso fijo con acumulador.','Repartir el tiempo disponible de un fotograma.'],
-requiere:['03.05','08.03'],
+requiere:['09.05','02.07'],
 abre:['22.09','22.10'],
 desarrollo:[
 {t:'Un programa que no espera',p:[
@@ -889,7 +889,7 @@ ampliar('22.09',{
 minutos:65,
 clave:'Un motor de física repite tres tareas: mueve los cuerpos, busca cuáles se han metido uno dentro de otro y corrige velocidades y posiciones. La mayor parte del trabajo consiste en no comprobar parejas que están lejos.',
 objetivos:['Detectar choques entre círculos y rectángulos.','Calcular la normal y la penetración.','Resolver un choque con un impulso.','Reducir comprobaciones y evitar que los objetos rápidos atraviesen paredes.'],
-requiere:['02.01','22.01','22.08'],
+requiere:['11.06','22.01','22.08'],
 abre:['22.10','23.10'],
 desarrollo:[
 {t:'Cuerpos y formas simples',p:[

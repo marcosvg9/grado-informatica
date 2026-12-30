@@ -27,6 +27,10 @@ El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con desarro
 - [Compara los turnos de CPU](https://marcosvg9.github.io/grado-informatica/#procesos).
 - [Sigue una petición HTTPS simulada](https://marcosvg9.github.io/grado-informatica/#red).
 
+## ¿Cómo funciona?
+
+La [serie «¿Cómo funciona?»](https://marcosvg9.github.io/grado-informatica/#como-funciona) tiene 24 artículos cortos sobre internet, dispositivos, inteligencia artificial y economía digital. Cada uno muestra el recorrido de los datos en un diagrama, un programa y enlaces a sus fichas. Está en src/secciones/como-funciona. Tras cambiar un programa o un ejercicio, ejecuta `node src/secciones/como-funciona/ejecutar.mjs`.
+
 ## Trabajos de fin de grado
 
 La [sección de TFG](https://marcosvg9.github.io/grado-informatica/#tfg) tiene una guía, ocho líneas con un experimento en Python y un cuaderno para un tema propio. El contenido está en src/secciones/tfg. Si cambias un experimento, ejecuta `node src/secciones/tfg/actualizar.mjs` y revisa las cifras citadas en datos/lineas.js. Los cuadernos se guardan en la clave grado-informatica-v1-tfg, separada del progreso.

@@ -27,6 +27,10 @@ El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con desarro
 - [Compara los turnos de CPU](https://marcosvg9.github.io/grado-informatica/#procesos).
 - [Sigue una petición HTTPS simulada](https://marcosvg9.github.io/grado-informatica/#red).
 
+## Trabajos de fin de grado
+
+La [sección de TFG](https://marcosvg9.github.io/grado-informatica/#tfg) tiene una guía, ocho líneas con un experimento en Python y un cuaderno para un tema propio. El contenido está en src/secciones/tfg. Si cambias un experimento, ejecuta `node src/secciones/tfg/actualizar.mjs` y revisa las cifras citadas en datos/lineas.js. Los cuadernos se guardan en la clave grado-informatica-v1-tfg, separada del progreso.
+
 ## Uso local
 
 Descarga el archivo index.html y ábrelo en el navegador. El progreso y los borradores se guardan en el almacenamiento local del navegador. La copia descargada y la web pública mantienen datos independientes.

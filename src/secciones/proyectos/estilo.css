@@ -1,0 +1,14 @@
+/* Proyectos guiados */
+.pr-fila{align-items:center;padding:18px 20px;color:inherit}
+.pr-fila div{flex:1;min-width:0}
+.pr-fila strong{display:block;font-size:17px;margin:3px 0;color:var(--green)}
+.pr-fila p{margin:0;font-weight:400;color:#10312b}
+.pr-fila>span{white-space:nowrap;max-width:none}
+.pr .indice .pr-listo{background:#cef4df;border-color:var(--green)}
+.pr .indice .pr-listo:before{content:'✓ '}
+.pr textarea.pr-texto{white-space:pre-wrap;font:16px/1.6 system-ui;background:white;color:#10312b;border:1px solid #8fa8a0}
+.pr .pr-casilla{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:15px/1.5 system-ui;margin:12px 0}
+.pr .pr-casilla input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.pr .pr-archivo{display:flex;align-items:center;gap:12px;margin-bottom:0}
+.pr blockquote{margin:14px 0;padding:4px 18px;border-left:3px solid var(--green);white-space:pre-wrap}
+@media(max-width:800px){.pr-fila{display:block}.pr-fila>span{display:block;margin-top:8px}}

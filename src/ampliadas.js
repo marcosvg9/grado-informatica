@@ -93,7 +93,8 @@ function faPruebas(casos){
   return `\n\nprint("@@pruebas")\n_bien = 0\nfor _texto, _da, _espera in [\n${lista}\n]:\n    try:\n        _r = _da()\n        _v = _espera()\n        if _r == _v and (_r is None) == (_v is None):\n            _bien += 1\n            print("✓ " + _texto)\n        else:\n            print("✗ " + _texto + " devuelve " + repr(_r) + " y se esperaba " + repr(_v))\n    except Exception as _x:\n        print("✗ " + _texto + " da un error. " + str(_x))\nprint("@@" + str(_bien) + "/${casos.length}")\n`
 }
 
-function faEditor(host,{codigo,id,casos,alAprobar}){
+// antes devuelve código que se ejecuta delante del editor sin mostrarse. Los números de línea de los errores se corrigen.
+function faEditor(host,{codigo,id,casos,alAprobar,antes=()=>''}){
   host.innerHTML=`<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código Python editable"></textarea>
   <div class="actions"><button class="btn">${casos?'▶ Comprobar':'▶ Ejecutar'}</button><button class="suave">${casos?'Empezar de nuevo':'Restaurar ejemplo'}</button></div><pre class="salida" aria-live="polite" hidden></pre>`
   const campo=host.querySelector('textarea'),[correr,volver]=host.querySelectorAll('button'),out=host.querySelector('.salida')
@@ -114,16 +115,18 @@ function faEditor(host,{codigo,id,casos,alAprobar}){
     if(trabajador)return parar('Ejecución detenida.')
     const url=URL.createObjectURL(new Blob([faTrabajador()],{type:'text/javascript'}))
     try{
+      const previo=antes(),saltadas=previo.split('\n').length-1
       trabajador=new Worker(url)
       correr.textContent='Detener';decir('Ejecutando…')
       trabajador.onmessage=({data})=>{
+        if(saltadas)data.text=data.text.replace(/on line (\d+)/g,(_,n)=>n>saltadas?'on line '+(n-saltadas):'en el código de un paso anterior')
         const nota=casos&&data.text.match(/@@(\d+)\/(\d+)/)
         parar(data.text.replace('@@pruebas\n','').replace(/@@(\d+)\/(\d+)\s*/,'$1 de $2 pruebas superadas.').trimEnd())
-        if(nota&&nota[1]===nota[2])alAprobar()
+        if(nota&&nota[1]===nota[2])alAprobar(campo.value)
       }
       trabajador.onerror=e=>parar('Error del intérprete. '+e.message)
       reloj=setTimeout(()=>parar('Tiempo agotado. Revisa si algún bucle no termina.'),3500)
-      trabajador.postMessage(campo.value+(casos?faPruebas(casos):''))
+      trabajador.postMessage(previo+campo.value+(casos?faPruebas(casos):''))
     }catch(e){parar(e.message)}finally{URL.revokeObjectURL(url)}
   }
   return ()=>parar()

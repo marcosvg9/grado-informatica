@@ -113,7 +113,7 @@ test:[
 ['`1 / 0` en Python es…',['un error de sintaxis','un programa sin significado posible','un texto bien escrito que falla al ejecutarse'],2,'La gramática lo permite. El problema está en los valores.'],
 ['¿Cuánto vale 20 - 8 - 3 si la resta asocia por la izquierda?',['9','15','31'],0,'(20 − 8) − 3.'],
 ['¿Qué hace un compilador?',['Ejecuta el programa línea a línea','Traduce el programa a otro lenguaje','Corrige los errores'],1,'El resultado puede ser código máquina u otro lenguaje.'],
-['¿Qué ventaja tiene un lenguaje intermedio común?',['Reduce el número de traductores que hay que escribir','Elimina los errores de sintaxis','Hace innecesaria la gramática'],0,'Cada lenguaje se traduce a él, y desde él se genera para cada máquina.']],
+['¿Qué ventaja tiene un lenguaje intermedio común?',['Reduce el número de traductores que hay que escribir','Hace que todos compartan la misma gramática','Elimina los errores de sintaxis'],0,'Cada lenguaje se traduce a él, y desde él se genera para cada máquina.']],
 fuentes:[['Crafting Interpreters · Robert Nystrom','https://craftinginterpreters.com/contents.html'],['Compilador · Wikipedia','https://es.wikipedia.org/wiki/Compilador']]
 })
 
@@ -243,7 +243,7 @@ test:[
 ['¿Qué regla hace que `<=` sea un solo token?',['El orden alfabético','La coincidencia más larga','La precedencia'],1,'Entre < y <=, se elige el de más caracteres.'],
 ['¿Quién detecta que `) 3 + (` no tiene sentido?',['El analizador léxico','La máquina virtual','El analizador sintáctico'],2,'Cada pieza es válida. Lo incorrecto es cómo se combinan.'],
 ['¿Qué contiene un token?',['Solo un carácter','Categoría, texto y posición','El resultado de la operación'],1,'La posición sirve para los mensajes de error.'],
-['¿Con qué se describen normalmente los tokens?',['Con expresiones regulares','Con bucles','Con consultas SQL'],0,'Son lenguajes regulares y se reconocen en una pasada.']],
+['¿Con qué se describen normalmente los tokens?',['Con expresiones regulares','Con gramáticas ambiguas','Con árboles de sintaxis abstracta'],0,'Son lenguajes regulares y se reconocen en una pasada.']],
 fuentes:[['Crafting Interpreters · Scanning','https://craftinginterpreters.com/scanning.html'],['Análisis léxico · Referencia de Python','https://docs.python.org/es/3/reference/lexical_analysis.html']]
 })
 
@@ -451,10 +451,10 @@ errores:[
 ['Hacer la resta con recursión por la derecha','20 − 8 − 3 daría 15.'],
 ['Avanzar sin mirar','Si no se comprueba el token antes de consumirlo, el error aparece lejos de su causa.']],
 test:[
-['¿Qué falla en 2 + * 3 si ambos operadores son binarios?',['Falta un operando entre los operadores','El 2 no es un número','Sobran espacios'],0,'Tras la suma debe venir algo que empiece un término.'],
-['En el descenso recursivo, ¿en qué se convierte un no terminal?',['En una variable','En una llamada a su función','En un error'],1,'Cada regla tiene su función.'],
-['¿Cómo se consigue que el producto agrupe antes que la suma?',['Leyendo dos veces el texto','Ordenando los números','Poniendo el producto en un nivel más profundo de la gramática'],2,'La suma pide términos completos, que ya incluyen sus productos.'],
-['¿Qué problema tiene implementar directamente E → E + T?',['La función se llama a sí misma sin avanzar','No genera sumas','Es demasiado lenta de escribir'],0,'Es la recursión por la izquierda.'],
+['¿Qué falla en 2 + * 3 si ambos operadores son binarios?',['Falta un operando entre los operadores','Falta un paréntesis alrededor de la suma','Los dos operadores tienen la misma prioridad'],0,'Tras la suma debe venir algo que empiece un término.'],
+['En el descenso recursivo, ¿en qué se convierte un no terminal?',['En un token de la entrada','En una llamada a su función','En una variable global del analizador'],1,'Cada regla tiene su función.'],
+['¿Cómo se consigue que el producto agrupe antes que la suma?',['Poniendo la regla del producto antes que la de la suma en el archivo','Leyendo el texto dos veces, una por operador','Poniendo el producto en un nivel más profundo de la gramática'],2,'La suma pide términos completos, que ya incluyen sus productos.'],
+['¿Qué problema tiene implementar directamente E → E + T?',['La función se llama a sí misma sin avanzar','La suma se agrupa por la derecha','No reconoce sumas de varios términos'],0,'Es la recursión por la izquierda.'],
 ['Tras reconocer una expresión en `2 + 3 4`, ¿qué hay que comprobar?',['Que el resultado es positivo','Que no quedan tokens sin usar','Que hay un paréntesis'],1,'El 4 sobra y debe producir un error.']],
 fuentes:[['Crafting Interpreters · Parsing Expressions','https://craftinginterpreters.com/parsing-expressions.html'],['Analizador sintáctico · Wikipedia','https://es.wikipedia.org/wiki/Analizador_sint%C3%A1ctico']]
 })
@@ -591,9 +591,9 @@ errores:[
 ['Simplificar antes el padre que los hijos','Se pierden oportunidades que aparecen al simplificar abajo.']],
 test:[
 ['¿Qué operador ocupa la raíz del árbol de (2 + 3) * 4?',['La multiplicación','La suma','El paréntesis'],0,'Es la última operación que se calcula.'],
-['¿Qué guarda un árbol abstracto de los paréntesis?',['Un nodo por cada pareja','Nada, su efecto está en la estructura','Su color'],1,'Ya han servido para decidir la forma.'],
+['¿Qué guarda un árbol abstracto de los paréntesis?',['Un nodo por cada pareja, con la expresión dentro','Nada, su efecto está en la estructura','La posición de cada uno en el texto'],1,'Ya han servido para decidir la forma.'],
 ['¿Dónde están las constantes y las variables?',['En la raíz','En los nodos interiores','En las hojas'],2,'No tienen operandos.'],
-['¿Qué es el plegado de constantes?',['Calcular al compilar operaciones cuyos datos ya se conocen','Guardar constantes en un archivo','Eliminar todas las variables'],0,'Así no se repiten durante la ejecución.'],
+['¿Qué es el plegado de constantes?',['Calcular al compilar operaciones cuyos datos ya se conocen','Guardar en una tabla los valores que no cambian durante el programa','Impedir que una constante reciba otro valor'],0,'Así no se repiten durante la ejecución.'],
 ['¿En qué orden se visitan los nodos para evaluar una suma?',['Primero la suma y después los operandos','Primero los operandos y después la suma','Al azar'],1,'Es un recorrido en postorden.']],
 fuentes:[['Crafting Interpreters · Representing Code','https://craftinginterpreters.com/representing-code.html'],['Módulo ast · Python','https://docs.python.org/es/3/library/ast.html']]
 })
@@ -733,8 +733,8 @@ test:[
 ['x vale 10 fuera y una función hace x = 3 sin usar global. ¿Cuánto vale x fuera al terminar?',['3','10','13'],1,'La asignación ha creado una variable local.'],
 ['¿Dónde se busca primero un nombre?',['En el ámbito más interior','En la tabla global','En las funciones incorporadas'],0,'Después se va saliendo hacia fuera.'],
 ['Con ámbito léxico, ¿qué determina a qué x se refiere una función?',['Desde dónde se la llama','El último valor asignado','Dónde está escrita'],2,'Se puede saber leyendo el código.'],
-['¿Qué ocurre al salir de un bloque?',['Se borra la tabla global','Se retira su tabla y reaparecen los nombres ocultos','Se repite el bloque'],1,'Es desapilar.'],
-['¿Para qué hacer dos pasadas?',['Para permitir usar funciones declaradas más abajo','Para ir más rápido','Para eliminar comentarios'],0,'La primera recoge los nombres y la segunda revisa los usos.']],
+['¿Qué ocurre al salir de un bloque?',['Se borran también las variables globales que usó','Se retira su tabla y reaparecen los nombres ocultos','Sus nombres pasan a la tabla del bloque exterior'],1,'Es desapilar.'],
+['¿Para qué hacer dos pasadas?',['Para permitir usar funciones declaradas más abajo','Para detectar los errores que se le escapan a la primera','Para eliminar antes los comentarios'],0,'La primera recoge los nombres y la segunda revisa los usos.']],
 fuentes:[['Tutorial de Python · Ámbitos y espacios de nombres','https://docs.python.org/es/3/tutorial/classes.html'],['Crafting Interpreters · Resolving and Binding','https://craftinginterpreters.com/resolving-and-binding.html']]
 })
 
@@ -1002,10 +1002,10 @@ errores:[
 ['Traducir a mano la precedencia aquí','Ya la resolvió el árbol. El evaluador no debe volver a pensarla.']],
 test:[
 ['¿Cuánto vale 20 - (8 - 3)?',['9','15','17'],1,'El hijo derecho vale 5.'],
-['¿Qué diferencia una expresión de una orden?',['La expresión tiene valor y la orden tiene efecto','La orden es más larga','Ninguna'],0,'Por eso las tratan funciones distintas.'],
-['Al ejecutar un condicional, ¿qué se evalúa?',['Todo','Las dos ramas','La condición y una sola rama'],2,'La otra podría fallar o producir efectos.'],
-['¿Por qué cada llamada a función tiene su entorno?',['Para que las variables de una llamada no pisen las de otra','Para gastar más memoria','Porque lo exige Python'],0,'Es lo que permite la recursión.'],
-['¿Por qué es lento un intérprete de árbol?',['Porque usa números grandes','Porque vuelve a examinar los mismos nodos cada vez','Porque no tiene variables'],1,'Dentro de un bucle ese trabajo se repite en cada vuelta.']],
+['¿Qué diferencia una expresión de una orden?',['La expresión tiene valor y la orden tiene efecto','La expresión siempre lleva números y la orden, texto','La orden devuelve un valor y la expresión no'],0,'Por eso las tratan funciones distintas.'],
+['Al ejecutar un condicional, ¿qué se evalúa?',['La condición y las dos ramas','Las dos ramas, y se elige un valor','La condición y una sola rama'],2,'La otra podría fallar o producir efectos.'],
+['¿Por qué cada llamada a función tiene su entorno?',['Para que las variables de una llamada no pisen las de otra','Para que todas las llamadas compartan las variables','Para que la función no pueda leer variables globales'],0,'Es lo que permite la recursión.'],
+['¿Por qué es lento un intérprete de árbol?',['Porque traduce todo el programa a código máquina en cada vuelta','Porque vuelve a examinar los mismos nodos cada vez','Porque guarda el árbol en el disco'],1,'Dentro de un bucle ese trabajo se repite en cada vuelta.']],
 fuentes:[['Crafting Interpreters · Evaluating Expressions','https://craftinginterpreters.com/evaluating-expressions.html'],['Intérprete (informática) · Wikipedia','https://es.wikipedia.org/wiki/Int%C3%A9rprete_(inform%C3%A1tica)']]
 })
 
@@ -1127,9 +1127,9 @@ errores:[
 test:[
 ['¿Qué debe estar disponible antes de calcular t2 = t1 * 4?',['t1','t2','t3'],0,'Es una dependencia: usa un valor calculado antes.'],
 ['¿Cuántas operaciones hace una instrucción de tres direcciones?',['Tres','Una','Las que quepan en la línea'],1,'Dos operandos, una operación y un destino.'],
-['¿Dónde empieza un bloque básico nuevo?',['En cada asignación','En cada variable nueva','En una etiqueta o detrás de un salto'],2,'Son los puntos por los que se puede entrar o salir.'],
-['¿Qué es código muerto?',['Instrucciones cuyo resultado nadie usa','Código con errores','Código antiguo'],0,'Si no tiene otros efectos, se puede quitar.'],
-['¿Cuándo se puede reutilizar un a + b ya calculado?',['Siempre','Si a y b no han cambiado desde entonces','Solo si a = b'],1,'De lo contrario, el valor guardado estaría anticuado.']],
+['¿Dónde empieza un bloque básico nuevo?',['En cada asignación a una variable','En cada línea del código fuente','En una etiqueta o detrás de un salto'],2,'Son los puntos por los que se puede entrar o salir.'],
+['¿Qué es código muerto?',['Instrucciones cuyo resultado nadie usa','Instrucciones que provocan un error al ejecutarse','Código que se ha escrito en un comentario'],0,'Si no tiene otros efectos, se puede quitar.'],
+['¿Cuándo se puede reutilizar un a + b ya calculado?',['Si el resultado se guardó en una variable temporal','Si a y b no han cambiado desde entonces','Siempre que la expresión sea idéntica'],1,'De lo contrario, el valor guardado estaría anticuado.']],
 fuentes:[['Compilador · Wikipedia','https://es.wikipedia.org/wiki/Compilador'],['Crafting Interpreters · A Map of the Territory','https://craftinginterpreters.com/a-map-of-the-territory.html']]
 })
 
@@ -1331,7 +1331,7 @@ test:[
 ['¿En qué orden se genera el código de a + b?',['El de a, el de b y la suma','La suma, el de a y el de b','Da igual'],0,'La suma necesita encontrar los dos valores en la pila.'],
 ['¿Por qué se deja un hueco en algunos saltos?',['Para ahorrar memoria','Para que el programa sea más corto','Porque el destino aún no se ha generado'],2,'Se rellena cuando se conoce la dirección.'],
 ['¿Qué debe dejar en la pila el código de una expresión?',['Nada','Exactamente un valor más','Todos los operandos'],1,'Es la promesa que permite combinar fragmentos.'],
-['¿Cuándo pueden compartir registro dos temporales?',['Si no se necesitan a la vez','Si son enteros','Nunca'],0,'Es la base de la asignación de registros por coloreado.']],
+['¿Cuándo pueden compartir registro dos temporales?',['Si no se necesitan a la vez','Si guardan el mismo tipo de dato','Si están en la misma función'],0,'Es la base de la asignación de registros por coloreado.']],
 fuentes:[['Crafting Interpreters · Compiling Expressions','https://craftinginterpreters.com/compiling-expressions.html'],['Módulo dis · Python','https://docs.python.org/es/3/library/dis.html']]
 })
 
@@ -1474,8 +1474,8 @@ errores:[
 test:[
 ['¿Cuántos valores quedan tras ejecutar una expresión válida completa?',['Ninguno','Uno por operador','Uno'],2,'Cada operación binaria retira dos y añade uno.'],
 ['¿Qué indica el contador de programa?',['Cuántas variables hay','Cuál es la próxima instrucción','Cuánto tiempo ha pasado'],1,'Un salto consiste en cambiarlo.'],
-['¿Qué guarda un marco de llamada?',['La dirección de retorno y las variables locales','El código fuente','Todas las variables del programa'],0,'Al volver se retira y se continúa donde se dejó.'],
-['¿Qué hace un compilador JIT?',['Traduce todo antes de empezar','Traduce a código máquina las partes más usadas mientras se ejecuta','Elimina la máquina virtual del ordenador'],1,'Aprovecha lo que observa durante la ejecución.'],
+['¿Qué guarda un marco de llamada?',['La dirección de retorno y las variables locales','El código de la función y el nombre de quien la llama','Todas las variables del programa'],0,'Al volver se retira y se continúa donde se dejó.'],
+['¿Qué hace un compilador JIT?',['Traduce el programa entero a código máquina antes de empezar a ejecutarlo','Traduce a código máquina las partes más usadas mientras se ejecuta','Interpreta cada instrucción sin traducir ninguna'],1,'Aprovecha lo que observa durante la ejecución.'],
 ['¿Qué ventaja da compilar para una máquina virtual?',['El programa no necesita memoria','Siempre es más rápido que el código máquina','El mismo programa funciona en distintos ordenadores'],2,'Basta con que cada uno tenga su versión de la máquina.']],
 fuentes:[['Crafting Interpreters · Chunks of Bytecode','https://craftinginterpreters.com/chunks-of-bytecode.html'],['Módulo dis · Python','https://docs.python.org/es/3/library/dis.html']]
 })

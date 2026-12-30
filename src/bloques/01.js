@@ -122,11 +122,11 @@ errores:[
 ['Tomar la ley de Moore como una ley de la naturaleza','Describe un ritmo observado de componentes por chip. No promete que cada procesador sea el doble de rápido, y el ritmo ha cambiado con los años.'],
 ['Pensar que la teoría llegó después de las máquinas','El artículo de Turing es de 1936, antes de los ordenadores electrónicos generales. Ya delimitaba qué se puede calcular y qué no.']],
 test:[
-['¿Qué distingue a un ordenador de programa almacenado?',['Que es electrónico','Que guarda instrucciones y datos en la memoria','Que tiene pantalla y teclado'],1,'Al estar en memoria, cambiar de programa es tan rápido como cargar datos nuevos.'],
-['¿Qué aportaron las tarjetas perforadas a la máquina analítica?',['Una forma de cambiar las operaciones sin rehacer la máquina','Más velocidad en las sumas','Electricidad para mover las ruedas'],0,'Igual que en el telar de Jacquard, el dibujo o el cálculo estaba en las tarjetas.'],
+['¿Qué distingue a un ordenador de programa almacenado?',['Que calcula con circuitos electrónicos en vez de ruedas','Que guarda instrucciones y datos en la memoria','Que admite pantalla y teclado'],1,'Al estar en memoria, cambiar de programa es tan rápido como cargar datos nuevos.'],
+['¿Qué aportaron las tarjetas perforadas a la máquina analítica?',['Una forma de cambiar las operaciones sin rehacer la máquina','Un almacén para guardar los resultados de cada operación','Más velocidad al sumar números grandes'],0,'Igual que en el telar de Jacquard, el dibujo o el cálculo estaba en las tarjetas.'],
 ['Una cantidad se duplica cada 3 años. ¿Por cuánto se multiplica en 12 años?',['8','12','16'],2,'Hay 12 / 3 = 4 duplicaciones, y 2^{4} = 16.'],
-['En la máquina del ejemplo, ¿qué instrucción permite repetir?',['Guardar','El salto condicional','La suma'],1,'Sin saltos, cada instrucción se ejecutaría una sola vez y en orden.'],
-['¿Cuál era el principal problema del ENIAC para cambiar de tarea?',['Había que recolocar cables e interruptores','No podía multiplicar','Solo leía texto'],0,'Calculaba deprisa, pero prepararlo para otro problema llevaba mucho tiempo.']],
+['En la máquina del ejemplo, ¿qué instrucción permite repetir?',['La suma repetida','El salto condicional','Guardar en memoria'],1,'Sin saltos, cada instrucción se ejecutaría una sola vez y en orden.'],
+['¿Cuál era el principal problema del ENIAC para cambiar de tarea?',['Había que recolocar cables e interruptores','No sabía multiplicar, solo sumar y restar','Tardaba horas en cada suma'],0,'Calculaba deprisa, pero prepararlo para otro problema llevaba mucho tiempo.']],
 fuentes:[['Computer History Museum · Cronología de los ordenadores (inglés)','https://www.computerhistory.org/timeline/computers/'],['Computer History Museum · The Stored Program (inglés)','https://www.computerhistory.org/revolution/birth-of-the-computer/4/87'],['Wikipedia · Manchester Baby (inglés)','https://en.wikipedia.org/wiki/Manchester_Baby'],['Wikipedia · Note G (inglés)','https://en.wikipedia.org/wiki/Note_G']]
 })
 
@@ -216,7 +216,7 @@ test:[
 ['¿Qué programa traduce las peticiones del sistema operativo a un modelo concreto de impresora?',['El firmware de la placa base','El controlador','El navegador'],1,'Gracias al controlador, las aplicaciones no tienen que conocer cada impresora.'],
 ['¿Cuántos MB por segundo son 400 Mbit/s?',['400','3.200','50'],2,'Se divide entre 8, porque un byte tiene ocho bits.'],
 ['Una fase ocupa la mitad del tiempo y la haces instantánea. ¿Cuánto mejora el total?',['El doble de rápido','Diez veces más rápido','No mejora'],0,'Queda la otra mitad, así que el tiempo se reduce a la mitad y no más.'],
-['¿Por qué copiar miles de archivos pequeños es más lento que copiar uno grande del mismo tamaño total?',['Porque ocupan más bits por letra','Porque se paga la espera de cada archivo','Porque la RAM se borra entre archivos'],1,'La latencia se repite una vez por archivo y acaba dominando.']],
+['¿Por qué copiar miles de archivos pequeños es más lento que copiar uno grande del mismo tamaño total?',['Porque los archivos pequeños ocupan más bits por letra','Porque se paga la espera de cada archivo','Porque la RAM se borra entre archivos'],1,'La latencia se repite una vez por archivo y acaba dominando.']],
 fuentes:[['Wikipedia · Hardware','https://es.wikipedia.org/wiki/Hardware'],['Wikipedia · Software','https://es.wikipedia.org/wiki/Software'],['Computer History Museum · Cronología de los ordenadores (inglés)','https://www.computerhistory.org/timeline/computers/']]
 })
 
@@ -314,7 +314,7 @@ test:[
 ['Si añades un bit a un campo, ¿qué pasa con los valores que caben?',['Se duplican','Aumentan en uno','Se multiplican por ocho'],0,'Cada patrón antiguo aparece con un 0 y con un 1 delante.'],
 ['¿Qué número es 1000 en binario?',['1.000','8','16'],1,'El único 1 está en la posición de peso 8.'],
 ['¿Qué es mayor, 1 GB o 1 GiB?',['1 GiB','1 GB','Son iguales'],0,'1 GiB son 1.073.741.824 bytes, un 7,4 % más que 1 GB.'],
-['El byte 01000001 aparece en un archivo. ¿Qué representa?',['Siempre la letra A','Siempre el número 65','Depende del formato con que se lea'],2,'Los bits no llevan etiqueta. El significado lo aporta el acuerdo de lectura.']],
+['El byte 01000001 aparece en un archivo. ¿Qué representa?',['Siempre la letra A, porque es su código','Siempre el número 65','Depende del formato con que se lea'],2,'Los bits no llevan etiqueta. El significado lo aporta el acuerdo de lectura.']],
 fuentes:[['Wikipedia · Byte','https://es.wikipedia.org/wiki/Byte'],['Wikipedia · Prefijo binario','https://es.wikipedia.org/wiki/Prefijo_binario'],['CS50 · Notas de la semana 0 (inglés)','https://cs50.harvard.edu/x/2020/notes/0']]
 })
 
@@ -411,7 +411,7 @@ test:[
 ['¿Cuántos bytes usa UTF-8 para la letra a sin tilde?',['1','2','4'],0,'Los primeros 128 caracteres ocupan un byte, igual que en ASCII.'],
 ['Ves «aÃ±o» en pantalla. ¿Qué ha pasado con más probabilidad?',['La fuente no tiene la ñ','Se han leído bytes UTF-8 como Latin-1','Se han leído bytes Latin-1 como UTF-8'],1,'Los dos bytes de la ñ se muestran como dos caracteres sueltos.'],
 ['Un byte empieza por 10. ¿Qué es en UTF-8?',['Una letra ASCII','El comienzo de un carácter de dos bytes','La continuación de un carácter'],2,'Los comienzos empiezan por 0, 110, 1110 o 11110.'],
-['Dos textos muestran «é» y al compararlos dan distinto. ¿Qué harías?',['Normalizar los dos a la misma forma','Cambiar la fuente','Quitar todas las tildes'],0,'Uno puede usar un punto de código y el otro dos. La normalización los iguala sin perder información.']],
+['Dos textos muestran «é» y al compararlos dan distinto. ¿Qué harías?',['Normalizar los dos a la misma forma','Cambiar a una fuente que tenga la tilde','Quitar todas las tildes de los dos'],0,'Uno puede usar un punto de código y el otro dos. La normalización los iguala sin perder información.']],
 fuentes:[['Unicode · Preguntas sobre UTF-8 y otras formas (inglés)','https://www.unicode.org/faq/utf_bom.html'],['Unicode · Preguntas sobre normalización (inglés)','https://www.unicode.org/faq/normalization'],['Wikipedia · UTF-8','https://es.wikipedia.org/wiki/UTF-8'],['Python · Módulo unicodedata (inglés)','https://docs.python.org/3/library/unicodedata.html']]
 })
 
@@ -598,11 +598,11 @@ errores:[
 ['Separar un CSV partiendo por comas sin más','Un campo entre comillas puede contener comas, como "García, Ana". Usa una biblioteca que conozca las reglas del formato.'],
 ['Esperar que comprimir dos veces ahorre el doble','Tras la primera compresión casi no quedan repeticiones. La segunda pasada solo añade otra cabecera.']],
 test:[
-['¿Qué cambia al renombrar un archivo de `.png` a `.txt`?',['Los bytes','El programa que se abre por defecto','La resolución'],1,'El contenido es idéntico. El sistema usa la extensión para elegir programa.'],
-['¿Para qué sirve el número mágico?',['Para reconocer el formato por el contenido','Para cifrar el archivo','Para saber quién lo creó'],0,'Es una marca fija al principio que permite comprobar el tipo sin mirar el nombre.'],
+['¿Qué cambia al renombrar un archivo de `.png` a `.txt`?',['Los bytes, que pasan a ser caracteres','El programa que se abre por defecto','La resolución de la imagen'],1,'El contenido es idéntico. El sistema usa la extensión para elegir programa.'],
+['¿Para qué sirve el número mágico?',['Para reconocer el formato por el contenido','Para guardar la contraseña del archivo','Para saber qué programa lo creó'],0,'Es una marca fija al principio que permite comprobar el tipo sin mirar el nombre.'],
 ['Lees un ancho de 768 donde esperabas 3. ¿Qué sospechas?',['Que la imagen está comprimida','Que falta el alfa','Que has cambiado el orden de los bytes'],2,'3 × 256 = 768. El byte bajo se ha leído como si fuera el alto.'],
-['¿Qué ventaja tiene un formato de texto?',['Ocupa siempre menos','Se puede leer y comparar con herramientas generales','No necesita codificación'],1,'Ocupa a menudo más y sí necesita codificación, pero cualquiera puede inspeccionarlo.'],
-['¿Por qué no existe un compresor sin pérdida que reduzca cualquier archivo?',['Porque no hay suficientes archivos más cortos para todos','Porque los procesadores son lentos','Porque todos los archivos tienen cabecera'],0,'Dos originales tendrían que compartir el mismo comprimido y no se podrían distinguir.']],
+['¿Qué ventaja tiene un formato de texto?',['Ocupa siempre menos que el binario equivalente','Se puede leer y comparar con herramientas generales','No necesita codificación para guardarse'],1,'Ocupa a menudo más y sí necesita codificación, pero cualquiera puede inspeccionarlo.'],
+['¿Por qué no existe un compresor sin pérdida que reduzca cualquier archivo?',['Porque no hay suficientes archivos más cortos para todos','Porque haría falta una memoria mayor que el propio archivo','Porque la cabecera ocupa más que los datos'],0,'Dos originales tendrían que compartir el mismo comprimido y no se podrían distinguir.']],
 fuentes:[['W3C · Especificación de PNG (inglés)','https://www.w3.org/TR/png-3/Overview.html'],['RFC 4180 · Formato CSV (inglés)','https://www.rfc-editor.org/info/rfc4180/'],['Wikipedia · Formato de archivo','https://es.wikipedia.org/wiki/Formato_de_archivo'],['Python · Módulo struct (inglés)','https://docs.python.org/3/library/struct.html']]
 })
 
@@ -705,8 +705,8 @@ errores:[
 test:[
 ['¿Qué forma parte de la interfaz de una función que ordena?',['El algoritmo que usa','Que devuelve los mismos elementos en orden','El nombre de sus variables internas'],1,'Es lo que se promete a quien la llama. Lo demás puede cambiar.'],
 ['Cambias la implementación sin tocar la interfaz. ¿Qué hay que modificar en los programas que la usan?',['Nada','Los nombres de las llamadas','Todas las pruebas'],0,'Esa es la ventaja principal de separar las dos cosas.'],
-['¿Qué es una fuga en una abstracción?',['Un error de memoria','Una función sin nombre','Un detalle interno que quien la usa acaba notando'],2,'Un ejemplo es la espera de la red cuando un archivo remoto se presenta como si fuera local.'],
-['¿Cuándo es mala idea unir dos trozos de código parecidos?',['Cuando cambian por motivos distintos','Cuando se usan mucho','Cuando son cortos'],0,'Un parecido casual los ataría y cada cambio en uno afectaría al otro.'],
+['¿Qué es una fuga en una abstracción?',['Memoria que se reserva y no se libera después de usarla','Una función que se llama sin haberla definido','Un detalle interno que quien la usa acaba notando'],2,'Un ejemplo es la espera de la red cuando un archivo remoto se presenta como si fuera local.'],
+['¿Cuándo es mala idea unir dos trozos de código parecidos?',['Cuando cambian por motivos distintos','Cuando se usan en muchos sitios','Cuando tienen muy pocas líneas'],0,'Un parecido casual los ataría y cada cambio en uno afectaría al otro.'],
 ['Un plano de metro deforma las distancias. ¿Qué demuestra?',['Que está mal hecho','Que abstraer depende de la pregunta','Que los mapas no son abstracciones'],1,'Para elegir transbordos, la distancia real sobra.']],
 fuentes:[['Think Python, 3.ª edición (inglés, libro abierto)','https://allendowney.github.io/ThinkPython'],['Wikipedia · Abstracción (informática)','https://es.wikipedia.org/wiki/Abstracci%C3%B3n_(inform%C3%A1tica)']]
 })
@@ -813,10 +813,10 @@ errores:[
 ['Sumar las duraciones de todas las tareas','Solo es correcto si las hace una única persona. Con trabajo en paralelo manda el camino crítico.'],
 ['Acelerar lo que no está en el camino crítico','El esfuerzo no adelanta el final. Antes de meter prisa, comprueba quién espera a quién.']],
 test:[
-['¿Cuándo puedes dejar de partir una pieza?',['Cuando ocupa una línea','Cuando se explica en una frase y sabes cómo probarla','Cuando hay una por persona'],1,'El tamaño no es el criterio. Lo es que se entienda y se pueda comprobar.'],
-['¿Qué debe decir el contrato de una pieza?',['Qué recibe, qué devuelve y qué pasa en los casos problemáticos','Qué variables usa por dentro','Quién la va a programar'],0,'Es lo que necesita saber quien la va a usar.'],
+['¿Cuándo puedes dejar de partir una pieza?',['Cuando cada persona del equipo tiene asignada una pieza','Cuando se explica en una frase y sabes cómo probarla','Cuando ya solo ocupa una línea de código'],1,'El tamaño no es el criterio. Lo es que se entienda y se pueda comprobar.'],
+['¿Qué debe decir el contrato de una pieza?',['Qué recibe, qué devuelve y qué pasa en los casos problemáticos','Qué algoritmo usa, qué variables tiene y en qué orden las cambia','Quién la va a programar y en qué plazo'],0,'Es lo que necesita saber quien la va a usar.'],
 ['Dos tareas de 4 y 6 días no dependen una de otra. ¿Cuánto duran con dos personas?',['10 días','5 días','6 días'],2,'Se hacen a la vez y se espera a la más larga.'],
-['Cambia el formato del archivo de entrada y tienes que tocar cinco funciones. ¿Qué indica?',['Que el detalle del formato no estaba aislado','Que faltan comentarios','Que hay pocas funciones'],0,'Ese conocimiento debería vivir en una sola pieza.'],
+['Cambia el formato del archivo de entrada y tienes que tocar cinco funciones. ¿Qué indica?',['Que el detalle del formato no estaba aislado','Que faltan comentarios que expliquen el formato','Que hay pocas funciones y son muy largas'],0,'Ese conocimiento debería vivir en una sola pieza.'],
 ['Has probado cada pieza por separado y todas funcionan. ¿Qué falta?',['Nada más','Alguna prueba del conjunto','Volver a probar cada una dos veces'],1,'Las piezas pueden ser correctas y no encajar porque entienden de forma distinta un contrato.']],
 fuentes:[['Think Python, 3.ª edición (inglés, libro abierto)','https://allendowney.github.io/ThinkPython'],['Wikipedia · Divide y vencerás','https://es.wikipedia.org/wiki/Divide_y_vencer%C3%A1s']]
 })
@@ -937,9 +937,9 @@ errores:[
 test:[
 ['¿Qué hace x ← x + 1?',['Comprueba si x es igual a x + 1','Calcula x + 1 y lo guarda en x','Es una igualdad imposible y da error'],1,'La flecha es una orden. Primero se evalúa la derecha y luego se guarda.'],
 ['¿Cuál es la traducción de PARA i DESDE 1 HASTA n, con n incluido?',['`range(1, n)`','`range(n)`','`range(1, n + 1)`'],2,'`range` no incluye el límite superior, así que hay que sumar 1.'],
-['¿Qué aporta un invariante que no da una traza?',['Un argumento que vale para todas las entradas','Más velocidad','Menos variables'],0,'La traza solo comprueba los datos que has elegido.'],
+['¿Qué aporta un invariante que no da una traza?',['Un argumento que vale para todas las entradas','Una medida del tiempo que tarda el algoritmo','La lista de valores de cada variable'],0,'La traza solo comprueba los datos que has elegido.'],
 ['MIENTRAS n > 0 HACER n ← n − 2, empezando con n = 5. ¿Cuánto vale n al salir?',['0','−1','1'],1,'Pasa por 3, 1 y −1. Con 1 todavía entra.'],
-['¿Qué lista conviene probar primero para encontrar errores en un algoritmo de dos menores?',['Una muy larga','Una ya ordenada','Una con empate en cabeza'],2,'El empate obliga a decidir y distingue entre `<` y `<=`. Las listas largas repiten el caso normal.']],
+['¿Qué lista conviene probar primero para encontrar errores en un algoritmo de dos menores?',['Una de un millón de elementos','Una que ya está ordenada','Una con empate en cabeza'],2,'El empate obliga a decidir y distingue entre `<` y `<=`. Las listas largas repiten el caso normal.']],
 fuentes:[['Wikipedia · Pseudocódigo','https://es.wikipedia.org/wiki/Pseudoc%C3%B3digo'],['CS50 · Notas de la semana 0 (inglés)','https://cs50.harvard.edu/x/2020/notes/0'],['Think Python, 3.ª edición (inglés, libro abierto)','https://allendowney.github.io/ThinkPython']]
 })
 
@@ -1038,8 +1038,8 @@ errores:[
 test:[
 ['Un detector médico no avisa a una persona enferma. ¿Qué tipo de error es?',['Falso positivo','Falso negativo','Verdadero negativo'],1,'La condición existía y el sistema dijo que no.'],
 ['¿Qué contraste mínimo pide el nivel AA para texto normal?',['3 a 1','7 a 1','4,5 a 1'],2,'3 a 1 es para texto grande y 7 a 1 es el nivel AAA.'],
-['¿Basta con quitar la columna de género para que un modelo no discrimine por género?',['No, otras variables pueden contener esa información','Sí, el modelo ya no puede saberlo','Sí, si el acierto es alto'],0,'Además, sin ese dato no se puede medir si hay diferencias.'],
+['¿Basta con quitar la columna de género para que un modelo no discrimine por género?',['No, otras variables pueden contener esa información','Sí, porque el modelo ya no puede saber el género de nadie','Sí, siempre que el porcentaje de aciertos sea alto'],0,'Además, sin ese dato no se puede medir si hay diferencias.'],
 ['¿Quién forma parte de las personas afectadas por un sistema de reconocimiento facial en una estación?',['Solo quien lo compra','Solo quien lo maneja','También quien pasa por allí'],2,'Quien no usa el sistema puede ser quien más sufra sus errores.'],
-['¿Qué relación hay entre legal y ético?',['Son lo mismo','La ley marca un mínimo y puede quedar algo por valorar','La ética solo importa si no hay ley'],1,'Una práctica puede cumplir la norma y aun así causar un daño evitable.']],
+['¿Qué relación hay entre legal y ético?',['Son lo mismo, porque la ley recoge todo lo que está mal','La ley marca un mínimo y puede quedar algo por valorar','La ética solo se aplica donde aún no hay ley'],1,'Una práctica puede cumplir la norma y aun así causar un daño evitable.']],
 fuentes:[['ACM · Código de ética, en español','https://www.acm.org/about-acm/code-of-ethics-in-spanish'],['W3C · Contraste mínimo, explicación del criterio (inglés)','https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum'],['W3C · Consejos de diseño accesible (inglés)','https://www.w3.org/WAI/tips/designing/'],['Wikipedia · Accesibilidad web','https://es.wikipedia.org/wiki/Accesibilidad_web']]
 })

@@ -106,9 +106,9 @@ errores:[
 test:[
 ['En una lista de sueldos, el mayor se multiplica por diez. ¿Qué ocurre?',['Cambian la media y la mediana','Cambia la media y no la mediana','Cambia la mediana y no la media'],1,'El orden no varía, así que el valor central sigue siendo el mismo.'],
 ['Sumas 5 a todos los datos. ¿Qué pasa con la desviación típica?',['Aumenta en 5','No cambia','Se multiplica por 5'],1,'Las distancias entre datos son las mismas.'],
-['El percentil 90 de una prueba es 72 puntos. ¿Qué significa?',['Que el 90 % sacó 72 puntos o menos','Que el 72 % sacó 90','Que se acertó el 90 %'],0,'Un percentil es un valor que deja por debajo ese porcentaje de los datos.'],
+['El percentil 90 de una prueba es 72 puntos. ¿Qué significa?',['Que el 90 % sacó 72 puntos o menos','Que el 72 % sacó 90 puntos o menos','Que se acertó el 90 % de las preguntas'],0,'Un percentil es un valor que deja por debajo ese porcentaje de los datos.'],
 ['¿Qué mide el rango intercuartílico?',['La distancia entre el máximo y el mínimo','La anchura de la mitad central de los datos','La media de los cuartiles'],1,'Es Q3 − Q1, y no le afectan los extremos.'],
-['¿Qué enseñan los datos de Anscombe?',['Que la media no sirve','Que hay que dibujar los datos además de resumirlos','Que siempre hay errores de medida'],1,'Cuatro conjuntos muy distintos comparten casi todos sus resúmenes.']],
+['¿Qué enseñan los datos de Anscombe?',['Que la media y la varianza están mal definidas','Que hay que dibujar los datos además de resumirlos','Que siempre hay errores al medir los datos'],1,'Cuatro conjuntos muy distintos comparten casi todos sus resúmenes.']],
 fuentes:[['OpenStax · Medidas de la dispersión de los datos','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/2-7-medidas-de-la-dispersion-de-los-datos'],['Wikipedia · Cuarteto de Anscombe','https://es.wikipedia.org/wiki/Cuarteto_de_Anscombe'],['Python · Módulo statistics (inglés)','https://docs.python.org/3/library/statistics.html']]
 })
 
@@ -299,11 +299,11 @@ errores:[
 ['Contar dos veces la misma prueba','Dos avisos que miran el mismo dato no son independientes. Multiplicar sus razones exagera la certeza.'],
 ['Pensar que la previa es un capricho','Es información: frecuencias pasadas, estudios. Conviene explicar de dónde sale y ver cuánto cambia el resultado al variarla.']],
 test:[
-['¿Qué es la probabilidad a priori?',['La que asignas antes de ver la prueba','La de acertar con la prueba','La que queda después'],0,'Resume lo que se sabía hasta ese momento.'],
+['¿Qué es la probabilidad a priori?',['La que asignas antes de ver la prueba','La de que la prueba dé positivo','La que queda después de ver la prueba'],0,'Resume lo que se sabía hasta ese momento.'],
 ['Un detector no cambia, pero el suceso se vuelve diez veces más raro. ¿Qué pasa con la probabilidad de que un aviso sea correcto?',['Sube','Se mantiene','Baja'],2,'Hay menos aciertos y casi las mismas falsas alarmas.'],
 ['Una prueba es igual de probable si la hipótesis es cierta que si es falsa. ¿Cómo cambia tu opinión?',['Se duplica','No cambia','Pasa al 50 %'],1,'La razón de verosimilitudes es 1 y no aporta información.'],
 ['De 1.000 correos, 100 son basura. El filtro marca 80 de ellos y 45 normales. ¿Qué parte de los marcados es basura?',['80 %','64 %','95 %'],1,'80/125 = 64 %. El 80 % es la parte de la basura que se detecta.'],
-['¿Qué supone el clasificador bayesiano ingenuo?',['Que todas las clases son igual de frecuentes','Que las características son independientes dentro de cada clase','Que no hay errores en los datos'],1,'Por eso multiplica sus probabilidades sin más.']],
+['¿Qué supone el clasificador bayesiano ingenuo?',['Que todas las clases aparecen con la misma frecuencia en los datos','Que las características son independientes dentro de cada clase','Que ninguna característica tiene errores'],1,'Por eso multiplica sus probabilidades sin más.']],
 fuentes:[['Wikipedia · Teorema de Bayes','https://es.wikipedia.org/wiki/Teorema_de_Bayes'],['OpenStax · Probabilidad: repaso de fórmulas','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/3-repaso-de-formulas']]
 })
 
@@ -526,7 +526,7 @@ test:[
 ['Cuentas cuántos de 50 usuarios pulsan un botón, con la misma probabilidad y sin influirse. ¿Qué modelo usas?',['Binomial','Geométrica','Normal exacta'],0,'Número fijo de intentos independientes y dos resultados posibles.'],
 ['Un suceso tiene probabilidad 0,05 por intento. ¿Cuántos intentos esperas de media hasta el primero?',['5','20','95'],1,'1/0,05 = 20.'],
 ['¿Qué porcentaje aproximado queda a menos de una desviación típica de la media en una normal?',['50 %','68 %','95 %'],1,'El 95 % corresponde a dos desviaciones.'],
-['¿Qué afirma el teorema central del límite?',['Que con muchos datos todos se vuelven normales','Que la media de muchas variables independientes es aproximadamente normal','Que la mediana y la media coinciden'],1,'Con más datos ves mejor la forma original, que puede no ser una campana.'],
+['¿Qué afirma el teorema central del límite?',['Que cualquier variable se vuelve normal cuando se reúnen muchos datos','Que la media de muchas variables independientes es aproximadamente normal','Que la media y la mediana coinciden en muestras grandes'],1,'Con más datos ves mejor la forma original, que puede no ser una campana.'],
 ['Una Poisson tiene media 9. ¿Cuál es su desviación típica?',['9','4,5','3'],2,'La varianza es igual a la media, y la raíz de 9 es 3.']],
 fuentes:[['OpenStax · Variables aleatorias discretas: repaso de fórmulas','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/4-repaso-de-formulas'],['Wikipedia · Distribución binomial','https://es.wikipedia.org/wiki/Distribuci%C3%B3n_binomial'],['Wikipedia · Distribución normal','https://es.wikipedia.org/wiki/Distribuci%C3%B3n_normal']]
 })
@@ -628,8 +628,8 @@ test:[
 ['¿Qué reduce aumentar el tamaño de una muestra aleatoria?',['El sesgo','La variación debida al azar','Las preguntas mal formuladas'],1,'El sesgo depende de cómo se elige y de cómo se mide.'],
 ['Estudias la vida útil de una marca mirando solo coches que aún circulan. ¿Qué sesgo hay?',['De supervivencia','De no respuesta','Ninguno'],0,'Los que se averiaron pronto ya no están para contarlo.'],
 ['Quieres asegurar que cada comunidad autónoma esté representada. ¿Qué muestreo usas?',['De conveniencia','Estratificado','Por conglomerados con 3 comunidades'],1,'Se sortea dentro de cada comunidad, así que todas aparecen.'],
-['En una tabla, A gana en cada grupo y B gana en total. ¿Qué ha pasado?',['Un error de suma','Que los grupos se reparten de forma distinta entre A y B','Que la muestra es pequeña'],1,'Es la paradoja de Simpson.'],
-['¿Qué permite hablar de causa y efecto?',['Una muestra muy grande','Repartir al azar qué recibe cada participante','Ponderar por edad'],1,'El sorteo equilibra, de media, todas las demás diferencias entre los grupos.']],
+['En una tabla, A gana en cada grupo y B gana en total. ¿Qué ha pasado?',['Que la muestra es demasiado pequeña para que cuadren los totales','Que los grupos se reparten de forma distinta entre A y B','Que alguien ha sumado mal una de las filas'],1,'Es la paradoja de Simpson.'],
+['¿Qué permite hablar de causa y efecto?',['Reunir una muestra muy grande de participantes','Repartir al azar qué recibe cada participante','Ponderar los resultados por edad'],1,'El sorteo equilibra, de media, todas las demás diferencias entre los grupos.']],
 fuentes:[['Wikipedia · Sesgo muestral','https://es.wikipedia.org/wiki/Sesgo_muestral'],['Wikipedia · Paradoja de Simpson','https://es.wikipedia.org/wiki/Paradoja_de_Simpson'],['Wikipedia · The Literary Digest (inglés)','https://en.wikipedia.org/wiki/The_Literary_Digest'],['OpenStax · Muestreo y datos: repaso del capítulo','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-repaso-del-capitulo']]
 })
 
@@ -735,10 +735,10 @@ errores:[
 ['Pensar que el margen incluye los sesgos','Solo mide el azar del muestreo. Una mala muestra no mejora por tener un margen pequeño.'],
 ['Creer que doblar la muestra reduce el margen a la mitad','Lo divide entre √2, es decir, lo reduce un 29 %.']],
 test:[
-['¿Qué garantiza un procedimiento con el 95 % de confianza?',['Que al repetirlo muchas veces, cerca del 95 % de los intervalos contienen el valor real','Que el valor real está en este intervalo con probabilidad 0,95','Que el 95 % de los datos está dentro'],0,'La garantía es sobre el método a largo plazo.'],
+['¿Qué garantiza un procedimiento con el 95 % de confianza?',['Que al repetirlo muchas veces, cerca del 95 % de los intervalos contienen el valor real','Que el valor real está dentro de este intervalo concreto con una probabilidad de 0,95','Que el 95 % de los datos de la muestra queda dentro del intervalo'],0,'La garantía es sobre el método a largo plazo.'],
 ['Pasas del 95 % al 99 % de confianza con los mismos datos. ¿Qué hace el intervalo?',['Se estrecha','Se ensancha','No cambia'],1,'Para acertar más veces hay que abarcar más.'],
 ['Quieres un margen tres veces menor. ¿Cuántos datos necesitas?',['El triple','Seis veces más','Nueve veces más'],2,'El margen es proporcional a 1/√n.'],
-['Con 12 datos, ¿por qué se usa t en vez de 1,96?',['Porque la desviación típica también es una estimación','Porque los datos son discretos','Porque da intervalos más estrechos'],0,'Con pocos datos, s puede alejarse bastante de σ, y el factor lo compensa siendo mayor.'],
+['Con 12 datos, ¿por qué se usa t en vez de 1,96?',['Porque la desviación típica también es una estimación','Porque con pocos datos la media muestral ya no es una variable aleatoria','Porque da intervalos más estrechos con pocos datos'],0,'Con pocos datos, s puede alejarse bastante de σ, y el factor lo compensa siendo mayor.'],
 ['Una encuesta en la web de un club da un 90 % ± 1 %. ¿Qué te preocupa más?',['Que el margen es demasiado grande','Que solo votó quien quiso','Que falta un decimal'],1,'El margen es pequeño y no protege del sesgo de selección.']],
 fuentes:[['OpenStax · La media de una población con la distribución t de Student','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-2-la-media-de-una-poblacion-utilizando-la-distribucion-t-de-student'],['OpenStax · Intervalos de confianza: repaso de fórmulas','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-de-formulas'],['Wikipedia · Intervalo de confianza','https://es.wikipedia.org/wiki/Intervalo_de_confianza']]
 })
@@ -853,7 +853,7 @@ test:[
 ['Un estudio da p = 0,40. ¿Qué puedes concluir?',['Que no hay efecto','Que H_{0} tiene un 40 % de probabilidad','Que los datos son compatibles con H_{0}'],2,'Compatible no significa demostrada. También pueden serlo con un efecto moderado.'],
 ['¿Qué aumenta la potencia?',['Tener más datos','Bajar α','Tener más ruido'],0,'Bajar α exige más evidencia y reduce la potencia si no cambia nada más.'],
 ['Con diez millones de usuarios, una diferencia de 0,01 puntos tiene p < 0,001. ¿Qué falta por valorar?',['Nada, es definitivo','Si ese tamaño importa en la práctica','Si la muestra es suficiente'],1,'Significativo y relevante son cosas distintas.'],
-['Pruebas 40 variables y publicas la única con p < 0,05. ¿Qué ocurre?',['Es un hallazgo sólido','Es lo que cabría esperar por azar aunque no hubiera nada','El valor p está mal calculado'],1,'Con 40 contrastes sin efecto se esperan dos falsos positivos de media.']],
+['Pruebas 40 variables y publicas la única con p < 0,05. ¿Qué ocurre?',['Es un hallazgo sólido, porque ha superado el umbral de 0,05','Es lo que cabría esperar por azar aunque no hubiera nada','El valor p está mal calculado en las otras 39'],1,'Con 40 contrastes sin efecto se esperan dos falsos positivos de media.']],
 fuentes:[['OpenStax · Ejemplos completos de pruebas de hipótesis','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-5-informacion-adicional-y-ejemplos-de-pruebas-de-hipotesis-completas'],['OpenStax · Pruebas de hipótesis: introducción','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/9-introduccion'],['Wikipedia · Contraste de hipótesis','https://es.wikipedia.org/wiki/Contraste_de_hip%C3%B3tesis']]
 })
 
@@ -946,10 +946,10 @@ errores:[
 ['Predecir lejos de los datos','La recta sigue hasta el infinito. La realidad se agota mucho antes.'],
 ['Invertir la recta para predecir x','La recta de y según x no es la misma que la de x según y, salvo si los puntos están perfectamente alineados. Para predecir x hay que ajustar de nuevo.']],
 test:[
-['¿Qué minimiza la regresión por mínimos cuadrados?',['La suma de los residuos','La suma de los cuadrados de los residuos','La distancia al origen'],1,'La suma simple sería cero con muchas rectas malas.'],
-['La recta es ŷ = 20 − 3x. ¿Qué significa el −3?',['Que la predicción baja 3 por cada unidad de x','Que y vale −3 cuando x es 0','Que la correlación es −3'],0,'La correlación siempre está entre −1 y 1.'],
+['¿Qué minimiza la regresión por mínimos cuadrados?',['La suma de los residuos con su signo','La suma de los cuadrados de los residuos','La distancia de la recta al origen'],1,'La suma simple sería cero con muchas rectas malas.'],
+['La recta es ŷ = 20 − 3x. ¿Qué significa el −3?',['Que la predicción baja 3 por cada unidad de x','Que la correlación entre x e y vale −3','Que y vale −3 cuando x es 0'],0,'La correlación siempre está entre −1 y 1.'],
 ['Los residuos forman una U. ¿Qué indica?',['Que el ajuste es perfecto','Que la relación no es lineal','Que faltan decimales'],1,'La recta falla de forma sistemática en el centro y en los extremos.'],
-['¿Por qué punto pasa siempre la recta de mínimos cuadrados con ordenada?',['Por el origen','Por el primer dato','Por el punto de las medias'],2,'Se deduce de a = ȳ − b · x̄.'],
+['¿Por qué punto pasa siempre la recta de mínimos cuadrados con ordenada?',['Por el origen de coordenadas','Por el primer dato de la tabla','Por el punto de las medias'],2,'Se deduce de a = ȳ − b · x̄.'],
 ['Los barrios con más bomberos en un incendio tienen más daños. ¿Qué explica mejor la relación?',['Los bomberos causan daños','El tamaño del incendio influye en las dos cosas','Es imposible que estén relacionados'],1,'Una tercera variable explica a la vez el número de bomberos y los daños.']],
 fuentes:[['OpenStax · La ecuación de regresión','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-3-la-ecuacion-de-regresion'],['Wikipedia · Regresión lineal','https://es.wikipedia.org/wiki/Regresi%C3%B3n_lineal'],['Wikipedia · Cuarteto de Anscombe','https://es.wikipedia.org/wiki/Cuarteto_de_Anscombe']]
 })
@@ -1058,7 +1058,7 @@ test:[
 ['Multiplicas por 100 las repeticiones. ¿Qué pasa con el error?',['Se divide entre 100','Se divide entre 10','Se divide entre 50'],1,'El error baja con la raíz cuadrada de n.'],
 ['¿Para qué sirve fijar la semilla?',['Para que el resultado sea exacto','Para poder repetir la misma simulación','Para que los números sean más aleatorios'],1,'La misma semilla produce la misma secuencia.'],
 ['¿Cuándo destaca Montecarlo frente a una rejilla de puntos?',['Con muchas variables','Con una sola variable','Cuando se necesitan diez decimales'],0,'La rejilla crece de forma exponencial con el número de variables.'],
-['Dos personas simulan lo mismo con n = 1.000 y obtienen 0,31 y 0,29. ¿Qué significa?',['Que una se ha equivocado','Que es la variación normal del azar','Que el método no converge'],1,'El error típico ronda 0,015, así que la diferencia es esperable.'],
+['Dos personas simulan lo mismo con n = 1.000 y obtienen 0,31 y 0,29. ¿Qué significa?',['Que una de las dos ha programado mal la simulación','Que es la variación normal del azar','Que el método no converge'],1,'El error típico ronda 0,015, así que la diferencia es esperable.'],
 ['¿Qué no arregla aumentar n?',['El ruido de la estimación','Un modelo con supuestos falsos','Un margen demasiado ancho'],1,'La simulación converge a la respuesta del modelo, sea bueno o malo.']],
 fuentes:[['Wikipedia · Método de Montecarlo','https://es.wikipedia.org/wiki/M%C3%A9todo_de_Montecarlo'],['Python · Módulo random (inglés)','https://docs.python.org/3/library/random.html'],['OpenStax · Intervalos de confianza: repaso de fórmulas','https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-repaso-de-formulas']]
 })

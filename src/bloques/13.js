@@ -110,7 +110,7 @@ errores:[
 test:[
 ['¿Cuántas palabras binarias de longitud 2 terminan en 1?',['1','2','4'],1,'Son 01 y 11.'],
 ['¿Cuántos elementos tiene {ε}?',['Uno','Cero','Infinitos'],0,'Contiene la palabra vacía, que es una palabra.'],
-['¿Qué es Σ*?',['El alfabeto repetido una vez','Las palabras de longitud 1','Todas las palabras finitas sobre Σ, incluida ε'],2,'Es la unión de todas las longitudes desde cero.'],
+['¿Qué es Σ*?',['Las palabras que repiten un mismo símbolo de Σ','El conjunto de símbolos de Σ más la palabra ε','Todas las palabras finitas sobre Σ, incluida ε'],2,'Es la unión de todas las longitudes desde cero.'],
 ['¿Qué da ∅ concatenado con L?',['L','∅','{ε}'],1,'No hay ninguna palabra que poner delante.'],
 ['¿Por qué hay lenguajes sin ningún programa que los reconozca?',['Porque hay más lenguajes que programas','Porque los ordenadores son lentos','Porque faltan símbolos'],0,'Los programas se pueden enumerar en una lista y los lenguajes no.']],
 fuentes:[['Lenguaje formal · Wikipedia','https://es.wikipedia.org/wiki/Lenguaje_formal'],['Introducción a la teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
@@ -231,7 +231,7 @@ test:[
 ['¿Qué recuerda un autómata finito de lo que ya ha leído?',['Toda la palabra','Cuántos símbolos de cada tipo','Solo su estado actual'],2,'Toda su memoria es ese estado, elegido entre un número fijo.'],
 ['¿Cuándo se acepta una palabra?',['Al pasar por primera vez por un estado final','Si el estado tras leerla entera es de aceptación','Si vuelve al estado inicial'],1,'Los estados intermedios no cuentan.'],
 ['¿Cuál de estos lenguajes NO reconoce ningún autómata finito?',['Palabras que terminan en 01','Números binarios múltiplos de 3','n ceros seguidos de n unos'],2,'Exige recordar una cantidad sin límite.'],
-['¿Qué es un estado trampa?',['Uno del que ya no se sale y que rechaza','El estado inicial','Uno sin nombre'],0,'Recoge las palabras que ya no tienen arreglo.']],
+['¿Qué es un estado trampa?',['Uno del que ya no se sale y que rechaza','Uno de aceptación del que no se puede salir','El estado al que se vuelve al empezar'],0,'Recoge las palabras que ya no tienen arreglo.']],
 fuentes:[['Autómata finito determinista · Wikipedia','https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito_determinista'],['Teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
 })
 
@@ -354,11 +354,11 @@ errores:[
 ['Intercambiar estados finales para obtener el lenguaje contrario','Con un AFN no funciona: una palabra puede tener ramas de los dos tipos. Primero hay que determinizar.'],
 ['Creer que adivina de verdad','Es una definición. El programa explora el conjunto de posibilidades.']],
 test:[
-['¿Cuándo acepta un AFN?',['Si todas las ramas aceptan','Si al menos una rama consume la palabra y acaba en un estado final','Si ninguna rama muere'],1,'Las ramas que fallan no perjudican.'],
+['¿Cuándo acepta un AFN?',['Si todas las ramas consumen la palabra y acaban en un estado final','Si al menos una rama consume la palabra y acaba en un estado final','Si alguna rama pasa por un estado final en algún momento'],1,'Las ramas que fallan no perjudican.'],
 ['¿Qué puede reconocer un AFN que no pueda un AFD?',['Nada','Los palíndromos','n ceros seguidos de n unos'],0,'Tienen la misma potencia. Solo cambia el tamaño.'],
-['En la construcción de subconjuntos, ¿qué representa cada estado del AFD?',['Un estado del AFN','Una palabra','Un conjunto de estados del AFN'],2,'Son los lugares en los que podría estar la máquina original.'],
+['En la construcción de subconjuntos, ¿qué representa cada estado del AFD?',['Un único estado del AFN sin sus transiciones ε','Una palabra leída hasta ahí','Un conjunto de estados del AFN'],2,'Son los lugares en los que podría estar la máquina original.'],
 ['¿Qué pasa con una rama que no tiene flecha para el símbolo leído?',['Vuelve al inicio','Muere','Acepta'],1,'Esa apuesta queda descartada.'],
-['¿Cuánto puede crecer el número de estados al determinizar?',['Hasta 2 elevado al número de estados','Como mucho el doble','Nunca crece'],0,'Hay lenguajes en los que ese crecimiento es inevitable.']],
+['¿Cuánto puede crecer el número de estados al determinizar?',['Hasta 2 elevado al número de estados','Como mucho, el doble de los que tenía el AFN','Nunca crece, se queda igual o baja'],0,'Hay lenguajes en los que ese crecimiento es inevitable.']],
 fuentes:[['Autómata finito no determinista · Wikipedia','https://es.wikipedia.org/wiki/Aut%C3%B3mata_finito_no_determinista'],['Teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
 })
 
@@ -459,9 +459,9 @@ errores:[
 ['Repetir dentro de una repetición','Patrones como `(a+)+$` pueden bloquear algunos motores con textos cortos que no encajan.']],
 test:[
 ['¿Qué palabra pertenece a (0|1)*01?',['1101','110','ε'],0,'Es 11 seguido de 01.'],
-['¿Qué describe `ab*`?',['Repeticiones de ab','Una a seguida de cero o más bes','Una a o varias bes'],1,'La estrella solo afecta a la b.'],
+['¿Qué describe `ab*`?',['Cero o más repeticiones del par ab','Una a seguida de cero o más bes','Una a seguida de una o más bes'],1,'La estrella solo afecta a la b.'],
 ['¿Qué función comprueba que el texto entero encaja?',['re.search','re.findall','re.fullmatch'],2,'Las otras aceptan que sobre texto.'],
-['¿Qué NO se puede describir con una expresión regular clásica?',['Textos con longitud par','Paréntesis anidados a cualquier profundidad','Textos sin vocales'],1,'Hay que recordar cuántos siguen abiertos, sin límite.'],
+['¿Qué NO se puede describir con una expresión regular clásica?',['Textos con un número par de letras','Paréntesis anidados a cualquier profundidad','Textos que no contienen ninguna vocal'],1,'Hay que recordar cuántos siguen abiertos, sin límite.'],
 ['¿Qué relación hay entre expresiones regulares y autómatas finitos?',['Describen los mismos lenguajes','Las expresiones son más potentes','Los autómatas son más potentes'],0,'Es el teorema de Kleene.']],
 fuentes:[['Expresiones regulares · Guía de Python','https://docs.python.org/es/3/howto/regex.html'],['Expresión regular · Wikipedia','https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular']]
 })
@@ -584,8 +584,8 @@ errores:[
 ['Describir igualdad con repeticiones separadas','S → AB, A → aA | ε, B → bB | ε da a*b*, donde las cantidades no tienen por qué coincidir.']],
 test:[
 ['Usas S → aSb dos veces y después S → ε. ¿Qué obtienes?',['aabb','abab','aSb'],0,'aSb, aaSbb, aabb.'],
-['¿Cuándo es ambigua una gramática?',['Si tiene muchas reglas','Si alguna palabra tiene dos árboles distintos','Si genera infinitas palabras'],1,'La estructura, y con ella el significado, quedaría sin decidir.'],
-['¿Por qué separar E, T y F en la gramática de expresiones?',['Para que haya menos reglas','Para permitir letras','Para que el producto quede por debajo de la suma en el árbol'],2,'Cada nivel es una prioridad.'],
+['¿Cuándo es ambigua una gramática?',['Si dos reglas distintas empiezan por el mismo símbolo','Si alguna palabra tiene dos árboles distintos','Si genera infinitas palabras'],1,'La estructura, y con ella el significado, quedaría sin decidir.'],
+['¿Por qué separar E, T y F en la gramática de expresiones?',['Para que la suma se calcule antes que el producto si no hay paréntesis','Para que la gramática tenga menos reglas en total','Para que el producto quede por debajo de la suma en el árbol'],2,'Cada nivel es una prioridad.'],
 ['¿Qué puede describir una gramática y no una expresión regular?',['Paréntesis anidados','Palabras que empiezan por a','Números de tres cifras'],0,'La recursión empareja cada apertura con su cierre.'],
 ['¿Qué son los terminales?',['Los símbolos que aún hay que sustituir','Las reglas sin salida','Los símbolos que forman la palabra final'],2,'La derivación acaba cuando solo quedan terminales.']],
 fuentes:[['Gramática libre de contexto · Wikipedia','https://es.wikipedia.org/wiki/Gram%C3%A1tica_libre_de_contexto'],['Especificación completa de la gramática · Python','https://docs.python.org/es/3/reference/grammar.html']]
@@ -700,9 +700,9 @@ errores:[
 ['Leer debajo de la cima','No está permitido. Si lo necesitas, el lenguaje quizá no sea independiente del contexto.'],
 ['Dar por hecho que determinista y no determinista equivalen','Con pila no es cierto.']],
 test:[
-['¿Por qué se rechaza `)(`?',['Por tener cantidades distintas','Porque el primer cierre no tiene ninguna apertura','Porque es demasiado corta'],1,'La pila está vacía cuando llega el cierre.'],
+['¿Por qué se rechaza `)(`?',['Porque tiene distinto número de aperturas y de cierres','Porque el primer cierre no tiene ninguna apertura','Porque la pila acaba llena'],1,'La pila está vacía cuando llega el cierre.'],
 ['¿Qué parte de la pila ve el autómata?',['Solo la cima','Todos sus elementos','El fondo'],0,'Para ver lo de debajo hay que quitar lo de encima.'],
-['¿Qué lenguajes reconocen los autómatas de pila no deterministas?',['Solo los regulares','Los independientes del contexto','Todos'],1,'Los mismos que describen esas gramáticas.'],
+['¿Qué lenguajes reconocen los autómatas de pila no deterministas?',['Solo los regulares, igual que los finitos','Los independientes del contexto','Todos los que reconoce un ordenador'],1,'Los mismos que describen esas gramáticas.'],
 ['¿Qué lenguaje no se puede reconocer con una pila?',['Paréntesis equilibrados','n ceros y n unos','n ceros, n unos y n doses'],2,'La pila se gasta con la primera comparación.'],
 ['¿Para qué se necesita adivinar en los palíndromos pares?',['Para saber dónde está la mitad','Para elegir el alfabeto','Para vaciar la pila'],0,'Leyendo de izquierda a derecha no se sabe hasta el final.']],
 fuentes:[['Autómata con pila · Wikipedia','https://es.wikipedia.org/wiki/Aut%C3%B3mata_con_pila'],['Teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
@@ -840,9 +840,9 @@ errores:[
 ['Decir que la tesis está demostrada','Conecta una idea intuitiva con una definición. Hay mucha evidencia, no una demostración.']],
 test:[
 ['Tras sumar uno en unario a 111, ¿qué queda en la cinta?',['1111','112','1000'],0,'Se añade una marca al final.'],
-['¿Qué puede hacer esta máquina que no puede un autómata de pila?',['Leer símbolos','Volver a cualquier casilla sin borrar las demás','Tener estados'],1,'La cinta se recorre en los dos sentidos.'],
-['¿Qué hace una máquina universal?',['Resolver cualquier problema','Funcionar sin cinta','Simular cualquier máquina a partir de su descripción'],2,'La descripción se le da como un dato más.'],
-['¿Qué afirma la tesis de Church y Turing?',['Que todo problema tiene solución','Que lo calculable de forma mecánica lo calcula una máquina de Turing','Que los ordenadores son infinitos'],1,'No amplía los límites: dice que son los mismos para todos.'],
+['¿Qué puede hacer esta máquina que no puede un autómata de pila?',['Aceptar lenguajes con infinitas palabras distintas','Volver a cualquier casilla sin borrar las demás','Leer la entrada símbolo a símbolo'],1,'La cinta se recorre en los dos sentidos.'],
+['¿Qué hace una máquina universal?',['Resolver cualquier problema que se pueda enunciar','Decidir si otra máquina va a parar','Simular cualquier máquina a partir de su descripción'],2,'La descripción se le da como un dato más.'],
+['¿Qué afirma la tesis de Church y Turing?',['Que una máquina de Turing puede resolver cualquier problema que esté bien definido','Que lo calculable de forma mecánica lo calcula una máquina de Turing','Que todo programa acaba parando si tiene memoria suficiente'],1,'No amplía los límites: dice que son los mismos para todos.'],
 ['¿Qué aporta tener varias cintas?',['Más velocidad, pero no más potencia','Resolver problemas imposibles','Nada en absoluto'],0,'Una sola cinta puede simularlas con más pasos.']],
 fuentes:[['Máquina de Turing · Wikipedia','https://es.wikipedia.org/wiki/M%C3%A1quina_de_Turing'],['Teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
 })
@@ -970,11 +970,11 @@ errores:[
 ['Interpretar la espera como un no','Un reconocedor que aún no ha contestado no ha dicho nada.'],
 ['Pensar en una sola entrada','Indecidible significa que no hay un algoritmo para **todas**. Muchos casos concretos tienen respuesta.']],
 test:[
-['¿Qué garantiza que termine un recorrido símbolo a símbolo de una entrada finita?',['Que los símbolos pendientes disminuyen en cada paso','Que siempre se encuentra lo buscado','Que el alfabeto es pequeño'],0,'Es una cantidad entera que baja y no puede ser negativa.'],
+['¿Qué garantiza que termine un recorrido símbolo a símbolo de una entrada finita?',['Que los símbolos pendientes disminuyen en cada paso','Que siempre se acaba encontrando el símbolo que se buscaba','Que el alfabeto tiene pocos símbolos'],0,'Es una cantidad entera que baja y no puede ser negativa.'],
 ['¿Qué puede pasar con un reconocedor cuando la respuesta es no?',['Que diga que sí','Que no termine nunca','Que borre la entrada'],1,'Solo está garantizado que termina con las respuestas afirmativas.'],
 ['Se reduce A a B y se sabe que A es indecidible. ¿Qué se concluye?',['Nada sobre B','B es decidible','B es indecidible'],2,'Si B se pudiera decidir, también A.'],
 ['Un problema y su contrario son reconocibles. ¿Qué se deduce?',['Que es decidible','Que es indecidible','Que es regular'],0,'Se ejecutan los dos por turnos y uno contestará.'],
-['¿Es decidible quién gana el ajedrez con juego perfecto?',['No, porque hay demasiadas partidas','Sí, en teoría, porque las posiciones son finitas','Solo con un ordenador cuántico'],1,'Es inviable en la práctica, que es otra cosa.']],
+['¿Es decidible quién gana el ajedrez con juego perfecto?',['No, porque hay demasiadas partidas para recorrerlas','Sí, en teoría, porque las posiciones son finitas','No, por el problema de la parada'],1,'Es inviable en la práctica, que es otra cosa.']],
 fuentes:[['Problema de decisión · Wikipedia','https://es.wikipedia.org/wiki/Problema_de_decisi%C3%B3n'],['Teoría de la computación · MIT 18.404J','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/']]
 })
 
@@ -1102,9 +1102,9 @@ errores:[
 ['Confiar en un ordenador más rápido','La demostración no menciona la velocidad.'],
 ['Olvidar la memoria finita','Un ordenador real tiene un número finito de estados. El argumento se aplica a la idealización sin límite, que es la que mejor describe lo que nos importa.']],
 test:[
-['¿Qué demuestra que un programa no haya acabado tras 100 pasos?',['Que no ha acabado en 100 pasos','Que es infinito','Que tiene un error'],0,'Podría terminar en el siguiente.'],
-['¿Qué hace el programa rebelde?',['Lo mismo que dice el detector','Lo contrario de lo que el detector predice sobre él','Nada'],1,'Por eso cualquier respuesta es incorrecta.'],
-['¿Es reconocible el problema de la parada?',['No','Solo en Python','Sí, ejecutando el programa y esperando a que acabe'],2,'Si se detiene, lo acabarás viendo. El problema son los que no.'],
+['¿Qué demuestra que un programa no haya acabado tras 100 pasos?',['Que no ha acabado en 100 pasos','Que nunca va a acabar, con esos datos','Que tiene un error en algún bucle'],0,'Podría terminar en el siguiente.'],
+['¿Qué hace el programa rebelde?',['Lo mismo que el detector haya predicho sobre él','Lo contrario de lo que el detector predice sobre él','Un bucle infinito, sea cual sea la predicción'],1,'Por eso cualquier respuesta es incorrecta.'],
+['¿Es reconocible el problema de la parada?',['No, porque es indecidible y eso lo impide también','Sí, porque siempre se puede saber si no va a acabar','Sí, ejecutando el programa y esperando a que acabe'],2,'Si se detiene, lo acabarás viendo. El problema son los que no.'],
 ['Según el teorema de Rice, ¿qué es indecidible?',['Cuántas líneas tiene un programa','Si dos programas calculan siempre lo mismo','Si el texto contiene un for'],1,'Es una propiedad de lo que hacen, no de cómo están escritos.'],
 ['¿Qué puede hacer una herramienta práctica?',['Responder siempre y sin fallos','Nada útil','Responder sí, no o no lo sé'],2,'Renunciar a contestar siempre permite no equivocarse.']],
 fuentes:[['Problema de la parada · Wikipedia','https://es.wikipedia.org/wiki/Problema_de_la_parada'],['Conjetura de Collatz · Wikipedia','https://es.wikipedia.org/wiki/Conjetura_de_Collatz']]
@@ -1206,6 +1206,6 @@ test:[
 ['¿Está todo problema de P en NP?',['Sí','No','No se sabe'],0,'Si se puede resolver rápido, la comprobación es resolverlo de nuevo.'],
 ['Alguien encuentra un algoritmo polinómico para un problema NP-completo. ¿Qué implica?',['Nada para los demás','Que ese problema estaba mal clasificado','Que P = NP'],2,'Todos los de NP se traducen a él en tiempo polinómico.'],
 ['Tienes un problema NP-completo con 15 elementos. ¿Qué haces?',['Abandonar','Una búsqueda exacta con poda','Esperar a que se demuestre P = NP'],1,'2¹⁵ son solo 32.768 combinaciones.'],
-['¿Qué es un certificado?',['Una prueba corta de que la respuesta es sí','Un diploma','El tiempo de ejecución'],0,'El verificador la usa para confirmarlo rápidamente.']],
+['¿Qué es un certificado?',['Una prueba corta de que la respuesta es sí','Un programa que resuelve el problema en tiempo polinómico','El tiempo que tarda el verificador'],0,'El verificador la usa para confirmarlo rápidamente.']],
 fuentes:[['Complejidad · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec19/'],['NP-Hardness · Jeff Erickson','https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf']]
 })

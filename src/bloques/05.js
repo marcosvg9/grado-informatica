@@ -92,7 +92,7 @@ test:[
 ['La resistencia se mantiene y la tensión se duplica. ¿Qué hace la corriente?',['Se duplica','Baja a la mitad','No cambia'],0,'I = V / R. Con R fija, corriente y tensión crecen en la misma proporción.'],
 ['¿Qué comparten dos resistencias en serie?',['La tensión','La corriente','La potencia'],1,'Solo hay un camino, así que por las dos pasa la misma corriente. La tensión se reparte.'],
 ['¿Para qué se pone una resistencia junto a un LED?',['Para subir la tensión','Para limitar la corriente','Para guardar energía'],1,'La corriente de un LED crece muy deprisa con la tensión. La resistencia evita que se dispare.'],
-['Una entrada TTL recibe 1,4 V. ¿Qué bit lee?',['Siempre 0','Siempre 1','No está garantizado'],2,'El valor cae entre 0,8 V y 2 V, en la zona sin definir.'],
+['Una entrada TTL recibe 1,4 V. ¿Qué bit lee?',['Un 0, por estar por debajo de 2 V','Un 1, por pasar de 0,8 V','No está garantizado'],2,'El valor cae entre 0,8 V y 2 V, en la zona sin definir.'],
 ['La tensión de una resistencia se multiplica por dos. ¿Y su potencia?',['Por dos','Por cuatro','Por ocho'],1,'P = V^{2} / R, así que el factor dos queda al cuadrado.']],
 fuentes:[['Ley de Ohm · Wikipedia','https://es.wikipedia.org/wiki/Ley_de_Ohm'],['Divisor de tensión · Wikipedia','https://es.wikipedia.org/wiki/Divisor_de_tensi%C3%B3n'],['Logic level · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Logic_level']]
 })
@@ -190,7 +190,7 @@ test:[
 ['¿Cuándo conduce un NMOS en el modelo de interruptor?',['Con la puerta a 1','Con la puerta a 0','Siempre'],0,'El 1 en la puerta crea el canal entre fuente y drenador. El PMOS hace lo contrario.'],
 ['¿Por qué gasta poco un inversor CMOS en reposo?',['Porque no tiene alimentación','Porque uno de los dos transistores está abierto','Porque sus transistores son de plástico'],1,'Al estar uno abierto, no hay camino directo de la alimentación a masa. Solo quedan las fugas.'],
 ['En una NAND CMOS, ¿cómo están los dos NMOS?',['En serie','En paralelo','Sin conectar entre sí'],0,'La salida solo debe bajar a 0 si las dos entradas valen 1, y eso exige los dos en el mismo camino.'],
-['Ninguna de las dos redes conduce. ¿Qué pasa con la salida?',['Vale 0','Vale 1','Queda flotante'],2,'No está conectada a ningún nivel. Su valor depende de la carga que quede y del ruido.'],
+['Ninguna de las dos redes conduce. ¿Qué pasa con la salida?',['Vale 0, porque no llega corriente','Vale 1, porque no se descarga','Queda flotante'],2,'No está conectada a ningún nivel. Su valor depende de la carga que quede y del ruido.'],
 ['¿Qué cambio reduce más la potencia dinámica?',['Bajar la tensión a la mitad','Bajar la frecuencia a la mitad','Reducir a la mitad la carga que se conmuta'],0,'La tensión va al cuadrado y deja la potencia en un cuarto. Los otros dos cambios la dejan en la mitad.']],
 fuentes:[['MOSFET · Wikipedia','https://es.wikipedia.org/wiki/Transistor_de_efecto_de_campo_metal-%C3%B3xido-semiconductor'],['CMOS · Wikipedia (inglés)','https://en.wikipedia.org/wiki/CMOS'],['NAND gate · Wikipedia (inglés)','https://en.wikipedia.org/wiki/NAND_gate']]
 })
@@ -491,8 +491,8 @@ errores:[
 test:[
 ['¿Cuándo vale 0 una NAND de dos entradas?',['Con las dos a 1','Con las dos a 0','Cuando son distintas'],0,'Es la negación de AND, que solo vale 1 en ese caso.'],
 ['¿Qué da XOR con dos entradas iguales?',['1','0','El valor de las entradas'],1,'XOR detecta diferencias. Si no las hay, da 0.'],
-['¿Por qué AND y OR no forman un conjunto universal?',['Porque son lentas','Porque con todas las entradas a 1 no pueden dar 0','Porque solo admiten dos entradas'],1,'Les falta una forma de invertir. Con NOT añadida sí se puede construir todo.'],
-['¿Qué determina el camino crítico?',['El tiempo mínimo que hay que esperar para confiar en la salida','El número total de transistores','La tensión de la fuente'],0,'Es el recorrido más lento. Antes de que termine, la salida puede no ser definitiva.'],
+['¿Por qué AND y OR no forman un conjunto universal?',['Porque solo admiten dos entradas y hacen falta tres','Porque con todas las entradas a 1 no pueden dar 0','Porque son más lentas que NAND'],1,'Les falta una forma de invertir. Con NOT añadida sí se puede construir todo.'],
+['¿Qué determina el camino crítico?',['El tiempo mínimo que hay que esperar para confiar en la salida','El número total de transistores que necesita el circuito completo','La tensión que debe dar la fuente'],0,'Es el recorrido más lento. Antes de que termine, la salida puede no ser definitiva.'],
 ['Según su tabla una salida debería valer siempre 0, y aparece un pulso breve. ¿Qué es lo más probable?',['Las leyes de Boole no se cumplen','Dos señales llegan con retardos distintos','Falta memoria'],1,'Durante un instante la puerta ve una combinación de valores antiguos y nuevos.']],
 fuentes:[['Puerta lógica · Wikipedia','https://es.wikipedia.org/wiki/Puerta_l%C3%B3gica'],['NAND logic · Wikipedia (inglés)','https://en.wikipedia.org/wiki/NAND_logic'],['Propagation delay · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Propagation_delay']]
 })
@@ -676,11 +676,11 @@ errores:[
 ['Confundir decodificador y demultiplexor','El decodificador activa una línea. El demultiplexor lleva hasta ella un dato que puede ser 0 o 1.'],
 ['Olvidar los códigos sobrantes','Si solo hay seis entradas, los códigos 6 y 7 también pueden aparecer. Asígnales un valor conocido.']],
 test:[
-['¿Qué hace un multiplexor?',['Guarda un bit','Lleva a la salida una de sus entradas','Suma sus entradas'],1,'La selección decide cuál. No tiene memoria.'],
+['¿Qué hace un multiplexor?',['Suma los bits que recibe y da el total','Lleva a la salida una de sus entradas','Guarda el último bit que ha recibido'],1,'La selección decide cuál. No tiene memoria.'],
 ['Un mux de dos entradas tiene D0 = 1, D1 = 0 y S = 1. ¿Qué sale?',['1','0','No se puede saber'],1,'Con S = 1 sale D1, que vale 0.'],
 ['¿Cuántas salidas tiene un decodificador de 4 bits de entrada?',['4','8','16'],2,'Una por cada número de 4 bits: 2^{4}.'],
-['¿Cómo se implementa una función de tres variables con un mux de ocho entradas?',['Con las variables en la selección y la columna de resultados en los datos','Con las variables en los datos y ceros en la selección','No se puede sin puertas extra'],0,'Cada fila de la tabla escoge su propio resultado.'],
-['¿Qué circuito activa una sola fila de una memoria a partir de su dirección?',['Un sumador','Un decodificador','Un inversor'],1,'Convierte el número de la dirección en una línea activa.']],
+['¿Cómo se implementa una función de tres variables con un mux de ocho entradas?',['Con las variables en la selección y la columna de resultados en los datos','Con las variables en los datos y la columna de resultados en la selección','No se puede sin añadir puertas a la salida'],0,'Cada fila de la tabla escoge su propio resultado.'],
+['¿Qué circuito activa una sola fila de una memoria a partir de su dirección?',['Un multiplexor','Un decodificador','Un sumador completo'],1,'Convierte el número de la dirección en una línea activa.']],
 fuentes:[['Multiplexor · Wikipedia','https://es.wikipedia.org/wiki/Multiplexor'],['Decodificador · Wikipedia','https://es.wikipedia.org/wiki/Decodificador'],['Lookup table · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Lookup_table']]
 })
 
@@ -780,11 +780,11 @@ errores:[
 ['Creer que el flip-flop copia el dato de forma continua','Entre un flanco y el siguiente ignora D por completo.'],
 ['Conectar un botón directamente a la lógica con reloj','Puede cambiar justo en el flanco. Hace falta sincronizarlo y filtrar los rebotes.']],
 test:[
-['¿Qué permite a un circuito guardar un bit?',['Que la salida influya en su propia entrada','Que tenga muchas puertas','Que use tensiones altas'],0,'La realimentación crea dos situaciones que se mantienen solas.'],
-['En un latch SR con NOR, S = 0 y R = 0. ¿Qué hace Q?',['Pasa a 0','Conserva su valor','Pasa a 1'],1,'Es el modo de memoria. No hay orden de cambio.'],
+['¿Qué permite a un circuito guardar un bit?',['Que la salida influya en su propia entrada','Que tenga un número par de puertas en serie','Que trabaje con una tensión más alta'],0,'La realimentación crea dos situaciones que se mantienen solas.'],
+['En un latch SR con NOR, S = 0 y R = 0. ¿Qué hace Q?',['Pasa siempre a 0','Conserva su valor','Pasa siempre a 1'],1,'Es el modo de memoria. No hay orden de cambio.'],
 ['El reloj está a 1 y D cambia. ¿Cuál modifica su salida?',['El latch D','El flip-flop D de flanco de subida','Los dos'],0,'El latch es transparente a ese nivel. El flip-flop ya hizo su captura en el flanco.'],
 ['¿Qué es el tiempo de preparación?',['El que tarda en encenderse el circuito','El que D debe estar estable antes del flanco','La duración del ciclo de reloj'],1,'Si D cambia dentro de ese intervalo, la captura no es fiable.'],
-['¿Para qué se pasan las señales externas por dos flip-flops seguidos?',['Para reducir el riesgo de metaestabilidad','Para invertirlas','Para duplicar su frecuencia'],0,'El primero puede quedar indeciso un instante, y tiene un ciclo para resolverse antes de que lo lea el segundo.']],
+['¿Para qué se pasan las señales externas por dos flip-flops seguidos?',['Para reducir el riesgo de metaestabilidad','Para retrasarlas hasta que coincidan con otra señal','Para duplicar su frecuencia'],0,'El primero puede quedar indeciso un instante, y tiene un ciclo para resolverse antes de que lo lea el segundo.']],
 fuentes:[['Biestable · Wikipedia','https://es.wikipedia.org/wiki/Biestable'],['Flip-flop (electronics) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Flip-flop_(electronics)'],['Metastability (electronics) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Metastability_(electronics)']]
 })
 
@@ -876,7 +876,7 @@ errores:[
 test:[
 ['El periodo de un reloj se reduce a la mitad. ¿Qué hace la frecuencia?',['Se duplica','Baja a la mitad','No cambia'],0,'Son inversas: f = 1 / T.'],
 ['¿Cómo conserva su valor un registro con permiso de escritura a 0?',['Se le corta la alimentación','Vuelve a cargar su propia salida','Pone todos sus bits a 1'],1,'Un multiplexor le devuelve el dato que ya tenía.'],
-['¿Qué camino fija la frecuencia máxima?',['El más corto','El medio','El más lento entre dos registros'],2,'Todos deben terminar antes del siguiente flanco.'],
+['¿Qué camino fija la frecuencia máxima?',['El más corto entre dos registros','El promedio de todos los caminos','El más lento entre dos registros'],2,'Todos deben terminar antes del siguiente flanco.'],
 ['Al dividir la lógica en etapas, ¿qué suele ocurrir?',['Sube el rendimiento y aumenta algo la latencia','Bajan los dos','Desaparece el retardo de los registros'],0,'El ciclo se acorta, pero cada dato atraviesa más registros.'],
 ['¿Qué valor sigue al 15 en un contador de 4 bits?',['16','0','1'],1,'Con 4 bits hay 16 valores, del 0 al 15, y después vuelve a empezar.']],
 fuentes:[['Registro (hardware) · Wikipedia','https://es.wikipedia.org/wiki/Registro_(hardware)'],['Clock signal · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Clock_signal'],['Static timing analysis · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Static_timing_analysis']]
@@ -978,7 +978,7 @@ errores:[
 ['Volver siempre al inicio cuando falla una secuencia','Parte de lo recibido puede servir para el siguiente intento. Es el error típico del reto.'],
 ['Representar un estado con muchas variables de sí o no','Aparecen combinaciones contradictorias. Un único valor con nombre las hace imposibles.']],
 test:[
-['¿Qué debe resumir el estado?',['Todas las entradas recibidas','Lo necesario del pasado para decidir lo siguiente','Solo la última salida'],1,'Guardar más no ayuda, y guardar menos impide distinguir situaciones que deben tratarse de otro modo.'],
+['¿Qué debe resumir el estado?',['Todas las entradas recibidas desde el arranque del circuito','Lo necesario del pasado para decidir lo siguiente','Solo el valor de la última salida'],1,'Guardar más no ayuda, y guardar menos impide distinguir situaciones que deben tratarse de otro modo.'],
 ['¿De qué depende la salida en una máquina de Moore?',['Solo del estado','Del estado y de la entrada','Solo de la entrada'],0,'La de Mealy es la que añade la entrada del momento.'],
 ['¿Qué parte del circuito guarda el estado actual?',['La lógica combinacional','Un registro','El decodificador de salida'],1,'Los biestables conservan el código del estado entre flancos.'],
 ['Un estado no recibe ninguna flecha y no es el inicial. ¿Qué indica?',['Que es inalcanzable','Que es el estado final','Que la máquina es de Mealy'],0,'Ninguna secuencia de entradas puede llegar a él. Falta una transición o sobra el estado.'],

@@ -284,7 +284,7 @@ test:[
 ['A = {1, 2, 3} y B = {3, 4}. ¿Cuál es A − B?',['{4}','{1, 2}','{1, 2, 4}'],1,'Se quitan de A los que están en B. El 4 no estaba en A.'],
 ['¿Qué relación es siempre verdadera?',['∅ ∈ A','∅ ⊆ A','A ∈ A'],1,'El vacío no tiene elementos que puedan incumplir la inclusión. Pertenecer a A es otra cosa.'],
 ['Si A ⊆ B, ¿cuánto vale A ∩ B?',['A','B','∅'],0,'Todos los de A están en B, así que lo común es A completo.'],
-['Tienes 5 camisetas y 4 pantalones. ¿Qué representa el producto cartesiano?',['Las 9 prendas','Los 20 conjuntos posibles de camiseta y pantalón','Las prendas repetidas'],1,'Cada elemento es una pareja (camiseta, pantalón) y hay 5 · 4.']],
+['Tienes 5 camisetas y 4 pantalones. ¿Qué representa el producto cartesiano?',['Las 9 prendas que hay sumando los dos grupos','Los 20 conjuntos posibles de camiseta y pantalón','Las 4 parejas sin repetir prenda'],1,'Cada elemento es una pareja (camiseta, pantalón) y hay 5 · 4.']],
 fuentes:[['Levin · Discrete Mathematics: An Open Introduction (inglés, libro abierto)','https://discrete.openmathbooks.org/'],['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/'],['Wikipedia · Conjunto','https://es.wikipedia.org/wiki/Conjunto']]
 })
 
@@ -383,8 +383,8 @@ errores:[
 ['Suponer que en un orden todo se compara','En un orden parcial hay elementos incomparables. No significa que sean iguales.']],
 test:[
 ['¿Qué propiedad falla en «a es más alto que b»?',['La transitiva','La reflexiva','Ninguna'],1,'Nadie es más alto que sí mismo. La transitiva sí se cumple.'],
-['¿Cuál es una relación de equivalencia entre personas?',['Tener el mismo grupo sanguíneo','Ser amigo de','Vivir a menos de 10 km'],0,'Es reflexiva, simétrica y transitiva. Las otras dos fallan en la transitividad.'],
-['Las clases de equivalencia de un conjunto…',['Pueden solaparse','Cubren todos los elementos y no se solapan','Tienen siempre el mismo tamaño'],1,'Cada elemento está en su clase y solo en una. Los tamaños pueden variar.'],
+['¿Cuál es una relación de equivalencia entre personas?',['Tener el mismo grupo sanguíneo','Vivir a menos de 10 km una de otra','Ser amigo de la otra persona'],0,'Es reflexiva, simétrica y transitiva. Las otras dos fallan en la transitividad.'],
+['Las clases de equivalencia de un conjunto…',['Pueden compartir algún elemento entre ellas','Cubren todos los elementos y no se solapan','Tienen siempre el mismo tamaño'],1,'Cada elemento está en su clase y solo en una. Los tamaños pueden variar.'],
 ['En el orden «divide a», ¿cómo son 6 y 10?',['6 va antes que 10','Son iguales','No son comparables'],2,'Ni 6 divide a 10 ni 10 divide a 6.'],
 ['R contiene (1, 2) y (2, 1), pero no (1, 1). ¿Qué propiedad falla seguro?',['La transitiva','La simétrica','La antisimétrica y nada más'],0,'Con (1, 2) y (2, 1), la transitividad obliga a incluir (1, 1). La simetría sí se cumple.']],
 fuentes:[['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/'],['Wikipedia · Relación de equivalencia','https://es.wikipedia.org/wiki/Relaci%C3%B3n_de_equivalencia'],['Levin · Discrete Mathematics: An Open Introduction (inglés, libro abierto)','https://discrete.openmathbooks.org/']]
@@ -479,8 +479,8 @@ test:[
 ['¿Qué demuestran mil ejemplos favorables?',['Que la afirmación es cierta','Que no ha fallado en esos mil','Que es cierta con probabilidad alta en todos los casos'],1,'Los casos no revisados pueden fallar, y a menudo lo hacen lejos.'],
 ['¿Qué se supone en el paso inductivo?',['Que se cumple para un n cualquiera','Que se cumple para todos los n','Que se cumple para n + 1'],0,'A partir de ahí hay que deducir que se cumple para n + 1.'],
 ['¿Cuál es la contrarrecíproca de «si n^{2} es par, n es par»?',['Si n es par, n^{2} es par','Si n es impar, n^{2} es impar','Si n^{2} es impar, n es impar'],1,'Se niegan las dos partes y se cambia el orden.'],
-['¿Cuándo conviene la inducción fuerte?',['Cuando el caso n + 1 depende de casos anteriores que no son n','Cuando no hay caso base','Cuando n es muy grande'],0,'Un ejemplo es la factorización en primos.'],
-['¿Con qué se corresponde el caso base en una función recursiva?',['Con la llamada a sí misma','Con la condición que devuelve sin volver a llamar','Con el número de parámetros'],1,'Es el punto en el que la cadena se detiene.']],
+['¿Cuándo conviene la inducción fuerte?',['Cuando el caso n + 1 depende de casos anteriores que no son n','Cuando el caso base no se puede comprobar y se supone','Cuando n es demasiado grande para ir paso a paso'],0,'Un ejemplo es la factorización en primos.'],
+['¿Con qué se corresponde el caso base en una función recursiva?',['Con la llamada a sí misma con un dato menor','Con la condición que devuelve sin volver a llamar','Con el número de parámetros que recibe'],1,'Es el punto en el que la cadena se detiene.']],
 fuentes:[['Levin · Discrete Mathematics: An Open Introduction (inglés, libro abierto)','https://discrete.openmathbooks.org/'],['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/'],['Wikipedia · Inducción matemática','https://es.wikipedia.org/wiki/Inducci%C3%B3n_matem%C3%A1tica']]
 })
 
@@ -682,7 +682,7 @@ test:[
 ['¿Qué recurrencia describe la búsqueda binaria?',['T(n) = 2T(n/2) + n','T(n) = T(n/2) + 1','T(n) = T(n − 1) + 1'],1,'Hace una comparación y sigue con una sola mitad.'],
 ['T(n) = T(n − 1) + 1, con T(0) = 0. ¿Qué crecimiento tiene?',['Logarítmico','Lineal','Exponencial'],1,'Se hace una operación por cada unidad: T(n) = n.'],
 ['En T(n) = 3T(n/2) + n, ¿qué parte domina?',['El trabajo de la raíz','Todos los niveles por igual','Las hojas'],2,'a = 3 es mayor que b^{d} = 2. El coste es n^{log_2 3}, aproximadamente n^{1,585}.'],
-['¿Para qué sirve la inducción al resolver una recurrencia?',['Para encontrar la fórmula','Para confirmar una fórmula ya propuesta','Para elegir los casos base'],1,'La fórmula se intuye desplegando y se demuestra por inducción.']],
+['¿Para qué sirve la inducción al resolver una recurrencia?',['Para encontrar la fórmula desplegando los términos','Para confirmar una fórmula ya propuesta','Para elegir los casos base'],1,'La fórmula se intuye desplegando y se demuestra por inducción.']],
 fuentes:[['Levin · Discrete Mathematics: sucesiones, definiciones (inglés)','https://discrete.openmathbooks.org/dmoi2/sec_seq_intro.html'],['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/'],['Wikipedia · Relación de recurrencia','https://es.wikipedia.org/wiki/Relaci%C3%B3n_de_recurrencia']]
 })
 
@@ -805,7 +805,7 @@ errores:[
 test:[
 ['¿Puede existir un grafo con exactamente tres vértices de grado impar?',['Sí','No','Solo si es dirigido'],1,'La suma de grados sería impar, y siempre es el doble del número de aristas.'],
 ['¿Cuántas aristas tiene el grafo completo de 5 vértices?',['5','20','10'],2,'5 · 4/2 = 10.'],
-['Un grafo conexo tiene todos los grados pares. ¿Qué se puede asegurar?',['Que hay un recorrido que usa cada arista una vez y vuelve al inicio','Que es bipartito','Que no tiene ciclos'],0,'Es la condición de Euler con cero vértices impares.'],
+['Un grafo conexo tiene todos los grados pares. ¿Qué se puede asegurar?',['Que hay un recorrido que usa cada arista una vez y vuelve al inicio','Que se puede pintar con dos colores sin que choquen vecinos','Que es un árbol, porque no puede tener ciclos'],0,'Es la condición de Euler con cero vértices impares.'],
 ['¿Cuál de estos grafos no es bipartito?',['Un cuadrado','Un triángulo','Un camino de 4 vértices'],1,'Un ciclo de longitud 3 no se puede pintar con dos colores.'],
 ['Quieres modelar «el curso A es requisito del curso B». ¿Qué usas?',['Un grafo dirigido','Un grafo no dirigido','Un grafo completo'],0,'El requisito tiene un sentido y no se puede invertir.']],
 fuentes:[['Levin · Discrete Mathematics: An Open Introduction (inglés, libro abierto)','https://discrete.openmathbooks.org/'],['Wikipedia · Teoría de grafos','https://es.wikipedia.org/wiki/Teor%C3%ADa_de_grafos'],['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/']]
@@ -1033,7 +1033,7 @@ test:[
 ['¿Cuánto es 47 mód 9?',['5','2','7'],1,'47 = 5 · 9 + 2. El 5 es el cociente.'],
 ['¿Cuál es congruente con −4 módulo 10?',['4','6','14'],1,'−4 + 10 = 6. La diferencia es múltiplo de 10.'],
 ['¿Qué número no tiene inverso módulo 15?',['4','7','9'],2,'mcd(9, 15) = 3. Los otros son primos con 15.'],
-['¿Por qué es rápido el algoritmo de Euclides?',['Porque los números se reducen al menos a la mitad cada dos pasos','Porque prueba solo los primos','Porque usa decimales'],0,'El número de pasos es proporcional al número de cifras.'],
+['¿Por qué es rápido el algoritmo de Euclides?',['Porque los números se reducen al menos a la mitad cada dos pasos','Porque solo prueba divisores primos hasta la raíz','Porque divide con decimales y evita los restos'],0,'El número de pasos es proporcional al número de cifras.'],
 ['¿Cuántos cuadrados sucesivos hacen falta más o menos para una potencia con exponente de 1.000 bits?',['Unos 1.000','2^{1.000}','500.000'],0,'Uno por cada bit del exponente, más algún producto adicional.']],
 fuentes:[['Wikipedia · Aritmética modular','https://es.wikipedia.org/wiki/Aritm%C3%A9tica_modular'],['Wikipedia · Algoritmo de Euclides','https://es.wikipedia.org/wiki/Algoritmo_de_Euclides'],['MIT 6.042J · Lecturas de Mathematics for Computer Science (inglés)','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/pages/readings/']]
 })

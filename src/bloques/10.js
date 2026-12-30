@@ -84,8 +84,8 @@ test:[
 ['¿Qué ocurre si inicializas `total` a cero dentro de cada vuelta de una suma?',['Conservas solo el último elemento','La suma se duplica','Nada, el resultado es el mismo'],0,'Cada reinicio borra lo que se llevaba sumado.'],
 ['¿Qué es el estado de un programa?',['El número de líneas','Los valores de sus variables en un instante','El sistema operativo en que se ejecuta'],1,'Cada instrucción lo transforma en otro.'],
 ['¿Cuáles son las estructuras básicas de la programación estructurada?',['Clases, objetos y herencia','Entrada, proceso y salida','Secuencia, selección y repetición'],2,'Con ellas se puede escribir cualquier algoritmo.'],
-['¿Qué debe cumplir un invariante de bucle?',['Ser cierto antes de empezar y después de cada vuelta','Ser falso al terminar','Contener todas las variables'],0,'Junto con la condición de salida, explica qué se ha conseguido al terminar.'],
-['¿Qué problema trae modificar una variable global desde muchas funciones?',['Que ocupa más memoria','Que el valor depende de qué se haya ejecutado antes','Que Python lo prohíbe'],1,'Para entender o probar una función hay que conocer la historia de las demás.']],
+['¿Qué debe cumplir un invariante de bucle?',['Ser cierto antes de empezar y después de cada vuelta','Ser falso al empezar y volverse cierto en la última vuelta','Contener todas las variables del bucle'],0,'Junto con la condición de salida, explica qué se ha conseguido al terminar.'],
+['¿Qué problema trae modificar una variable global desde muchas funciones?',['Que cada función trabaja con su propia copia de la variable','Que el valor depende de qué se haya ejecutado antes','Que Python impide leerla desde otra función'],1,'Para entender o probar una función hay que conocer la historia de las demás.']],
 fuentes:[['Programación imperativa · Wikipedia','https://es.wikipedia.org/wiki/Programaci%C3%B3n_imperativa'],['Programación estructurada · Wikipedia','https://es.wikipedia.org/wiki/Programaci%C3%B3n_estructurada']]
 })
 
@@ -218,7 +218,7 @@ errores:[
 test:[
 ['Con dos instancias distintas, avanzas solo `a`. ¿Qué le pasa a `b.n`?',['Nada','Avanza también','Se pone a cero'],0,'Cada instancia guarda su propio estado.'],
 ['¿Qué es `self`?',['La clase','El objeto sobre el que se llama al método','Una palabra reservada de Python'],1,'Lo pone Python al llamar. El nombre es una costumbre que conviene respetar.'],
-['¿Qué hace `c = a` si a es un objeto?',['Crea una copia','Crea otra clase','Da otro nombre al mismo objeto'],2,'Los cambios hechos con uno se ven con el otro.'],
+['¿Qué hace `c = a` si a es un objeto?',['Crea una copia independiente de a','Crea otro objeto de la misma clase','Da otro nombre al mismo objeto'],2,'Los cambios hechos con uno se ven con el otro.'],
 ['Sin definir `__eq__`, ¿cuándo son iguales dos objetos de tu clase?',['Cuando tienen los mismos atributos','Cuando son el mismo objeto','Nunca'],1,'La comparación por defecto usa la identidad.'],
 ['¿Dónde se crea la lista propia de cada objeto?',['En `__init__`, con self','En el cuerpo de la clase','Fuera de la clase'],0,'En el cuerpo de la clase sería una sola lista compartida.']],
 fuentes:[['Tutorial de Python · Clases','https://docs.python.org/es/3/tutorial/classes.html']]
@@ -525,10 +525,10 @@ errores:[
 ['Redefinir para lanzar un error','Una subclase que anula un método con «no disponible» incumple el contrato de su base.']],
 test:[
 ['¿Qué diseño permite cambiar el exportador sin tocar la aplicación?',['Copiar la aplicación por formato','Guardar una referencia a un exportador intercambiable','Que la aplicación herede de todos los exportadores'],1,'La aplicación delega en la pieza que le hayan dado.'],
-['¿Qué comprueba el principio de sustitución de Liskov?',['Que la subclase sea más rápida','Que la base no tenga métodos','Que la subclase pueda ocupar el lugar de la base sin sorpresas'],2,'Es el criterio para decidir si la herencia es adecuada.'],
-['¿Qué hace `super().resumen()`?',['Llama a la versión de la clase base','Crea un objeto de la base','Borra la redefinición'],0,'Permite ampliar un comportamiento en vez de repetirlo.'],
+['¿Qué comprueba el principio de sustitución de Liskov?',['Que la subclase redefina todos los métodos que tiene la clase base','Que la clase base no tenga atributos propios','Que la subclase pueda ocupar el lugar de la base sin sorpresas'],2,'Es el criterio para decidir si la herencia es adecuada.'],
+['¿Qué hace `super().resumen()`?',['Llama a la versión de la clase base','Crea un objeto nuevo de la clase base y lo devuelve','Sustituye el método de la clase base'],0,'Permite ampliar un comportamiento en vez de repetirlo.'],
 ['Una pila se implementa con una lista. ¿Qué es mejor?',['Que la pila herede de list','Que la pila guarde una lista dentro','Usar una variable global'],1,'Así solo se ofrecen las operaciones propias de una pila.'],
-['¿Qué ventaja tiene la composición frente a la herencia?',['Que las piezas se pueden cambiar durante la ejecución','Que no hacen falta clases','Que siempre ocupa menos memoria'],0,'La herencia queda fijada al escribir la clase.']],
+['¿Qué ventaja tiene la composición frente a la herencia?',['Que las piezas se pueden cambiar durante la ejecución','Que siempre ocupa menos memoria que una clase heredada','Que permite prescindir de los métodos'],0,'La herencia queda fijada al escribir la clase.']],
 fuentes:[['Tutorial de Python · Clases, herencia','https://docs.python.org/es/3/tutorial/classes.html'],['Principio de sustitución de Liskov · Wikipedia','https://es.wikipedia.org/wiki/Principio_de_sustituci%C3%B3n_de_Liskov']]
 })
 
@@ -641,10 +641,10 @@ errores:[
 ['Que `__add__` modifique el objeto','`a + b` debería crear uno nuevo y dejar a y b como estaban.']],
 test:[
 ['¿Qué cuenta `len` en un diccionario?',['Sus claves','Sus claves y sus valores','Los bytes que ocupa'],0,'Es el número de entradas, una por clave.'],
-['¿Qué es el tipado de pato?',['Declarar el tipo de cada variable','Aceptar cualquier objeto que tenga la operación necesaria','Convertir todo a texto'],1,'Importa lo que el objeto sabe hacer, no de qué clase hereda.'],
+['¿Qué es el tipado de pato?',['Declarar el tipo de cada parámetro para que Python lo compruebe','Aceptar cualquier objeto que tenga la operación necesaria','Convertir los datos al tipo que haga falta'],1,'Importa lo que el objeto sabe hacer, no de qué clase hereda.'],
 ['¿Qué método debe definir una clase para que `sorted` ordene sus objetos sin usar key?',['`__len__`','`__str__`','`__lt__`'],2,'La ordenación solo necesita comparar si uno va antes que otro.'],
 ['Con clases polimórficas, ¿qué resulta más fácil?',['Añadir un tipo nuevo','Añadir una operación a todos los tipos','Eliminar métodos'],0,'Basta con escribir otra clase. Una operación nueva obliga a tocar todas.'],
-['¿Cuándo se decide qué método se ejecuta en `x.area()`?',['Al escribir el código','Al ejecutar la llamada, según la clase de x','Al instalar Python'],1,'Es el despacho dinámico.']],
+['¿Cuándo se decide qué método se ejecuta en `x.area()`?',['Al escribirlo, según el tipo declarado','Al ejecutar la llamada, según la clase de x','Al importar el módulo de la clase'],1,'Es el despacho dinámico.']],
 fuentes:[['Python · Modelo de datos, métodos especiales','https://docs.python.org/es/3/reference/datamodel.html'],['Polimorfismo · Wikipedia','https://es.wikipedia.org/wiki/Polimorfismo_(inform%C3%A1tica)']]
 })
 
@@ -745,9 +745,9 @@ errores:[
 ['Pasar al otro extremo','Llevar diez parámetros por todo el programa para evitar cualquier estado también dificulta la lectura.']],
 test:[
 ['¿Cuál tiene un efecto secundario?',['Sumar dos argumentos','Guardar una fila en un archivo','Calcular el doble de un número'],1,'El archivo queda modificado después de la llamada.'],
-['Una función usa internamente una lista local a la que hace `append` y la devuelve. ¿Es pura?',['Sí, el cambio no se ve desde fuera','No, porque usa append','Solo si la lista es corta'],0,'Cuenta el comportamiento observable, no el estilo interior.'],
+['Una función usa internamente una lista local a la que hace `append` y la devuelve. ¿Es pura?',['Sí, el cambio no se ve desde fuera','No, porque `append` modifica una lista','Solo si la lista llega como argumento'],0,'Cuenta el comportamiento observable, no el estilo interior.'],
 ['¿Cómo se hace pura una función que consulta la hora?',['Usando una variable global','Consultándola dos veces','Recibiendo la hora como argumento'],2,'La dependencia oculta se convierte en un dato visible.'],
-['¿Por qué se puede guardar en caché una función pura?',['Porque es más lenta','Porque con los mismos argumentos siempre da lo mismo','Porque no usa memoria'],1,'El valor guardado no puede quedar anticuado.'],
+['¿Por qué se puede guardar en caché una función pura?',['Porque no recibe ningún dato que pueda cambiar','Porque con los mismos argumentos siempre da lo mismo','Porque siempre tarda menos que leer la caché'],1,'El valor guardado no puede quedar anticuado.'],
 ['¿Dónde conviene dejar los efectos de un programa?',['En el borde, separados del cálculo','Repartidos por todas las funciones','En ningún sitio'],0,'Así la parte compleja se prueba sin preparar el exterior.']],
 fuentes:[['Programación funcional · Guía de Python','https://docs.python.org/es/3/howto/functional.html'],['Función pura · Wikipedia','https://es.wikipedia.org/wiki/Funci%C3%B3n_pura']]
 })
@@ -852,7 +852,7 @@ errores:[
 test:[
 ['¿Qué se pasa a `transformar` como argumento f?',['El resultado de llamar a f','La función sin ejecutar','El nombre de f como texto'],1,'La ejecutará ella con cada elemento.'],
 ['¿Cuántos elementos tiene `list(map(f, v))`?',['Los mismos que v','Solo los que cumplen f','Uno'],0,'`map` transforma y no descarta.'],
-['¿Qué es una clausura?',['Una función sin argumentos','Un bucle que termina','Una función junto con las variables que recuerda de donde se creó'],2,'Por eso `doble` sabe que su n es 2.'],
+['¿Qué es una clausura?',['Una función que no recibe argumentos ni usa variables de fuera','Una función que se llama a sí misma hasta terminar','Una función junto con las variables que recuerda de donde se creó'],2,'Por eso `doble` sabe que su n es 2.'],
 ['¿Qué significa `@medir` encima de `def f`?',['f = medir(f)','medir = f(medir)','Que f no se puede llamar'],0,'El nombre f pasa a señalar la función que devuelve el decorador.'],
 ['¿Qué devuelve `reduce(f, [], 10)`?',['0','Un error','10'],2,'Sin elementos que combinar, queda el valor inicial.']],
 fuentes:[['Programación funcional · Guía de Python','https://docs.python.org/es/3/howto/functional.html'],['Módulo functools · Python','https://docs.python.org/3/library/functools.html']]
@@ -953,11 +953,11 @@ errores:[
 ['Escribir SQL como un bucle','Pedir una fila en cada vuelta multiplica los viajes a la base de datos. Pide el conjunto de una vez.'],
 ['Inventar un minilenguaje para todo','Un motor propio hay que mantenerlo. Solo compensa si las reglas cambian mucho más que él.']],
 test:[
-['¿Qué expresa mejor `WHERE km > 40`?',['Un bucle que añade filas una a una','Una condición que deben cumplir las filas devueltas','El orden en que se guardan las rutas'],1,'Describe el conjunto buscado, sin decir cómo recorrer la tabla.'],
+['¿Qué expresa mejor `WHERE km > 40`?',['El orden en que el motor tiene que leer las filas de la tabla','Una condición que deben cumplir las filas devueltas','Un bucle que añade filas una a una'],1,'Describe el conjunto buscado, sin decir cómo recorrer la tabla.'],
 ['¿Quién decide si se usa un índice en una consulta SQL normal?',['El motor de la base de datos','El navegador','Quien escribe el SELECT, siempre'],0,'Compara planes según los datos y los índices disponibles.'],
 ['¿Cuál de estos es declarativo?',['Un bucle while','Un contador que suma uno','Una hoja de estilos CSS'],2,'Describe el aspecto y el navegador calcula cómo dibujarlo.'],
 ['Una consulta sin `ORDER BY` devuelve hoy las filas ordenadas. ¿Está garantizado?',['Sí','No','Solo con pocas filas'],1,'El orden es un detalle del plan y puede cambiar.'],
-['¿Qué desventaja tiene el estilo declarativo?',['Que obliga a escribir más pasos','Que no sirve para datos','Que es más difícil controlar cómo se ejecuta'],2,'Si va lento, hay que averiguar qué decidió el motor.']],
+['¿Qué desventaja tiene el estilo declarativo?',['Que obliga a escribir todos los pasos a mano','Que solo sirve para las bases de datos','Que es más difícil controlar cómo se ejecuta'],2,'Si va lento, hay que averiguar qué decidió el motor.']],
 fuentes:[['Programación declarativa · Wikipedia','https://es.wikipedia.org/wiki/Programaci%C3%B3n_declarativa'],['Programación funcional · Guía de Python','https://docs.python.org/es/3/howto/functional.html']]
 })
 
@@ -1062,8 +1062,8 @@ errores:[
 ['Suponer que n núcleos dan n veces más velocidad','Lo impide la parte secuencial, y también el coste de coordinar.']],
 test:[
 ['¿Puede haber concurrencia con un único núcleo?',['Sí, alternando el avance de las tareas','No, siempre hacen falta dos procesadores','Solo si no hay sistema operativo'],0,'Varias tareas pueden estar en curso aunque no se ejecute más de una en cada instante.'],
-['¿Qué es una condición de carrera?',['Un bucle muy rápido','Que el resultado depende del orden en que se intercalan las tareas','Un error de sintaxis'],1,'Aparece al compartir un dato sin coordinación.'],
-['¿Qué garantiza un cerrojo?',['Que el programa va más rápido','Que no hay interbloqueos','Que solo un hilo a la vez entra en la sección crítica'],2,'Los demás esperan a que se libere.'],
+['¿Qué es una condición de carrera?',['Que dos tareas se quedan esperando la una a la otra sin poder avanzar','Que el resultado depende del orden en que se intercalan las tareas','Que una tarea termina mucho antes que las demás'],1,'Aparece al compartir un dato sin coordinación.'],
+['¿Qué garantiza un cerrojo?',['Que los hilos entran en la sección crítica por orden de llegada','Que el programa no tendrá interbloqueos','Que solo un hilo a la vez entra en la sección crítica'],2,'Los demás esperan a que se libere.'],
 ['Si el 50 % de un programa es secuencial, ¿cuál es la mejora máxima?',['2 veces','50 veces','No tiene límite'],0,'1 / 0,5 = 2, aunque uses mil procesadores.'],
 ['¿Cuál es la forma más sencilla de evitar carreras?',['Repetir el programa','No compartir datos modificables','Usar nombres distintos para los hilos'],1,'Cada tarea calcula su parte y se juntan los resultados al final.']],
 fuentes:[['Ejecución concurrente · Python','https://docs.python.org/es/3/library/concurrency.html'],['Ley de Amdahl · Wikipedia','https://es.wikipedia.org/wiki/Ley_de_Amdahl']]
@@ -1163,9 +1163,9 @@ errores:[
 ['Esperar más velocidad en cálculos','La asincronía solo aprovecha las esperas. Un cálculo de 10 segundos sigue costando 10.']],
 test:[
 ['En el modelo ideal, ¿cuánto tardan solapadas esperas independientes de 3 y 5 segundos?',['5 segundos','8 segundos','15 segundos'],0,'Empiezan a la vez y termina el conjunto cuando acaba la más larga.'],
-['¿Qué ocurre en un `await` que tiene que esperar?',['El programa entero se detiene','La tarea cede el turno y puede avanzar otra','Se crea un proceso nuevo'],1,'El bucle de eventos la retomará cuando llegue el resultado.'],
+['¿Qué ocurre en un `await` que tiene que esperar?',['El programa entero se detiene a esperar','La tarea cede el turno y puede avanzar otra','Se crea un hilo nuevo que espera'],1,'El bucle de eventos la retomará cuando llegue el resultado.'],
 ['¿Qué pasa si una corrutina hace un cálculo largo sin ningún await?',['Se reparte entre los núcleos','Se cancela','Las demás tareas quedan paradas'],2,'Hay un solo hilo y nadie lo cede.'],
-['Un programa comprime vídeo sin parar. ¿Qué conviene para usar varios núcleos?',['Asincronía','Varios procesos','Más await'],1,'Es trabajo de cálculo, no de espera.'],
-['¿Qué devuelve llamar a una función definida con `async def` sin esperar?',['Un objeto corrutina que aún no se ha ejecutado','Su resultado','Siempre None'],0,'Hay que usar await o entregarla al bucle de eventos.']],
+['Un programa comprime vídeo sin parar. ¿Qué conviene para usar varios núcleos?',['Varias corrutinas','Varios procesos','Más `await` en el bucle'],1,'Es trabajo de cálculo, no de espera.'],
+['¿Qué devuelve llamar a una función definida con `async def` sin esperar?',['Un objeto corrutina que aún no se ha ejecutado','El resultado de la función, como cualquier otra','Siempre None, hasta que termine'],0,'Hay que usar await o entregarla al bucle de eventos.']],
 fuentes:[['Corrutinas y tareas · Python','https://docs.python.org/es/3/library/asyncio-task.html'],['Ejecución concurrente · Python','https://docs.python.org/es/3/library/concurrency.html']]
 })

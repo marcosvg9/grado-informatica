@@ -63,7 +63,7 @@ errores:[
 ['Leer el error desde arriba','La información principal está en la última línea. Lo anterior cuenta por dónde se llegó hasta allí.']],
 test:[
 ['¿Qué muestra `print("2 + 3")`?',['5','2 + 3','Un error'],1,'Las comillas convierten el contenido en texto literal.'],
-['En un archivo hay una línea con solo `10 * 2`. ¿Qué ocurre?',['Aparece 20','Se calcula y no se muestra','Python se detiene'],1,'Solo la sesión interactiva enseña los valores por su cuenta. En un archivo hace falta `print`.'],
+['En un archivo hay una línea con solo `10 * 2`. ¿Qué ocurre?',['Aparece 20 en la pantalla','Se calcula y no se muestra','Python se detiene con un error'],1,'Solo la sesión interactiva enseña los valores por su cuenta. En un archivo hace falta `print`.'],
 ['Falta un paréntesis en la última línea. ¿Qué se ejecuta?',['Todo menos esa línea','Nada','La primera línea'],1,'La sintaxis del archivo completo se comprueba antes de empezar.'],
 ['¿Por dónde conviene empezar a leer un error?',['Por la última línea','Por la primera línea','Por el nombre del archivo'],0,'Ahí están el tipo de error y el motivo.'],
 ['¿Para qué sirve un entorno virtual?',['Para que el programa vaya más rápido','Para ejecutar Python sin instalarlo','Para separar las bibliotecas de cada proyecto'],2,'Cada proyecto puede usar sus propias versiones sin afectar a los demás.']],
@@ -136,10 +136,10 @@ errores:[
 ['Esperar que int redondee','`int(2.99)` es 2. Con negativos corta hacia el cero: `int(-2.99)` es −2.'],
 ['Tapar un nombre de Python','Si escribes `sum = 0`, la función `sum` deja de estar disponible con ese nombre. Usa `total`.']],
 test:[
-['¿Qué produce `"12" * 2`?',['24','El texto 1212','Un error'],1,'El operador * repite el texto.'],
+['¿Qué produce `"12" * 2`?',['El número 24','El texto 1212','Un error de tipos'],1,'El operador * repite el texto.'],
 ['Tras `a = 5`, `b = a` y `a = 7`, ¿cuánto vale b?',['7','5','No está definida'],1,'El nombre `a` pasa a señalar otro número. `b` sigue con el anterior.'],
 ['¿Dónde está el tipo en Python?',['En el valor','En el nombre de la variable','En la primera letra del nombre'],0,'El mismo nombre puede señalar un número y más tarde un texto.'],
-['¿Qué ocurre con `int("2.5")`?',['Da 2','Da 3','Falla con ValueError'],2,'`int` solo acepta textos con un entero. Se puede hacer `int(float("2.5"))`.'],
+['¿Qué ocurre con `int("2.5")`?',['Da 2, sin los decimales','Da 3, al redondear','Falla con ValueError'],2,'`int` solo acepta textos con un entero. Se puede hacer `int(float("2.5"))`.'],
 ['¿Cómo conviene guardar un código postal?',['Como int','Como str','Como float'],1,'No se hacen cuentas con él y puede empezar por cero.']],
 fuentes:[['Tutorial de Python · Una introducción informal','https://docs.python.org/es/3/tutorial/introduction.html'],['Tutorial de Python · Aritmética de punto flotante','https://docs.python.org/es/3/tutorial/floatingpoint.html']]
 })
@@ -212,7 +212,7 @@ errores:[
 test:[
 ['¿Cuánto vale `10 + 20 / 2` en Python?',['15.0','20.0','20'],1,'Primero se divide, y / da siempre un decimal.'],
 ['¿Qué calcula `n % 10` si n es un entero positivo?',['La última cifra','La primera cifra','El número de cifras'],0,'Es el resto de dividir entre diez.'],
-['¿Por qué `n != 0 and 10 / n > 1` no falla con n = 0?',['Porque 10 / 0 da infinito','Porque and no evalúa la segunda parte si la primera es falsa','Porque != tiene menos prioridad'],1,'Es el cortocircuito. Por eso la protección va delante.'],
+['¿Por qué `n != 0 and 10 / n > 1` no falla con n = 0?',['Porque Python convierte la división entre cero en un valor infinito','Porque and no evalúa la segunda parte si la primera es falsa','Porque `!=` se calcula después de la división'],1,'Es el cortocircuito. Por eso la protección va delante.'],
 ['¿Qué valor tiene `"10" < "9"`?',['False','Un error','True'],2,'Se comparan como texto, y el carácter 1 va antes que el 9.'],
 ['¿Qué equivale a `not (a and b)`?',['not a and not b','not a or not b','a or b'],1,'Basta con que falle una de las dos para que no se cumplan ambas.']],
 fuentes:[['Tutorial de Python · Una introducción informal','https://docs.python.org/es/3/tutorial/introduction.html'],['Tutorial de Python · Más sobre condiciones, en Estructuras de datos','https://docs.python.org/es/3/tutorial/datastructures.html']]
@@ -292,10 +292,10 @@ errores:[
 ['Dejar una rama sin return','Si una función llega al final sin `return`, devuelve `None`. El fallo aparece más tarde, en otro sitio.']],
 test:[
 ['En una cadena if / elif / else, ¿cuántos bloques se ejecutan?',['Uno','Todos los que se cumplan','Ninguno o todos'],0,'El de la primera condición verdadera, o el del `else`.'],
-['¿Qué diferencia hay entre dos `if` seguidos y un `if` con `elif`?',['Ninguna','Los dos if pueden ejecutarse ambos','elif solo admite números'],1,'Son decisiones independientes. Con `elif`, si se cumple la primera no se mira la segunda.'],
-['La regla es «menos de 12 años». ¿Qué valores conviene probar?',['5 y 30','11, 12 y 13','Solo 12'],1,'Los fallos aparecen en la frontera y a sus lados.'],
+['¿Qué diferencia hay entre dos `if` seguidos y un `if` con `elif`?',['Ninguna, los dos se ejecutan igual','Los dos if pueden ejecutarse ambos','elif solo admite comparar números'],1,'Son decisiones independientes. Con `elif`, si se cumple la primera no se mira la segunda.'],
+['La regla es «menos de 12 años». ¿Qué valores conviene probar?',['5, 30 y 60','11, 12 y 13','Solo el 12'],1,'Los fallos aparecen en la frontera y a sus lados.'],
 ['¿Qué cuenta como falso en un `if`?',['Una lista vacía','El texto "False"','El número −1'],0,'Los contenedores vacíos cuentan como falsos. Un texto no vacío cuenta como verdadero, diga lo que diga.'],
-['¿Qué es una cláusula de guarda?',['Un comentario','Una condición siempre verdadera','Una comprobación al principio que termina si el dato no sirve'],2,'Permite que el resto del código trabaje ya con datos válidos y con menos niveles.']],
+['¿Qué es una cláusula de guarda?',['Un `else` al final que recoge los casos que no se han previsto','Un comentario que avisa de los datos no válidos','Una comprobación al principio que termina si el dato no sirve'],2,'Permite que el resto del código trabaje ya con datos válidos y con menos niveles.']],
 fuentes:[['Tutorial de Python · Más herramientas para control de flujo','https://docs.python.org/es/3/tutorial/controlflow.html']]
 })
 
@@ -400,7 +400,7 @@ test:[
 ['¿Cuál es el último número de `range(5)`?',['5','4','0'],1,'Empieza en cero y no incluye el final.'],
 ['No sabes cuántos intentos harán falta. ¿Qué bucle encaja mejor?',['for con range','Ninguno de los dos','while'],2,'Repite mientras se cumpla una condición. Añade un máximo de intentos para no esperar siempre.'],
 ['¿Qué hace `continue`?',['Termina el bucle','Pasa a la vuelta siguiente','Repite la vuelta actual'],1,'Lo que queda del bloque se salta solo en esa vuelta.'],
-['¿Por qué no conviene empezar un máximo en 0?',['Porque todos los datos podrían ser negativos','Porque 0 es un entero','Porque max no admite ceros'],0,'Devolvería 0 aunque no esté en los datos.']],
+['¿Por qué no conviene empezar un máximo en 0?',['Porque todos los datos podrían ser negativos','Porque 0 es un entero y los datos pueden ser decimales','Porque el bucle se saltaría el primer dato'],0,'Devolvería 0 aunque no esté en los datos.']],
 fuentes:[['Tutorial de Python · Más herramientas para control de flujo','https://docs.python.org/es/3/tutorial/controlflow.html'],['Tutorial de Python · Técnicas de iteración, en Estructuras de datos','https://docs.python.org/es/3/tutorial/datastructures.html']]
 })
 
@@ -698,8 +698,8 @@ errores:[
 test:[
 ['¿Qué devuelve `suma(4)`?',['4','10','6'],1,'4 + suma(3) = 4 + 6.'],
 ['¿Qué papel tiene el caso base?',['Dar una respuesta sin más llamadas','Hacer la función más rápida','Guardar los resultados'],0,'Es donde se detiene la cadena de llamadas.'],
-['¿Por qué falla una recursión demasiado profunda?',['Porque se acaban los nombres','Porque cada llamada pendiente ocupa espacio en la pila','Porque Python prohíbe la recursión'],1,'Hay un límite de llamadas abiertas para no agotar la memoria.'],
-['¿Qué problema encaja mejor con la recursión?',['Sumar una lista de números','Leer una línea de texto','Recorrer carpetas dentro de carpetas'],2,'La estructura se contiene a sí misma y no se conoce cuántos niveles tiene.'],
+['¿Por qué falla una recursión demasiado profunda?',['Porque cada llamada tarda el doble que la anterior en terminar','Porque cada llamada pendiente ocupa espacio en la pila','Porque Python solo admite recursión con números'],1,'Hay un límite de llamadas abiertas para no agotar la memoria.'],
+['¿Qué problema encaja mejor con la recursión?',['Sumar los números de una lista muy larga','Leer un archivo línea a línea','Recorrer carpetas dentro de carpetas'],2,'La estructura se contiene a sí misma y no se conoce cuántos niveles tiene.'],
 ['¿En qué orden terminan las llamadas de `suma(3)`?',['La primera en abrirse termina la última','En el mismo orden en que se abren','Todas a la vez'],0,'Se comportan como una pila.']],
 fuentes:[['Jeff Erickson · Recursion, capítulo de Algorithms (inglés, libre)','https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf'],['Recursión · Wikipedia','https://es.wikipedia.org/wiki/Recursi%C3%B3n'],['Torres de Hanói · Wikipedia','https://es.wikipedia.org/wiki/Torres_de_Han%C3%B3i']]
 })
@@ -797,8 +797,8 @@ errores:[
 test:[
 ['¿Qué modo añade una línea conservando las anteriores?',['"w"','"a"','"r"'],1,'Escribe siempre al final.'],
 ['¿Qué aporta `with`?',['Cierra el archivo aunque haya un error','Lee más deprisa','Convierte el texto en números'],0,'Evita dejar archivos abiertos o datos sin escribir.'],
-['Un archivo ocupa más que la memoria del equipo. ¿Cómo lo procesas?',['Con read()','No se puede','Recorriéndolo línea a línea'],2,'Solo hay una línea en memoria cada vez, si no guardas las demás.'],
-['Aparece «aÃ±o» en vez de «año». ¿Qué ha pasado?',['El archivo está dañado','Se ha leído con otra codificación','Falta un salto de línea'],1,'Los dos bytes de la ñ en UTF-8 se han interpretado como dos caracteres.'],
+['Un archivo ocupa más que la memoria del equipo. ¿Cómo lo procesas?',['Con `read()`, y después `split()`','Con `readlines()` y un bucle','Recorriéndolo línea a línea'],2,'Solo hay una línea en memoria cada vez, si no guardas las demás.'],
+['Aparece «aÃ±o» en vez de «año». ¿Qué ha pasado?',['El archivo se ha dañado al copiarlo a otro equipo','Se ha leído con otra codificación','La fuente no tiene la letra ñ'],1,'Los dos bytes de la ñ en UTF-8 se han interpretado como dos caracteres.'],
 ['¿Qué tipo tiene lo que se lee de un archivo de texto?',['Siempre str','El que tenga cada dato','float si hay números'],0,'Hay que convertirlo de forma explícita.']],
 fuentes:[['Tutorial de Python · Entrada y salida (inglés en parte)','https://docs.python.org/es/3/tutorial/inputoutput.html']]
 })
@@ -894,7 +894,7 @@ test:[
 ['¿Qué excepción produce `int("dos")`?',['TypeError','ValueError','NameError'],1,'El tipo es correcto, un texto, pero su contenido no representa un entero.'],
 ['¿Cuándo se ejecuta `finally`?',['Solo si hay error','Solo si no hay error','En los dos casos'],2,'Se usa para liberar recursos.'],
 ['¿Cuándo tiene sentido capturar una excepción?',['Siempre que sea posible','Cuando sabes qué hacer con ella','Nunca'],1,'Si no puedes resolverla ni añadir información, déjala subir.'],
-['¿Cuál es el primer paso al depurar?',['Conseguir reproducir el fallo','Reescribir la función','Capturar la excepción'],0,'Sin repetirlo no puedes comprobar que lo has arreglado.'],
+['¿Cuál es el primer paso al depurar?',['Conseguir reproducir el fallo','Envolver el código en un `try`','Reescribir la función que falla'],0,'Sin repetirlo no puedes comprobar que lo has arreglado.'],
 ['Un programa termina sin avisos y da un resultado falso. ¿Qué tipo de error es?',['De sintaxis','De ejecución','Lógico'],2,'Solo se detecta comparando con lo que debería salir.']],
 fuentes:[['Tutorial de Python · Errores y excepciones','https://docs.python.org/es/3/tutorial/errors.html']]
 })

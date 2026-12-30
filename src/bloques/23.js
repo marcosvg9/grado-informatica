@@ -573,7 +573,7 @@ test:[
 ['Necesitas llenar una pantalla a 30 imágenes por segundo. ¿Qué enlace?',['UART a 9.600','SPI','I2C a 100 kHz'],1,'Es el único con velocidad suficiente.'],
 ['¿Qué detecta un CRC que no detecta una suma simple?',['Dos bytes intercambiados','Un ataque deliberado','Que falta batería'],0,'El CRC depende de la posición de cada bit.'],
 ['El receptor arranca a mitad de un mensaje. ¿Qué lo salva?',['Una marca de inicio y una comprobación','Más velocidad','Un cable más largo'],0,'Puede buscar el comienzo del siguiente.']],
-fuentes:[['SparkFun · Tutorial de I2C (inglés)','https://learn.sparkfun.com/tutorials/i2c/all'],['SparkFun · Tutorial de SPI (inglés)','https://learn.sparkfun.com/tutorials/spi/all'],['Raspberry Pi · Documentación de los GPIO y sus buses (inglés)','https://www.raspberrypi.com/documentation/hardware/raspberrypi/gpio']]
+fuentes:[['SparkFun · Tutorial de I2C (inglés)','https://learn.sparkfun.com/tutorials/i2c/all'],['SparkFun · Tutorial de SPI (inglés)','https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all'],['Raspberry Pi · Documentación de los GPIO y sus buses (inglés)','https://www.raspberrypi.com/documentation/hardware/raspberrypi/gpio']]
 })
 
 ampliar('23.06',{

@@ -59,7 +59,6 @@
 .fa .quiz button.btn{display:inline-block;width:auto;background:var(--green);border:0;padding:12px 17px}
 .fa .quiz .porque{font-size:15px;margin:8px 0 0}
 .fa .fuentes{font-size:16px}
-.fa-marca{color:#0b5a4f;background:#cfeadd;border-radius:5px;padding:2px 7px;font:600 12px system-ui;white-space:nowrap}
 @media(max-width:800px){
 .fa .clave{font-size:17px;padding:18px}
 .fa section{margin-top:42px}

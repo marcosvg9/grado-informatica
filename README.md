@@ -2,7 +2,7 @@
 
 [Abrir la web](https://marcosvg9.github.io/grado-informatica/) · [Plan de estudios](PLAN_INFORMATICA.md)
 
-El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con práctica y pregunta explicada. Las fichas marcadas como «Ampliada» incluyen desarrollo, ejemplo resuelto, código, ejercicios, reto y test. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
+El índice reúne 300 temas en 30 bloques. Cada tema tiene una ficha con desarrollo, ejemplo resuelto, código editable, ejercicios, reto de programación y test. Hay 12 rutas de aprendizaje y 24 laboratorios. El filtro «Solo pendientes» excluye las fichas ya superadas. Para empezar, combina las fichas de introducción con las de Python.
 
 ## Experimentos
 

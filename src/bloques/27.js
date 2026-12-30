@@ -104,11 +104,11 @@ errores:[
 ['Cortar un texto por número de caracteres','Puedes partir un carácter o una palabra y cambiar los tokens de los bordes. Corta por frases o por tokens.'],
 ['Entrenar un vocabulario nuevo para un modelo ya entrenado','Los números dejarían de significar lo mismo. El tokenizador y el modelo van siempre juntos.']],
 test:[
-['¿Qué fusiona BPE en cada paso?',['La pareja contigua más frecuente','Las dos letras más frecuentes','Las palabras más largas'],0,'Cuenta parejas de piezas que aparecen seguidas.'],
-['¿Por qué partir de bytes permite representar cualquier texto?',['Porque todo texto digital es una secuencia de bytes','Porque hay un token por palabra','Porque elimina los acentos'],0,'En el peor caso, el texto queda en bytes sueltos.'],
-['¿Por qué al modelo le cuesta contar letras?',['Porque recibe piezas y no letras','Porque no conoce el alfabeto','Porque el texto llega cifrado'],0,'La división en letras no está a la vista en su entrada.'],
-['El mismo contenido ocupa más tokens en un idioma poco presente en los datos. ¿Por qué?',['Porque sus palabras se cortan en más trozos','Porque tiene más letras','Porque se traduce antes'],0,'Las fusiones aprendidas encajan peor con esas palabras.'],
-['¿Qué ocurre si agrandas mucho el vocabulario?',['Los textos usan menos tokens, pero muchos tokens apenas aparecen','El modelo deja de necesitar datos','Los textos se alargan'],0,'Con pocos ejemplos, el modelo aprende mal esos tokens raros.']],
+['¿Qué fusiona BPE en cada paso?',['La pareja contigua más frecuente','La pareja más larga del texto','Las dos piezas más frecuentes por separado'],0,'Cuenta parejas de piezas que aparecen seguidas.'],
+['¿Por qué partir de bytes permite representar cualquier texto?',['Porque todo texto digital es una secuencia de bytes','Porque cada carácter ocupa exactamente un byte','Porque el vocabulario incluye todas las palabras'],0,'En el peor caso, el texto queda en bytes sueltos.'],
+['¿Por qué al modelo le cuesta contar letras?',['Porque recibe piezas y no letras','Porque se quitan las repetidas','Porque ha visto pocas palabras escritas'],0,'La división en letras no está a la vista en su entrada.'],
+['El mismo contenido ocupa más tokens en un idioma poco presente en los datos. ¿Por qué?',['Porque sus palabras se cortan en más trozos','Porque sus palabras tienen más letras','Porque se traduce antes al inglés'],0,'Las fusiones aprendidas encajan peor con esas palabras.'],
+['¿Qué ocurre si agrandas mucho el vocabulario?',['Los textos usan menos tokens, pero muchos apenas aparecen','Los textos usan más tokens, porque hay más piezas','El modelo ocupa menos memoria al cargarse'],0,'Con pocos ejemplos, el modelo aprende mal esos tokens raros.']],
 fuentes:[['Hugging Face · Byte-Pair Encoding tokenization (inglés)','https://huggingface.co/learn/llm-course/chapter6/5'],['Jurafsky y Martin · Speech and Language Processing, borrador gratuito (inglés)','https://web.stanford.edu/~jurafsky/slp3/']]
 })
 
@@ -203,11 +203,11 @@ errores:[
 ['Creer que parecido significa correcto','Un texto falso y uno verdadero sobre el mismo tema quedan muy cerca.'],
 ['Copiar un umbral de un tutorial','Los valores típicos dependen del modelo y de los textos. Mídelo con parejas que tú hayas etiquetado.']],
 test:[
-['¿Qué mide el coseno entre dos vectores?',['El ángulo entre ellos','La diferencia de longitud','El número de palabras comunes'],0,'Ignora la longitud y compara direcciones.'],
-['¿Por qué `banco` puede tener vectores distintos en dos frases?',['Porque el transformer mezcla la información del contexto','Porque el azar cambia cada vez','Porque se tokeniza por letras'],0,'El vector de salida depende del resto de la frase.'],
+['¿Qué mide el coseno entre dos vectores?',['El ángulo entre ellos','La distancia entre sus extremos','La diferencia de longitud'],0,'Ignora la longitud y compara direcciones.'],
+['¿Por qué `banco` puede tener vectores distintos en dos frases?',['Porque el transformer mezcla la información del contexto','Porque el tokenizador le da otro número en cada frase','Porque hay un vector guardado por cada significado'],0,'El vector de salida depende del resto de la frase.'],
 ['¿Qué se pierde con un índice aproximado?',['Algunos vecinos reales','La posibilidad de añadir vectores','La precisión de cada coseno calculado'],0,'A cambio se examina solo una parte de los datos.'],
-['Buscas el pedido con referencia AB-1042. ¿Qué conviene?',['Búsqueda exacta por palabras','Solo embeddings','Un modelo más grande'],0,'Para los vectores, dos códigos casi iguales son casi lo mismo.'],
-['Cambias de modelo de embeddings. ¿Qué haces con el índice?',['Recalcular todos los vectores','Nada','Recalcular solo los nuevos'],0,'Los vectores de los dos modelos no se pueden comparar.']],
+['Buscas el pedido con referencia AB-1042. ¿Qué conviene?',['Búsqueda exacta por palabras','Búsqueda por embeddings','Embeddings con más dimensiones'],0,'Para los vectores, dos códigos casi iguales son casi lo mismo.'],
+['Cambias de modelo de embeddings. ¿Qué haces con el índice?',['Recalcular todos los vectores','Conservarlo, si coincide la dimensión','Recalcular solo los nuevos'],0,'Los vectores de los dos modelos no se pueden comparar.']],
 fuentes:[['Jurafsky y Martin · Speech and Language Processing, capítulo de embeddings (inglés)','https://web.stanford.edu/~jurafsky/slp3/'],['Hugging Face · LLM Course (inglés)','https://huggingface.co/learn/llm-course/chapter1/1']]
 })
 
@@ -297,11 +297,11 @@ errores:[
 ['Interpretar una probabilidad alta como certeza','Mide lo previsible que es el texto. Un error muy repetido en internet también es previsible.'],
 ['Pasar por alto el coste de uso','El entrenamiento se paga una vez. Un modelo grande encarece cada consulta durante toda su vida.']],
 test:[
-['¿De dónde sale la respuesta correcta durante el preentrenamiento?',['Del token siguiente del propio texto','De personas que etiquetan','De otro modelo que corrige'],0,'Cada posición del texto es un ejercicio con solución.'],
-['¿Qué significa una perplejidad de 8?',['Que duda como entre 8 opciones igual de probables','Que falla 8 veces de cada 10','Que necesita 8 bits por token'],0,'8 opciones equivalen a 3 bits.'],
-['¿Para qué sirve la máscara causal?',['Para que no vea los tokens que tiene que predecir','Para ocultar datos personales','Para reducir el vocabulario'],0,'Sin ella copiaría la respuesta.'],
-['Un modelo saca un 98 % en un examen público antiguo. ¿Qué duda tienes?',['Que las preguntas estuvieran en sus datos','Que el examen sea demasiado corto','Que use demasiados tokens'],0,'Es la contaminación de la evaluación.'],
-['¿Por qué puede inventar un dato con seguridad?',['Porque aprendió qué texto es probable, no qué es cierto','Porque busca en páginas falsas','Porque tiene pocos tokens'],0,'El tono y el contenido salen del mismo mecanismo.']],
+['¿De dónde sale la respuesta correcta durante el preentrenamiento?',['Del token siguiente del propio texto','De personas que etiquetan cada frase del texto','De un modelo mayor que corrige las respuestas'],0,'Cada posición del texto es un ejercicio con solución.'],
+['¿Qué significa una perplejidad de 8?',['Que duda como entre 8 opciones igual de probables','Que da un 8 % al token correcto','Que necesita 8 bits por token'],0,'8 opciones equivalen a 3 bits.'],
+['¿Para qué sirve la máscara causal?',['Para que no vea los tokens que tiene que predecir','Para que no atienda a los tokens lejanos','Para ocultar palabras elegidas al azar'],0,'Sin ella copiaría la respuesta.'],
+['Un modelo saca un 98 % en un examen público antiguo. ¿Qué duda tienes?',['Que las preguntas estuvieran en sus datos','Que las preguntas del examen fueran muy difíciles','Que haya respondido con temperatura alta'],0,'Es la contaminación de la evaluación.'],
+['¿Por qué puede inventar un dato con seguridad?',['Porque aprendió qué texto es probable, no qué es cierto','Porque da por buena la primera página que encuentra en internet','Porque solo falla si sube la temperatura'],0,'El tono y el contenido salen del mismo mecanismo.']],
 fuentes:[['Hoffmann y otros · Training Compute-Optimal Large Language Models, 2022 (inglés)','https://arxiv.org/abs/2203.15556'],['Jurafsky y Martin · Speech and Language Processing, borrador gratuito (inglés)','https://web.stanford.edu/~jurafsky/slp3/']]
 })
 
@@ -390,11 +390,11 @@ errores:[
 ['Tomar la recompensa como la verdad','Es una aproximación aprendida. Si se optimiza demasiado, el modelo encuentra sus fallos.'],
 ['Olvidar el modelo de partida al comparar','Sin una medida anterior no sabrás si el ajuste ha mejorado algo.']],
 test:[
-['¿Qué hace un modelo base ante una pregunta?',['Continúa el texto de la forma más probable','Se niega a contestar','Busca en internet'],0,'Aún no ha aprendido a comportarse como un asistente.'],
-['¿Qué ventaja tienen las comparaciones?',['Es más fácil elegir entre dos respuestas que escribir la ideal','No necesitan personas ni reglas','Evitan cualquier sesgo'],0,'Los sesgos de quienes comparan se transmiten al modelo.'],
-['¿Qué entrena LoRA?',['Dos matrices pequeñas añadidas a pesos congelados','Todos los pesos con menos precisión','Solo el tokenizador'],0,'Por eso necesita poca memoria y se guarda en un archivo pequeño.'],
-['Tus tarifas cambian cada semana. ¿Cómo se las das al modelo?',['En el contexto, recuperadas en cada consulta','Con un ajuste fino semanal','Con un modelo más grande'],0,'El ajuste fino no es una base de datos.'],
-['Un asistente da siempre la razón al usuario. ¿Qué pudo ocurrir?',['Que se premiaran las respuestas complacientes','Que le faltaran tokens','Que LoRA tuviera rango bajo'],0,'El entrenamiento refuerza lo que los evaluadores prefieren.']],
+['¿Qué hace un modelo base ante una pregunta?',['Continúa el texto de la forma más probable','Responde de forma breve y educada','Pide más datos antes de contestar a la persona'],0,'Aún no ha aprendido a comportarse como un asistente.'],
+['¿Qué ventaja tienen las comparaciones?',['Es más fácil elegir entre dos respuestas que escribir la ideal','Quien compara no transmite sus preferencias al modelo','El modelo aprende datos nuevos en cada comparación'],0,'Los sesgos de quienes comparan se transmiten al modelo.'],
+['¿Qué entrena LoRA?',['Dos matrices pequeñas añadidas a pesos congelados','Las últimas capas del modelo, con el resto congelado','Todos los pesos, guardados con menos bits'],0,'Por eso necesita poca memoria y se guarda en un archivo pequeño.'],
+['Tus tarifas cambian cada semana. ¿Cómo se las das al modelo?',['En el contexto, recuperadas en cada consulta','Con un ajuste fino hecho cada semana','Con ejemplos de tarifas antiguas'],0,'El ajuste fino no es una base de datos.'],
+['Un asistente da siempre la razón al usuario. ¿Qué pudo ocurrir?',['Que se premiaran las respuestas complacientes','Que se entrenara con pocas conversaciones','Que la temperatura fuera baja'],0,'El entrenamiento refuerza lo que los evaluadores prefieren.']],
 fuentes:[['Ouyang y otros · Training language models to follow instructions with human feedback, 2022 (inglés)','https://arxiv.org/abs/2203.02155'],['Rafailov y otros · Direct Preference Optimization, 2023 (inglés)','https://arxiv.org/abs/2305.18290'],['Hu y otros · LoRA, 2021 (inglés)','https://arxiv.org/abs/2106.09685']]
 })
 
@@ -493,11 +493,11 @@ errores:[
 ['Dar por hecho que la semilla lo fija todo','El servicio puede cambiar de versión o de equipo. Guarda la respuesta si necesitas reproducirla.'],
 ['Aplicar softmax a probabilidades','Se aplica a los logits. Sobre probabilidades daría un reparto casi plano.']],
 test:[
-['¿Qué hace una temperatura de 0,3?',['Concentra la probabilidad en los favoritos','Aplana el reparto','Reduce el vocabulario'],0,'Dividir entre 0,3 agranda las diferencias entre logits.'],
-['¿Qué ventaja tiene top-p sobre top-k?',['Se adapta a lo claro que esté el siguiente token','Es siempre más rápido','No necesita ordenar'],0,'El número de candidatos cambia en cada paso.'],
-['¿Por qué se recorta la cola?',['Porque muchos tokens absurdos suman una probabilidad apreciable','Porque el modelo no los conoce','Para ahorrar memoria'],0,'En un texto largo acabaría saliendo alguno.'],
-['¿Da la búsqueda voraz siempre la secuencia más probable?',['No, porque el mejor paso inmediato puede llevar a peores continuaciones','Sí, por definición','Solo con temperatura alta'],0,'Es el problema de los algoritmos voraces.'],
-['Vas a extraer fechas de facturas. ¿Qué eliges?',['Temperatura baja','Temperatura 1,5','Top-k muy grande'],0,'Quieres la misma respuesta cada vez y no variedad.']],
+['¿Qué hace una temperatura de 0,3?',['Concentra la probabilidad en los favoritos','Reparte la probabilidad entre más candidatos','Elimina los tokens por debajo de 0,3'],0,'Dividir entre 0,3 agranda las diferencias entre logits.'],
+['¿Qué ventaja tiene top-p sobre top-k?',['Se adapta a lo claro que esté el siguiente token','Conserva siempre la misma cantidad de candidatos','Elige siempre el token más probable'],0,'El número de candidatos cambia en cada paso.'],
+['¿Por qué se recorta la cola?',['Porque muchos tokens absurdos suman bastante probabilidad','Porque el token más probable siempre es el correcto','Porque sus probabilidades son negativas'],0,'En un texto largo acabaría saliendo alguno.'],
+['¿Da la búsqueda voraz siempre la secuencia más probable?',['No, porque el mejor paso puede llevar a peores continuaciones','Sí, porque multiplica los máximos de cada paso','Sí, siempre que la temperatura sea cero'],0,'Es el problema de los algoritmos voraces.'],
+['Vas a extraer fechas de facturas. ¿Qué eliges?',['Temperatura baja','Temperatura 1,5','Top-p de 0,99'],0,'Quieres la misma respuesta cada vez y no variedad.']],
 fuentes:[['Holtzman y otros · The Curious Case of Neural Text Degeneration, 2019 (inglés)','https://arxiv.org/abs/1904.09751'],['Jurafsky y Martin · Speech and Language Processing, borrador gratuito (inglés)','https://web.stanford.edu/~jurafsky/slp3/']]
 })
 
@@ -609,11 +609,11 @@ errores:[
 ['Obligar a rellenar todos los campos','Sin una salida para «no consta», el modelo inventará.'],
 ['Probar con dos casos y dar por buena la instrucción','Con tan pocos no distingues una mejora de la suerte. Prepara unas decenas de casos variados.']],
 test:[
-['¿Qué ejemplos conviene incluir?',['Los que aclaran los casos dudosos','Muchos casi iguales','Los más largos'],0,'Los casos evidentes ya los resuelve sin ayuda.'],
-['¿Qué garantiza la descodificación restringida?',['Que la salida cumple el formato','Que los datos son ciertos','Que la respuesta es corta'],0,'Impide elegir tokens que romperían la gramática.'],
-['Un campo obligatorio no aparece en el documento. ¿Qué diseño evita que se invente?',['Permitir un valor nulo','Subir la temperatura','Repetir la petición'],0,'El modelo necesita una forma aceptada de decir que falta.'],
-['¿Por qué separar el material de las instrucciones?',['Para que quede claro qué es contenido y qué es orden','Para gastar menos tokens','Porque el modelo no lee textos seguidos'],0,'Ayuda a la precisión y reduce el riesgo de inyección.'],
-['El modelo escribe un razonamiento convincente. ¿Qué demuestra sobre la respuesta?',['Nada por sí solo; hay que comprobarla','Que es correcta','Que usó una herramienta'],0,'Un argumento puede sonar bien y estar equivocado.']],
+['¿Qué ejemplos conviene incluir?',['Los que aclaran los casos dudosos','Los más fáciles, para fijar el formato','Muchos ejemplos del mismo tipo que se parezcan'],0,'Los casos evidentes ya los resuelve sin ayuda.'],
+['¿Qué garantiza la descodificación restringida?',['Que la salida cumple el formato','Que los datos salen de verdad del documento','Que no falta información'],0,'Impide elegir tokens que romperían la gramática.'],
+['Un campo obligatorio no aparece en el documento. ¿Qué diseño evita que se invente?',['Permitir un valor nulo','Marcarlo como obligatorio','Pedir que lo deduzca'],0,'El modelo necesita una forma aceptada de decir que falta.'],
+['¿Por qué separar el material de las instrucciones?',['Para que quede claro qué es contenido y qué es orden','Para que el modelo ignore las órdenes del material','Para que el material ocupe menos tokens'],0,'Ayuda a la precisión y reduce el riesgo de inyección.'],
+['El modelo escribe un razonamiento convincente. ¿Qué demuestra sobre la respuesta?',['Nada por sí solo; hay que comprobarla','Que es correcta, si cada paso se entiende','Que siguió esos mismos pasos por dentro para llegar a ella'],0,'Un argumento puede sonar bien y estar equivocado.']],
 fuentes:[['Anthropic · Effective context engineering for AI agents (inglés)','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],['Hugging Face · LLM Course (inglés)','https://huggingface.co/learn/llm-course/chapter1/1']]
 })
 
@@ -699,11 +699,11 @@ errores:[
 ['Llenar la ventana porque cabe','Cuesta más, tarda más y puede empeorar la respuesta.'],
 ['Comparar modelos solo por el precio de entrada','Uno que escribe el doble o necesita dos intentos sale más caro. Compara el coste por tarea resuelta.']],
 test:[
-['¿Por qué crece tanto el coste de un chat largo?',['Porque cada turno reenvía los anteriores','Porque el modelo aprende','Porque sube el precio por token'],0,'La suma de las entradas crece con el cuadrado de los turnos.'],
-['¿Qué guarda la caché KV?',['Las claves y los valores de los tokens ya procesados','Las respuestas frecuentes','Los pesos del modelo'],0,'Evita repetir ese cálculo con cada token nuevo.'],
-['¿Dónde colocas la pregunta del usuario para aprovechar la caché entre peticiones?',['Al final, tras lo que no cambia','Al principio','Da igual'],0,'La parte común tiene que estar delante y ser idéntica.'],
-['¿Qué cambia al cuantizar de 16 a 4 bits?',['Los pesos ocupan la cuarta parte y se pierde algo de calidad','La ventana se multiplica por cuatro','El modelo aprende más rápido'],0,'Se guardan los mismos parámetros con menos precisión.'],
-['El primer token tarda mucho. ¿Qué miras primero?',['El tamaño de la entrada','El límite de salida','La temperatura'],0,'Antes de escribir hay que procesar toda la entrada.']],
+['¿Por qué crece tanto el coste de un chat largo?',['Porque cada turno reenvía los anteriores','Porque el modelo se reentrena en cada turno','Porque las respuestas son más largas'],0,'La suma de las entradas crece con el cuadrado de los turnos.'],
+['¿Qué guarda la caché KV?',['Las claves y los valores de los tokens ya procesados','Las respuestas a las preguntas más frecuentes','Los pesos de las capas más usadas'],0,'Evita repetir ese cálculo con cada token nuevo.'],
+['¿Dónde colocas la pregunta del usuario para aprovechar la caché entre peticiones?',['Al final, tras lo que no cambia','Al principio, antes de las instrucciones','En medio, entre los documentos'],0,'La parte común tiene que estar delante y ser idéntica.'],
+['¿Qué cambia al cuantizar de 16 a 4 bits?',['Los pesos ocupan la cuarta parte y se pierde algo de calidad','El modelo se queda con la cuarta parte de los parámetros','Los pesos ocupan la cuarta parte sin perder nada de calidad'],0,'Se guardan los mismos parámetros con menos precisión.'],
+['El primer token tarda mucho. ¿Qué miras primero?',['El tamaño de la entrada','El tamaño de la respuesta que pides','La temperatura'],0,'Antes de escribir hay que procesar toda la entrada.']],
 fuentes:[['Liu y otros · Lost in the Middle, How Language Models Use Long Contexts, 2023 (inglés)','https://arxiv.org/abs/2307.03172v3'],['Anthropic · Effective context engineering for AI agents (inglés)','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents']]
 })
 
@@ -806,11 +806,11 @@ errores:[
 ['Añadir más fragmentos para no fallar','El ruido también distrae al modelo. Mejora el orden antes que la cantidad.'],
 ['Olvidar actualizar el índice','Un documento retirado que sigue indexado producirá respuestas con normas antiguas.']],
 test:[
-['¿Qué término pesa más en BM25?',['Uno raro en la colección','Uno que está en todos los fragmentos','El más largo'],0,'La rareza lo hace más informativo, como en la entropía.'],
-['¿Por qué RRF usa puestos y no notas?',['Porque las notas de cada método no se pueden comparar','Porque es más preciso que cualquier modelo','Porque las notas son secretas'],0,'El puesto es una escala común.'],
-['¿Para qué sirve el solape?',['Para que una idea no quede partida en el corte','Para reducir el índice','Para ordenar los resultados'],0,'Repite un poco de texto entre fragmentos vecinos.'],
-['El fragmento correcto está en el puesto 40 y solo envías 5. ¿Qué pruebas?',['Un reordenador sobre los 50 o 100 primeros','Más temperatura','Un tokenizador distinto'],0,'La búsqueda lo encuentra, pero lo coloca mal.'],
-['¿Dónde se comprueban los permisos de acceso?',['Al recuperar, antes de llamar al modelo','En la respuesta final','En el tokenizador'],0,'Lo que entra en el contexto puede salir en la respuesta.']],
+['¿Qué término pesa más en BM25?',['Uno raro en la colección','Uno que está en todos los fragmentos','Uno muy repetido en la pregunta'],0,'La rareza lo hace más informativo, como en la entropía.'],
+['¿Por qué RRF usa puestos y no notas?',['Porque las notas de cada método no se pueden comparar','Porque los puestos indican cuánto se parece cada resultado','Porque las notas cambian en cada consulta'],0,'El puesto es una escala común.'],
+['¿Para qué sirve el solape?',['Para que una idea no quede partida en el corte','Para que el índice ocupe menos memoria','Para no repetir texto entre fragmentos'],0,'Repite un poco de texto entre fragmentos vecinos.'],
+['El fragmento correcto está en el puesto 40 y solo envías 5. ¿Qué pruebas?',['Un reordenador sobre los 50 o 100 primeros','Un índice aproximado más rápido','Más solape entre los fragmentos'],0,'La búsqueda lo encuentra, pero lo coloca mal.'],
+['¿Dónde se comprueban los permisos de acceso?',['Al recuperar, antes de llamar al modelo','Al final, quitando de la respuesta lo reservado','En las instrucciones al modelo'],0,'Lo que entra en el contexto puede salir en la respuesta.']],
 fuentes:[['Elastic · Improving information retrieval in the Elastic Stack, Hybrid retrieval (inglés)','https://www.elastic.co/blog/improving-information-retrieval-elastic-stack-hybrid'],['Jurafsky y Martin · Speech and Language Processing, borrador gratuito (inglés)','https://web.stanford.edu/~jurafsky/slp3/']]
 })
 
@@ -912,11 +912,11 @@ errores:[
 ['Devolver respuestas enormes','Diez mil filas llenan el contexto. Pagina, filtra y resume.'],
 ['Reintentar una acción sin saber si ya se hizo','Tras un corte, consulta el estado antes de repetir un cobro o un envío.']],
 test:[
-['¿Quién ejecuta una herramienta?',['El programa que rodea al modelo','El propio modelo','El tokenizador'],0,'El modelo solo escribe la petición.'],
-['¿Cuándo conviene un programa fijo en lugar de un agente?',['Cuando los pasos se conocen de antemano','Cuando hay herramientas','Siempre que haya texto'],0,'Es más barato y se prueba mejor.'],
-['¿Dónde se impide que borre datos?',['En los permisos del programa','En las instrucciones','En la temperatura'],0,'Una instrucción se puede malinterpretar o manipular.'],
-['¿Qué estandariza MCP?',['Cómo se conectan aplicaciones y servidores de herramientas','Cómo razona el modelo','Qué servidores son de fiar'],0,'Es un protocolo de comunicación. La confianza la decides tú.'],
-['¿Qué mejora más la fiabilidad de una tarea larga?',['Detectar los fallos y poder repetir el paso','Añadir herramientas','Alargar la respuesta final'],0,'Sin detección, los errores se acumulan.']],
+['¿Quién ejecuta una herramienta?',['El programa que rodea al modelo','El modelo, al generar la petición que necesita','El servidor donde está alojado el modelo'],0,'El modelo solo escribe la petición.'],
+['¿Cuándo conviene un programa fijo en lugar de un agente?',['Cuando los pasos se conocen de antemano','Cuando la tarea necesita varias herramientas','Cuando los pasos dependen de cada caso'],0,'Es más barato y se prueba mejor.'],
+['¿Dónde se impide que borre datos?',['En los permisos del programa','En las instrucciones que recibe el modelo','En la descripción de la herramienta'],0,'Una instrucción se puede malinterpretar o manipular.'],
+['¿Qué estandariza MCP?',['Cómo se conectan aplicaciones y servidores de herramientas','Qué permisos debe tener cada herramienta en todas las aplicaciones','Cómo decide el modelo qué herramienta usar'],0,'Es un protocolo de comunicación. La confianza la decides tú.'],
+['¿Qué mejora más la fiabilidad de una tarea larga?',['Detectar los fallos y poder repetir el paso','Dividirla en el mayor número posible de pasos','Dar al agente todas las herramientas disponibles'],0,'Sin detección, los errores se acumulan.']],
 fuentes:[['Model Context Protocol · Especificación 2026-07-28 (inglés)','https://modelcontextprotocol.io/specification/2026-07-28'],['Anthropic · Writing effective tools for AI agents (inglés)','https://www.anthropic.com/engineering/writing-tools-for-agents']]
 })
 
@@ -1013,10 +1013,10 @@ errores:[
 ['Pedir al modelo que ignore las inyecciones y darlo por resuelto','Ayuda algo y no es una barrera. Las barreras se programan fuera.'],
 ['Suponer que tus documentos internos son de confianza','Pueden contener textos pegados de fuera: currículos, correos de clientes, páginas copiadas.']],
 test:[
-['¿Cuándo basta un programa como corrector?',['Cuando el resultado se puede comprobar de forma exacta','Cuando se valora el estilo','Nunca'],0,'Es más barato, rápido y constante que un juez.'],
-['Dos versiones aciertan 90 y 92 de 100. ¿Qué concluyes?',['Que hacen falta más datos para distinguirlas','Que la segunda es mejor','Que las dos son iguales'],0,'La diferencia es menor que el margen de error.'],
-['¿Qué es una inyección indirecta?',['Órdenes escondidas en un contenido que el modelo lee','Una consulta SQL mal escrita','Una pregunta del usuario demasiado larga'],0,'El atacante no habla con el asistente. Deja el texto donde lo va a leer.'],
-['¿Qué tres capacidades juntas facilitan un robo de datos?',['Leer datos privados, leer contenido ajeno y enviar fuera','Escribir, sumar y traducir','Buscar, resumir y ordenar'],0,'Quitar cualquiera de las tres reduce mucho el riesgo.'],
-['¿Para qué sirve kappa?',['Para descontar el acuerdo que habría por azar','Para medir el coste','Para detectar inyecciones'],0,'Con clases desequilibradas, el acuerdo en bruto parece mejor de lo que es.']],
+['¿Cuándo basta un programa como corrector?',['Cuando el resultado se puede comprobar de forma exacta','Cuando hay que valorar si el tono es adecuado','Cuando otro modelo está de acuerdo'],0,'Es más barato, rápido y constante que un juez.'],
+['Dos versiones aciertan 90 y 92 de 100. ¿Qué concluyes?',['Que hacen falta más datos para distinguirlas','Que la segunda es mejor, porque acierta dos más','Que las dos son iguales de buenas'],0,'La diferencia es menor que el margen de error.'],
+['¿Qué es una inyección indirecta?',['Órdenes escondidas en un contenido que el modelo lee','Órdenes que el usuario escribe con rodeos','Datos falsos que entran en el entrenamiento'],0,'El atacante no habla con el asistente. Deja el texto donde lo va a leer.'],
+['¿Qué tres capacidades juntas facilitan un robo de datos?',['Leer datos privados, leer contenido ajeno y enviar fuera','Leer datos privados, resumirlos y mostrarlos al dueño','Leer contenido ajeno, traducirlo y guardarlo'],0,'Quitar cualquiera de las tres reduce mucho el riesgo.'],
+['¿Para qué sirve kappa?',['Para descontar el acuerdo que habría por azar','Para medir el acuerdo total entre dos jueces','Para saber qué juez tiene razón'],0,'Con clases desequilibradas, el acuerdo en bruto parece mejor de lo que es.']],
 fuentes:[['OWASP · GenAI LLM Top 10, edición de 2026 (inglés)','https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/'],['Model Context Protocol · Principios de seguridad de la especificación (inglés)','https://modelcontextprotocol.io/specification/2026-07-28']]
 })

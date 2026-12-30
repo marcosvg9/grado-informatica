@@ -82,10 +82,10 @@ errores:[
 ['Prometer una latencia máxima','Una operación concreta puede costar n. Para limitar la espera de cada llamada hay que estudiar el peor caso individual.']],
 test:[
 ['Un array crece en 100 posiciones cada vez que se llena. ¿Cómo crece el total de copias?',['Proporcional a n^{2}','Proporcional a n','Proporcional a n log n'],0,'Hay n/100 ampliaciones y cada una copia todo lo anterior. El 100 reduce el total, pero no cambia la forma de crecer.'],
-['¿Qué asegura un coste amortizado constante?',['Que ninguna operación es lenta','Que n operaciones cuestan un tiempo proporcional a n','Que los datos llegan al azar'],1,'Es una cota sobre el total de cualquier secuencia.'],
+['¿Qué asegura un coste amortizado constante?',['Que cada operación cuesta un tiempo constante, sin excepción','Que n operaciones cuestan un tiempo proporcional a n','Que el coste medio es constante si los datos llegan al azar'],1,'Es una cota sobre el total de cualquier secuencia.'],
 ['En el método contable, el saldo sale negativo tras varias operaciones. ¿Qué significa?',['La cuota es demasiado baja','El algoritmo es incorrecto','Hay que esperar a que se recupere'],0,'Las operaciones baratas no han cubierto las caras. Hay que cobrar más por operación.'],
 ['¿Cuándo conviene reducir a la mitad un array que duplica su capacidad?',['Al quedar por debajo de la mitad','Al quedar ocupado un cuarto','Después de cada borrado'],1,'Ese margen obliga a hacer muchas operaciones entre un cambio de tamaño y el siguiente.'],
-['Un contador que solo suma tiene coste amortizado constante. ¿Qué pasa si también resta?',['Se mantiene igual','Puede costar k por operación al alternar entre 0111 y 1000','Se reduce a la mitad'],1,'Alternar en esa frontera cambia todos los bits en cada paso y no deja operaciones baratas que acumulen crédito.']],
+['Un contador que solo suma tiene coste amortizado constante. ¿Qué pasa si también resta?',['Sigue constante, porque restar es simétrico','Puede costar k por operación al alternar 0111 y 1000','Pasa a costar k solo la primera vez'],1,'Alternar en esa frontera cambia todos los bits en cada paso y no deja operaciones baratas que acumulen crédito.']],
 fuentes:[['MIT 6.046J · Lección 11, Amortized analysis (inglés)','https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/resources/mit6_046js12_lec11/'],['Sedgewick y Wayne · Algorithms, sitio del libro (inglés)','https://algs4.cs.princeton.edu/home/']]
 })
 
@@ -197,10 +197,10 @@ errores:[
 ['Aplicarlo a grafos dirigidos','Si los enlaces tienen sentido, el problema es otro, la arborescencia mínima, y necesita un algoritmo distinto.']],
 test:[
 ['Kruskal encuentra una arista cuyos extremos tienen la misma raíz. ¿Qué hace?',['La descarta','La acepta por ser la más barata pendiente','La cambia por otra ya elegida'],0,'Ya existe un camino entre los dos extremos. Añadirla cerraría un ciclo.'],
-['¿Qué hace la compresión de caminos?',['Elimina aristas del grafo','Acerca a la raíz los vértices visitados','Ordena los pesos'],1,'Modifica los punteros auxiliares para que las búsquedas siguientes sean más cortas.'],
-['¿En qué se diferencia Prim de Dijkstra?',['Prim compara el peso de la arista y Dijkstra la distancia acumulada','Prim admite solo pesos iguales','No hay diferencia'],0,'La estructura es parecida, pero optimizan cosas distintas.'],
+['¿Qué hace la compresión de caminos?',['Quita las aristas que sobran','Acerca a la raíz los vértices visitados','Cuelga el árbol bajo del alto'],1,'Modifica los punteros auxiliares para que las búsquedas siguientes sean más cortas.'],
+['¿En qué se diferencia Prim de Dijkstra?',['Prim compara el peso de la arista y Dijkstra la distancia acumulada','Prim compara la distancia acumulada y Dijkstra el peso de la arista','Prim admite pesos negativos y Dijkstra los exige iguales'],0,'La estructura es parecida, pero optimizan cosas distintas.'],
 ['Todos los pesos son diferentes. ¿Cuántos árboles mínimos hay en un grafo conexo?',['Exactamente uno','Puede haber varios','Tantos como vértices'],0,'Si hubiera dos, cambiar una arista de uno por otra más barata del otro lo mejoraría. Con empates sí puede haber varios.'],
-['¿Qué parte de Kruskal domina el tiempo?',['Ordenar las aristas','Las uniones','Leer el resultado'],0,'Las operaciones de conjuntos disjuntos son casi constantes. Ordenar cuesta E log E.']],
+['¿Qué parte de Kruskal domina el tiempo?',['Ordenar las aristas','Unir los conjuntos','Buscar las raíces'],0,'Las operaciones de conjuntos disjuntos son casi constantes. Ordenar cuesta E log E.']],
 fuentes:[['Sedgewick y Wayne · Minimum Spanning Trees (inglés)','https://algs4.cs.princeton.edu/43mst/'],['Sedgewick y Wayne · Case Study: Union-Find (inglés)','https://algs4.cs.princeton.edu/15uf/'],['CP-Algorithms · Disjoint Set Union (inglés)','https://cp-algorithms.com/data_structures/disjoint_set_union.html']]
 })
 
@@ -296,10 +296,10 @@ errores:[
 ['Usar una base conocida con datos ajenos','Quien conozca la base y el módulo puede preparar textos llenos de colisiones. Elegir la base al azar lo dificulta.']],
 test:[
 ['¿Cuándo se acerca la búsqueda directa a n · m comparaciones?',['Con texto y patrón muy repetitivos','Cuando las letras son poco frecuentes','Cuando el patrón no cabe en el texto'],0,'Cada intento avanza mucho antes de fallar.'],
-['¿Por qué KMP no retrocede en el texto?',['Porque guarda una copia','Porque lo ya emparejado coincide con el principio del patrón','Porque ordena las letras'],1,'Esa información basta para saber desde dónde continuar.'],
-['¿Qué aporta la huella móvil?',['Elimina las colisiones','Permite pasar de una ventana a la siguiente en tiempo constante','Comprime el texto'],1,'Sin ella, cada huella costaría m operaciones.'],
-['Debes buscar 10.000 frases de 50 letras en un documento. ¿Qué encaja mejor?',['KMP 10.000 veces','Rabin-Karp con una tabla de huellas','Búsqueda directa'],1,'Todas miden lo mismo. Basta recorrer el documento una vez y consultar cada huella en la tabla.'],
-['¿Cuál es el borde más largo de `abcd`?',['La cadena vacía','`a`','`abcd`'],0,'Ningún principio coincide con un final, salvo la palabra entera, que no cuenta.']],
+['¿Por qué KMP no retrocede en el texto?',['Porque compara el patrón empezando por el final','Porque lo ya emparejado coincide con el principio del patrón','Porque descarta las letras ajenas al patrón'],1,'Esa información basta para saber desde dónde continuar.'],
+['¿Qué aporta la huella móvil?',['Asegura que no haya dos huellas iguales','Permite pasar de una ventana a la siguiente en tiempo constante','Evita calcular la huella del patrón'],1,'Sin ella, cada huella costaría m operaciones.'],
+['Debes buscar 10.000 frases de 50 letras en un documento. ¿Qué encaja mejor?',['KMP, una vez por cada frase','Rabin-Karp con una tabla de huellas','Búsqueda directa ordenada'],1,'Todas miden lo mismo. Basta recorrer el documento una vez y consultar cada huella en la tabla.'],
+['¿Cuál es el borde más largo de `abcd`?',['La cadena vacía','`a`','`abc`'],0,'Ningún principio coincide con un final, salvo la palabra entera, que no cuenta.']],
 fuentes:[['CP-Algorithms · Prefix function, Knuth-Morris-Pratt (inglés)','https://cp-algorithms.com/string/prefix-function.html'],['Sedgewick y Wayne · Strings (inglés)','https://algs4.cs.princeton.edu/50strings/']]
 })
 
@@ -414,9 +414,9 @@ errores:[
 ['Unir dos documentos sin separador','Al buscar fragmentos comunes aparecerían coincidencias que cruzan la frontera. Pon entre ambos un símbolo que no salga en ninguno.']],
 test:[
 ['¿Qué resuelve un trie mejor que una tabla hash?',['Listar las palabras con un prefijo','Comprobar una palabra exacta','Ahorrar memoria con palabras muy distintas'],0,'Llegas al nodo del prefijo y recorres su subárbol.'],
-['¿Por qué quedan juntos los sufijos que empiezan por el patrón?',['Porque el orden alfabético compara primero las letras iniciales','Porque aparecen juntos en el texto','Porque tienen la misma longitud'],0,'Todo lo que cae entre dos textos con el mismo prefijo comparte ese prefijo.'],
+['¿Por qué quedan juntos los sufijos que empiezan por el patrón?',['Porque el orden compara primero las letras iniciales','Porque sus posiciones en el texto son consecutivas','Porque se agrupan según su longitud'],0,'Todo lo que cae entre dos textos con el mismo prefijo comparte ese prefijo.'],
 ['Un texto tiene un millón de letras. ¿Cuántos sufijos compara cada búsqueda binaria?',['Unos 20','Unos 1.000','Un millón'],0,'El logaritmo en base 2 de un millón es casi 20.'],
-['El LCP entre dos sufijos vecinos vale 0. ¿Qué indica?',['Que son iguales','Que empiezan por letras distintas','Que uno está vacío'],1,'No comparten ni la primera letra.'],
+['El LCP entre dos sufijos vecinos vale 0. ¿Qué indica?',['Que son iguales de principio a fin','Que empiezan por letras distintas','Que uno es el comienzo del otro'],1,'No comparten ni la primera letra.'],
 ['¿Cómo encuentras la repetición más larga de un texto?',['Con el valor máximo del LCP','Con el sufijo más largo','Con la primera fila del array'],0,'Dos sufijos vecinos que comparten k letras son dos apariciones del mismo fragmento de longitud k.']],
 fuentes:[['Sedgewick y Wayne · Tries (inglés)','https://algs4.cs.princeton.edu/52trie/'],['CP-Algorithms · Suffix Array (inglés)','https://cp-algorithms.com/string/suffix-array.html']]
 })
@@ -523,10 +523,10 @@ errores:[
 ['Buscar el corte con menos aristas','Se mide por capacidad. Una sola arista ancha puede superar a tres estrechas.'],
 ['Ampliar cualquier arista llena','Puede haber varios cortes mínimos. El flujo solo aumenta si amplías una arista que esté en todos ellos.']],
 test:[
-['¿Qué representa recorrer una arista inversa del grafo residual?',['Cancelar flujo enviado antes','Enviar en sentido prohibido','Ampliar la capacidad'],0,'El envío se desvía y el resultado final respeta el sentido de las aristas.'],
-['Existe un corte de capacidad 8. ¿Qué sabes del flujo máximo?',['Vale 8','Vale como mucho 8','Vale al menos 8'],1,'Todo corte es una cota superior. Solo el mínimo la alcanza con seguridad.'],
+['¿Qué representa recorrer una arista inversa del grafo residual?',['Cancelar flujo enviado antes','Enviar más flujo al revés','Ampliar la capacidad de la red'],0,'El envío se desvía y el resultado final respeta el sentido de las aristas.'],
+['Existe un corte de capacidad 8. ¿Qué sabes del flujo máximo?',['Vale exactamente 8','Vale como mucho 8','Vale como mínimo 8'],1,'Todo corte es una cota superior. Solo el mínimo la alcanza con seguridad.'],
 ['Tienes un flujo de 23 y un corte de 23. ¿Qué concluyes?',['Que ambos son óptimos','Que falta un camino','Que el corte está mal'],0,'Ningún flujo supera a ningún corte. Si se igualan, ninguno se puede mejorar.'],
-['Una red solo admite límites en aristas y un servidor soporta 100 peticiones. ¿Cómo lo modelas?',['Lo partes en dos vértices unidos por una arista de capacidad 100','Pones 100 a todas las aristas','No se puede'],0,'Lo que entra llega al primero y lo que sale parte del segundo. Todo pasa por esa arista.'],
+['Una red solo admite límites en aristas y un servidor soporta 100 peticiones. ¿Cómo lo modelas?',['Lo partes en dos vértices unidos por una arista de capacidad 100','Limitas a 100 cada una de las aristas que llegan a él','Quitas aristas hasta que las entradas sumen 100'],0,'Lo que entra llega al primero y lo que sale parte del segundo. Todo pasa por esa arista.'],
 ['¿Qué elige Edmonds-Karp en cada vuelta?',['El camino con menos aristas','El camino con más capacidad','Un camino al azar'],0,'Lo encuentra con BFS sobre el grafo residual.']],
 fuentes:[['CP-Algorithms · Maximum flow, Ford-Fulkerson and Edmonds-Karp (inglés)','https://cp-algorithms.com/graph/edmonds_karp.html'],['Jeff Erickson · Algorithms, libro gratuito con capítulos sobre flujos (inglés)','https://jeffe.cs.illinois.edu/teaching/algorithms/']]
 })
@@ -632,9 +632,9 @@ errores:[
 test:[
 ['¿Dónde termina un camino aumentante que empieza en una persona libre?',['En una tarea libre','En otra persona libre','En la persona inicial'],0,'Así tiene una arista más fuera del emparejamiento que dentro.'],
 ['¿Cuándo es máximo un emparejamiento?',['Cuando todas las personas tienen tarea','Cuando no hay ningún camino aumentante','Cuando se han mirado todas las aristas'],1,'Es el teorema de Berge. Puede ser máximo aunque quede gente libre.'],
-['Tres personas conocen en total dos tareas. ¿Qué asegura Hall?',['Que al menos una quedará sin tarea','Que hay que cambiar el algoritmo','Que dos quedarán sin tarea'],0,'En ese grupo caben como mucho dos asignaciones.'],
-['¿Cómo se convierte en un problema de flujo?',['Con capacidad 1 desde la fuente a cada persona y de cada tarea al sumidero','Sumando los pesos de las aristas','Uniendo todas las personas entre sí'],0,'La capacidad 1 impide usar dos veces a la misma persona o tarea.'],
-['¿Qué busca un emparejamiento estable?',['El mayor número de parejas','Que ninguna pareja prefiera romper lo asignado para juntarse','El menor coste'],1,'Se basa en listas de preferencias, no en cantidades ni precios.']],
+['Tres personas conocen en total dos tareas. ¿Qué asegura Hall?',['Que al menos una quedará sin tarea','Que el emparejamiento máximo es de dos','Que las dos tareas quedarán libres'],0,'En ese grupo caben como mucho dos asignaciones.'],
+['¿Cómo se convierte en un problema de flujo?',['Con capacidad 1 desde la fuente a cada persona y de cada tarea al sumidero','Con capacidad infinita entre la fuente, las personas y las tareas','Con una arista de capacidad 1 entre cada dos personas'],0,'La capacidad 1 impide usar dos veces a la misma persona o tarea.'],
+['¿Qué busca un emparejamiento estable?',['Que haya el mayor número posible de parejas','Que ninguna pareja prefiera romper lo asignado para juntarse','Que todos reciban su primera preferencia'],1,'Se basa en listas de preferencias, no en cantidades ni precios.']],
 fuentes:[['CP-Algorithms · Kuhn’s Algorithm, Maximum Bipartite Matching (inglés)','https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html'],['Google OR-Tools · Solving an Assignment Problem (inglés)','https://developers.google.com/optimization/assignment/assignment_example']]
 })
 
@@ -734,8 +734,8 @@ errores:[
 ['Decir que un número pasa el test y por tanto es primo','Es muy probable que lo sea. La afirmación segura es la contraria: si hay un testigo, es compuesto.']],
 test:[
 ['¿Qué caracteriza a un algoritmo de Las Vegas?',['Siempre acierta y su tiempo varía','Su tiempo es fijo y puede fallar','Solo funciona con datos aleatorios'],0,'El azar afecta a lo que tarda y no al resultado.'],
-['¿Por qué elegir el pivote al azar?',['Para que no exista una entrada mala fija','Para usar menos memoria','Para no comparar elementos'],0,'Una lista ordenada deja de ser un caso especialmente malo.'],
-['Un test de error 1/2 en un solo sentido se repite 10 veces. ¿Cuál es el error?',['Menos de 0,001','0,05','5'],0,'1/2 elevado a 10 es 1/1024.'],
+['¿Por qué elegir el pivote al azar?',['Para que no exista una entrada mala fija','Para que las dos partes sean iguales','Para que el peor caso sea n log n'],0,'Una lista ordenada deja de ser un caso especialmente malo.'],
+['Un test de error 1/2 en un solo sentido se repite 10 veces. ¿Cuál es el error?',['Menos de 0,001','Cerca de 0,05','Sigue siendo 1/2'],0,'1/2 elevado a 10 es 1/1024.'],
 ['Miller-Rabin encuentra un testigo para n. ¿Qué sabes?',['Que n es compuesto con seguridad','Que n es primo con mucha probabilidad','Que conviene repetir'],0,'El testigo es una prueba. El error solo puede darse al declarar primo un compuesto.'],
 ['En el muestreo de reserva, ¿con qué probabilidad se guarda la línea 20 al llegar?',['1/20','1/2','19/20'],0,'La línea i sustituye a la guardada con probabilidad 1/i.']],
 fuentes:[['CP-Algorithms · Primality tests (inglés)','https://cp-algorithms.com/algebra/primality_tests.html'],['MIT 6.046J · Apuntes de Design and Analysis of Algorithms (inglés)','https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/']]
@@ -829,9 +829,9 @@ errores:[
 ['Llamar óptimo a un óptimo local','Que ningún cambio pequeño mejore no dice nada de soluciones lejanas.'],
 ['Enfriar demasiado deprisa','El recocido se queda atrapado como una búsqueda local corriente. Hay que darle tiempo a temperaturas intermedias.']],
 test:[
-['Un algoritmo de minimización tiene razón 2. ¿Qué significa?',['Que su coste nunca supera el doble del óptimo','Que acierta la mitad de las veces','Que tarda el doble'],0,'Es una garantía sobre el resultado en todas las entradas.'],
-['¿Cómo se demuestra una razón sin conocer el óptimo?',['Con una cota que el óptimo no puede mejorar','Probando muchos ejemplos','Preguntando a otro algoritmo'],0,'En las cámaras, la cota es el número de tramos elegidos que no comparten cruces.'],
-['¿Qué es un óptimo local?',['Una solución que ningún cambio pequeño mejora','La mejor solución posible','La solución inicial'],0,'Puede haber soluciones mejores fuera de su vecindad.'],
+['Un algoritmo de minimización tiene razón 2. ¿Qué significa?',['Que su coste nunca supera el doble del óptimo','Que su coste es siempre el doble del óptimo','Que encuentra el óptimo la mitad de las veces'],0,'Es una garantía sobre el resultado en todas las entradas.'],
+['¿Cómo se demuestra una razón sin conocer el óptimo?',['Con una cota que el óptimo no puede mejorar','Con el peor resultado de muchos ejemplos','Con la media de varias ejecuciones'],0,'En las cámaras, la cota es el número de tramos elegidos que no comparten cruces.'],
+['¿Qué es un óptimo local?',['Una solución que ningún cambio pequeño mejora','La mejor de todas las soluciones posibles','La primera solución que es válida'],0,'Puede haber soluciones mejores fuera de su vecindad.'],
 ['¿Qué ocurre en el recocido simulado cuando la temperatura es casi cero?',['Se aceptan casi todos los cambios','Casi solo se aceptan mejoras','Se reinicia la búsqueda'],1,'El exponente se vuelve muy negativo y la probabilidad de aceptar un empeoramiento casi desaparece.'],
 ['LPT termina en 20 horas y la cota inferior es 20. ¿Qué sabes?',['Que el reparto es óptimo','Que falta por repartir una tarea','Nada, porque LPT es aproximado'],0,'Ningún reparto baja de la cota y este la alcanza.']],
 fuentes:[['CP-Algorithms · Simulated Annealing (inglés)','https://cp-algorithms.com/num_methods/simulated_annealing.html'],['MIT 6.046J · Apuntes, con una lección de algoritmos de aproximación (inglés)','https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/lecture-notes/']]
@@ -927,7 +927,7 @@ test:[
 ['Un recurso sobra en el plan óptimo. ¿Cuál es su precio sombra?',['Cero','El que cueste en el mercado','Negativo'],0,'Tener una unidad más no cambiaría el resultado.'],
 ['El programa responde que el problema no está acotado. ¿Qué revisas primero?',['Si falta una restricción','Si hay demasiadas variables','Si los números son enteros'],0,'En un problema real las ganancias no son infinitas. Casi siempre falta un límite en el modelo.'],
 ['¿Cuál de estas expresiones no es lineal en x e y?',['3x + 2y','x · y','x − 5y'],1,'Multiplica dos variables entre sí.'],
-['El plan gana 1.400 y los recursos, a los precios del dual, también valen 1.400. ¿Qué indica?',['Que el plan es óptimo','Que sobra dinero','Que hay un error'],0,'El dual es una cota superior de la ganancia. Si se igualan, los dos son óptimos.']],
+['El plan gana 1.400 y los recursos, a los precios del dual, también valen 1.400. ¿Qué indica?',['Que el plan es óptimo','Que conviene comprar más','Que no sobra nada'],0,'El dual es una cota superior de la ganancia. Si se igualan, los dos son óptimos.']],
 fuentes:[['Google OR-Tools · Solving an LP Problem (inglés)','https://developers.google.com/optimization/lp/lp_example'],['MIT 15.053 · Apuntes de Optimization Methods in Management Science (inglés)','https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/']]
 })
 
@@ -1037,6 +1037,6 @@ test:[
 ['Tienes una solución de 50 y una rama con cota 48, maximizando. ¿Qué haces?',['La podas','La ramificas','Cambias la solución por 48'],0,'Nada de esa rama supera los 48.'],
 ['¿Cómo escribes que el proyecto B exige hacer A, con variables 0 y 1?',['b ≤ a','a ≤ b','a + b = 1'],0,'Si b vale 1, a tiene que valer 1. Si b vale 0, a queda libre.'],
 ['La relajación da x = 2,7. ¿Qué dos ramas creas?',['x ≤ 2 y x ≥ 3','x = 2 y x = 3','x ≤ 3 y x ≥ 3'],0,'Fijar solo 2 y 3 descartaría sin motivo otros enteros.'],
-['El programa se detiene con una diferencia del 2 %. ¿Qué garantiza?',['Que el óptimo supera a tu solución en un 2 % como mucho','Que el resultado es incorrecto','Que faltan un 2 % de las restricciones'],0,'La cota limita cuánto se puede mejorar todavía.']],
+['El programa se detiene con una diferencia del 2 %. ¿Qué garantiza?',['Que el óptimo supera a tu solución en un 2 % como mucho','Que tu solución incumple un 2 % de los límites','Que falta por explorar el 2 % de las ramas'],0,'La cota limita cuánto se puede mejorar todavía.']],
 fuentes:[['MIT 15.053 · Integer programming techniques, branch and bound (inglés)','https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec12/'],['Google OR-Tools · Solving a MIP Problem (inglés)','https://developers.google.com/optimization/mip/mip_example']]
 })

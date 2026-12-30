@@ -103,11 +103,11 @@ errores:[
 ['Describir la imagen con «imagen de»','El lector ya anuncia que es una imagen. Escribe lo que comunica.'],
 ['Usar section para todo','Sin un título propio no aporta estructura. Para agrupar con fines de estilo está `<div>`.']],
 test:[
-['¿Qué ventaja tiene `<button>` frente a un `<div>` con clic?',['Se dibuja más rápido','Funciona con teclado y se anuncia como botón','Admite más colores'],1,'El comportamiento viene incluido en el elemento.'],
+['¿Qué ventaja tiene `<button>` frente a un `<div>` con clic?',['Se dibuja más rápido en la página','Funciona con teclado y se anuncia como botón','Envía datos sin necesitar formulario'],1,'El comportamiento viene incluido en el elemento.'],
 ['Una imagen es un adorno sin información. ¿Qué pones?',['`alt="adorno"`','`alt=""`','Nada, sin atributo'],1,'El texto vacío indica que se puede ignorar. Sin el atributo, el lector puede leer el nombre del archivo.'],
-['¿Para qué sirve `for` en una etiqueta?',['Para unirla al campo con ese `id`','Para repetirla','Para darle estilo'],0,'Al pulsar la etiqueta se activa el campo y queda nombrado.'],
-['¿Qué elemento encaja con una noticia dentro de un listado?',['`<article>`','`<aside>`','`<span>`'],0,'Es una pieza que tiene sentido por sí sola.'],
-['La comprobación de `type="email"` en el navegador…',['hace innecesaria la del servidor','ayuda al usuario, pero el servidor debe validar igualmente','cifra el correo'],1,'Una petición se puede enviar sin pasar por el formulario.']],
+['¿Para qué sirve `for` en una etiqueta?',['Para unirla al campo con ese `id`','Para darle el nombre con el que se envía el dato','Para aplicarle el estilo del campo'],0,'Al pulsar la etiqueta se activa el campo y queda nombrado.'],
+['¿Qué elemento encaja con una noticia dentro de un listado?',['`<article>`','`<aside>`','`<section>` sin título'],0,'Es una pieza que tiene sentido por sí sola.'],
+['La comprobación de `type="email"` en el navegador…',['basta si el campo lleva `required`','ayuda al usuario, pero no sustituye a la del servidor','confirma que la dirección existe'],1,'Una petición se puede enviar sin pasar por el formulario.']],
 fuentes:[['MDN · Estructura web y documentación','https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure'],['MDN · Referencia de elementos HTML (inglés)','https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements'],['WHATWG · HTML Standard, secciones (inglés)','https://html.spec.whatwg.org/multipage/sections.html']]
 })
 ampliar('16.02',{
@@ -135,7 +135,8 @@ desarrollo:[
   grid-template-columns:
     repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }`},
-'Mete todas las columnas de al menos 240 píxeles que quepan y reparte el sobrante. El `min(240px, 100%)` evita que desborde en un hueco más estrecho.']},
+'Mete todas las columnas de al menos 240 píxeles que quepan y reparte el sobrante. El `min(240px, 100%)` evita que desborde en un hueco más estrecho.',
+{figura:'<svg viewBox="0 0 560 204" role="img" aria-label="Dos cajas con ancho 200, relleno 20 y borde 5: con content-box ocupa 250 píxeles y con border-box, 200"><text x="150" y="24" text-anchor="middle" fill="#10312b">content-box</text><rect x="25" y="38" width="250" height="110" fill="#aa491d"/><rect x="30" y="43" width="240" height="100" fill="#f6ddcf"/><rect x="50" y="63" width="200" height="60" fill="#b4edcf"/><text x="150" y="98" text-anchor="middle" fill="#10312b">contenido 200</text><path d="M150 168L34 168" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M25 168L36 163L36 173Z" fill="#0e6e62"/><path d="M150 168L266 168" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M275 168L264 173L264 163Z" fill="#0e6e62"/><text x="150" y="190" text-anchor="middle" fill="#0e6e62">ocupa 250 px</text><text x="425" y="24" text-anchor="middle" fill="#10312b">border-box</text><rect x="325" y="38" width="200" height="110" fill="#aa491d"/><rect x="330" y="43" width="190" height="100" fill="#f6ddcf"/><rect x="350" y="63" width="150" height="60" fill="#b4edcf"/><text x="425" y="98" text-anchor="middle" fill="#10312b">contenido 150</text><path d="M425 168L334 168" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M325 168L336 163L336 173Z" fill="#0e6e62"/><path d="M425 168L516 168" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M525 168L514 173L514 163Z" fill="#0e6e62"/><text x="425" y="190" text-anchor="middle" fill="#0e6e62">ocupa 200 px</text></svg>',pie:'Las dos cajas declaran `width: 200px`, relleno de 20 y borde de 5. Solo cambia `box-sizing`.'}]},
 {t:'Unidades que se adaptan',p:[
 '`rem` es el tamaño de letra de la raíz, 16 píxeles si nadie lo cambia. Si alguien elige letra grande en su navegador, todo lo medido en `rem` crece con ella. En píxeles no.',
 '`clamp(mínimo, preferido, máximo)` hace que un valor crezca con la pantalla sin pasarse: `font-size: clamp(1.75rem, 1rem + 3vw, 3rem)`. Conserva una parte en `rem`, porque un tamaño definido solo con `vw` no responde al zoom.',
@@ -200,11 +201,11 @@ errores:[
 ['Impedir el zoom','`user-scalable=no` deja sin leer a quien necesita ampliar.'],
 ['Cambiar el orden visual con order','El tabulador y los lectores siguen el orden del HTML. Si no coinciden, la navegación confunde.']],
 test:[
-['¿Qué regla gana, `.a.b.c.d` o `#x`?',['`.a.b.c.d`, porque suma más','`#x`','La última escrita'],1,'Un identificador se compara antes que cualquier número de clases.'],
-['¿Por qué medir la letra en `rem`?',['Porque respeta el tamaño elegido por el usuario','Porque es más precisa','Porque los píxeles ya no funcionan'],0,'Depende del tamaño de letra de la raíz.'],
-['Un componente debe cambiar según el hueco que ocupa. ¿Qué usas?',['Una consulta de medios','Una consulta de contenedor','JavaScript obligatoriamente'],1,'La de medios mira la pantalla, no el hueco.'],
-['¿Dónde conviene poner un punto de corte?',['En la medida de cada modelo de móvil','Donde el contenido empieza a verse mal','Siempre en 1.000 píxeles'],1,'Los tamaños de pantalla cambian cada año. El contenido es lo que manda.'],
-['¿Qué hace `box-sizing: border-box`?',['Incluye relleno y borde en el ancho','Elimina el borde','Suma el margen al ancho'],0,'El ancho declarado es el que ocupa la caja, sin contar el margen.']],
+['¿Qué regla gana, `.a.b.c.d` o `#x`?',['`.a.b.c.d`, porque suma más','`#x`, por ser un identificador','La última escrita en el archivo'],1,'Un identificador se compara antes que cualquier número de clases.'],
+['¿Por qué medir la letra en `rem`?',['Porque respeta el tamaño elegido por el usuario','Porque se adapta al ancho de la pantalla','Porque los píxeles cambian en cada navegador'],0,'Depende del tamaño de letra de la raíz.'],
+['Un componente debe cambiar según el hueco que ocupa. ¿Qué usas?',['Una consulta de medios','Una consulta de contenedor','Un ancho en porcentaje'],1,'La de medios mira la pantalla, no el hueco.'],
+['¿Dónde conviene poner un punto de corte?',['En el ancho de cada modelo de móvil','Donde el contenido empieza a verse mal','En 1.000 píxeles para todas las webs'],1,'Los tamaños de pantalla cambian cada año. El contenido es lo que manda.'],
+['¿Qué hace `box-sizing: border-box`?',['Incluye relleno y borde en el ancho','Quita el borde al calcular el ancho','Suma el relleno y el borde al ancho declarado'],0,'El ancho declarado es el que ocupa la caja, sin contar el margen.']],
 fuentes:[['MDN · Responsive web design (inglés)','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design'],['MDN · CSS container queries (inglés)','https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries'],['web.dev · Responsive web design basics (inglés)','https://web.dev/articles/responsive-web-design-basics']]
 })
 ampliar('16.03',{
@@ -296,10 +297,10 @@ errores:[
 ['Quitar el contorno del foco','Quien usa teclado pierde la referencia de dónde está. Rediseña el contorno en vez de eliminarlo.'],
 ['Informar solo con color','Añade texto, un icono con nombre o una forma distinta.']],
 test:[
-['¿Qué contraste mínimo pide AA para texto normal?',['3','4,5','7'],1,'El 3 es para texto grande y el 7 corresponde al nivel AAA.'],
-['¿Qué hace `role="button"` en un `<div>`?',['Lo anuncia como botón, sin añadir teclado','Lo convierte en un botón completo','Le da estilo'],0,'El comportamiento tendrías que programarlo.'],
-['Se cierra un diálogo. ¿Dónde debe ir el foco?',['Al principio de la página','Al botón que lo abrió','A ningún sitio'],1,'Así la persona continúa donde estaba.'],
-['El número de resultados cambia mientras escribes. ¿Cómo lo anuncias?',['Con una región `aria-live="polite"`','Moviendo el foco al número','Con un color distinto'],0,'Se lee cuando hay una pausa y no interrumpe la escritura.'],
+['¿Qué contraste mínimo pide AA para texto normal?',['3 a 1','4,5 a 1','7 a 1'],1,'El 3 es para texto grande y el 7 corresponde al nivel AAA.'],
+['¿Qué hace `role="button"` en un `<div>`?',['Lo anuncia como botón, sin añadir teclado','Lo anuncia y añade el teclado','Le da el aspecto de un botón del sistema'],0,'El comportamiento tendrías que programarlo.'],
+['Se cierra un diálogo. ¿Dónde debe ir el foco?',['Al principio de la página','Al botón que abrió el diálogo','Al siguiente campo del formulario'],1,'Así la persona continúa donde estaba.'],
+['El número de resultados cambia mientras escribes. ¿Cómo lo anuncias?',['Con una región `aria-live="polite"`','Llevando el foco al número','Con un `alert()` en cada cambio'],0,'Se lee cuando hay una pausa y no interrumpe la escritura.'],
 ['¿Cuál es un criterio de «operable»?',['Todo se maneja con teclado','El idioma está declarado','Las imágenes tienen texto alternativo'],0,'El idioma corresponde a comprensible y el texto alternativo, a perceptible.']],
 fuentes:[['W3C · WCAG 2.2 (inglés)','https://www.w3.org/TR/WCAG22/'],['W3C · Contrast (Minimum), explicación (inglés)','https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html'],['W3C · How to Meet WCAG, guía rápida (inglés)','https://www.w3.org/WAI/WCAG22/quickref/']]
 })
@@ -320,7 +321,8 @@ lista.append(li)`},
 {t:'Eventos que suben',p:[
 'Con `addEventListener` registras una función que se ejecutará cuando ocurra algo: un clic, una tecla, un envío. El evento no se queda en el elemento pulsado. Baja desde la raíz hasta él, la fase de captura, y vuelve a **subir** por todos sus antepasados.',
 'Eso permite la **delegación**. En lugar de registrar 500 funciones en 500 botones, registras una en la lista y miras de dónde viene el evento con `e.target.closest(\'button\')`. Funciona también con los botones que añadas después.',
-'`preventDefault()` anula la acción del navegador, como enviar un formulario. `stopPropagation()` detiene la subida. Son cosas distintas y rara vez necesitas la segunda.']},
+'`preventDefault()` anula la acción del navegador, como enviar un formulario. `stopPropagation()` detiene la subida. Son cosas distintas y rara vez necesitas la segunda.',
+{figura:'<svg viewBox="0 0 560 226" role="img" aria-label="El evento baja desde body hasta el botón pulsado y vuelve a subir por li y ul"><rect x="220" y="16" width="120" height="32" rx="7" fill="#b4edcf"/><text x="280" y="37" text-anchor="middle" fill="#10312b">&lt;body&gt;</text><rect x="220" y="71" width="120" height="32" rx="7" fill="#b4edcf"/><text x="280" y="92" text-anchor="middle" fill="#10312b">&lt;ul&gt;</text><rect x="220" y="126" width="120" height="32" rx="7" fill="#b4edcf"/><text x="280" y="147" text-anchor="middle" fill="#10312b">&lt;li&gt;</text><rect x="220" y="181" width="120" height="32" rx="7" fill="#103b34"/><text x="280" y="202" text-anchor="middle" fill="#ffffff">&lt;button&gt;</text><path d="M190 32L190 188" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M190 197L185 186L195 186Z" fill="#0e6e62"/><path d="M370 197L370 41" stroke="#aa491d" stroke-width="2.5" fill="none"/><path d="M370 32L375 43L365 43Z" fill="#aa491d"/><text x="176" y="110" text-anchor="end" fill="#0e6e62">1. captura</text><text x="384" y="150" fill="#aa491d">2. burbuja</text><text x="384" y="92" fill="#49645f">aquí escuchas</text></svg>',pie:'Recorrido de un clic en el botón. Con la delegación, la función registrada en `<ul>` lo recibe cuando sube.'}]},
 {t:'Un solo hilo y dos colas',p:[
 'El navegador ejecuta tu código en un hilo y el **bucle de eventos** reparte el trabajo. Coge una tarea, la ejecuta hasta el final, atiende **todas** las microtareas pendientes, pinta si toca y pasa a la siguiente tarea.',
 {lista:['**Tareas:** el código inicial, los eventos, los temporizadores de `setTimeout`.','**Microtareas:** lo que sigue a un `await` y las funciones de `.then()`.']},
@@ -417,10 +419,10 @@ errores:[
 ['Pensar que await detiene la página','Solo pausa esa función. El hilo sigue libre para otras tareas.'],
 ['Registrar la misma función en cada actualización','Cada clic la ejecuta varias veces. Regístrala una vez o usa delegación.']],
 test:[
-['¿Qué se ejecuta antes al terminar el código actual?',['Un `setTimeout` de 0','Una función de `.then()` pendiente','El siguiente clic'],1,'Las microtareas se vacían antes de pasar a otra tarea.'],
-['¿Por qué se prefiere `textContent` para mostrar un nombre?',['Porque no interpreta etiquetas','Porque es más corto','Porque traduce el texto'],0,'Lo que escriba otra persona se muestra tal cual.'],
-['El servidor devuelve 404. ¿Qué hace `fetch`?',['Lanza una excepción','Resuelve la promesa con `ok` a falso','Reintenta'],1,'Solo rechaza la promesa cuando no llega respuesta.'],
-['¿En qué se basa la delegación?',['En que los eventos suben por el árbol','En que hay varios hilos','En `preventDefault()`'],0,'La función del antepasado recibe los eventos de sus descendientes.'],
+['¿Qué se ejecuta antes al terminar el código actual?',['Un `setTimeout` de 0 ya programado','Una función de `.then()` pendiente','El clic que estaba esperando'],1,'Las microtareas se vacían antes de pasar a otra tarea.'],
+['¿Por qué se prefiere `textContent` para mostrar un nombre?',['Porque no interpreta etiquetas','Porque conserva el formato del texto','Porque comprueba que el nombre sea válido'],0,'Lo que escriba otra persona se muestra tal cual.'],
+['El servidor devuelve 404. ¿Qué hace `fetch`?',['Rechaza la promesa y salta al `catch`','Resuelve la promesa con `ok` a falso','Resuelve la promesa con `null`'],1,'Solo rechaza la promesa cuando no llega respuesta.'],
+['¿En qué se basa la delegación?',['En que los eventos suben por el árbol','En que cada elemento copia la función del padre','En que `preventDefault()` reenvía el evento'],0,'La función del antepasado recibe los eventos de sus descendientes.'],
 ['Un cálculo de 3 segundos bloquea la página. ¿Qué ayuda?',['Envolverlo en una función `async`','Llevarlo a un Web Worker','Añadir un `await` al principio'],1,'`async` no crea otro hilo. El cálculo seguiría ocupando el mismo.']],
 fuentes:[['MDN · JavaScript execution model (inglés)','https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model'],['MDN · DOM events (inglés)','https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events'],['javascript.info · Bubbling and capturing (inglés)','https://javascript.info/bubbling-and-capturing']]
 })
@@ -535,11 +537,11 @@ errores:[
 ['Creer que los tipos existen al ejecutar','No puedes escribir `if (x instanceof MiTipo)` con un `type`: ha desaparecido al compilar.'],
 ['Escribir un tipo distinto para cada variante posible con campos opcionales','Diez campos opcionales permiten más de mil combinaciones. Una unión discriminada nombra las que existen.']],
 test:[
-['¿Qué queda de los tipos en el programa que se ejecuta?',['Nada','Una comprobación en cada función','Un archivo aparte que consulta el navegador'],0,'Se eliminan al generar JavaScript.'],
-['¿Qué diferencia hay entre `any` y `unknown`?',['Ninguna','`unknown` obliga a comprobar antes de usar','`any` es más estricto'],1,'Los dos aceptan cualquier valor, pero solo uno te protege después.'],
-['¿Qué es el tipado estructural?',['Dos tipos son compatibles si su forma encaja','Dos tipos son compatibles si se llaman igual','Cada archivo tiene un tipo'],0,'No importa el nombre ni dónde se declaró.'],
-['¿Para qué sirve el campo `tipo` de una unión discriminada?',['Para saber en qué variante estás','Para ordenar los datos','Para acelerar el programa'],0,'Al compararlo, el comprobador conoce qué campos existen.'],
-['La respuesta de una API se declara con `as Usuario`. ¿Qué garantiza?',['Que los datos son correctos','Que se convierten al formato','Nada sobre los datos reales'],2,'Hace falta validarlos en ejecución.']],
+['¿Qué queda de los tipos en el programa que se ejecuta?',['Nada','Una comprobación en cada función','Un archivo aparte con los tipos'],0,'Se eliminan al generar JavaScript.'],
+['¿Qué diferencia hay entre `any` y `unknown`?',['`any` solo acepta objetos','`unknown` obliga a comprobar antes de usar','`any` es el más estricto de los dos'],1,'Los dos aceptan cualquier valor, pero solo uno te protege después.'],
+['¿Qué es el tipado estructural?',['Dos tipos son compatibles si su forma encaja','Dos tipos son compatibles si se llaman igual','Dos tipos son compatibles si uno hereda del otro'],0,'No importa el nombre ni dónde se declaró.'],
+['¿Para qué sirve el campo `tipo` de una unión discriminada?',['Para saber en qué variante estás','Para convertir una variante en otra','Para que el servidor valide los datos'],0,'Al compararlo, el comprobador conoce qué campos existen.'],
+['La respuesta de una API se declara con `as Usuario`. ¿Qué garantiza?',['Que tienen todos los campos','Que se convierten al tipo indicado','Nada sobre los datos reales'],2,'Hace falta validarlos en ejecución.']],
 fuentes:[['TypeScript · Everyday Types (inglés)','https://www.typescriptlang.org/docs/handbook/2/everyday-types.html'],['TypeScript · Narrowing (inglés)','https://www.typescriptlang.org/docs/handbook/2/narrowing.html'],['TypeScript · Para programadores de JavaScript (inglés)','https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html']]
 })
 ampliar('16.06',{
@@ -636,11 +638,11 @@ errores:[
 ['Copiar propiedades al estado','El estado se queda con el valor inicial aunque la propiedad cambie. Úsala directamente.'],
 ['Definir un componente dentro de otro','En cada ejecución es una función nueva, o sea, otro tipo. React destruye y recrea todo, y los campos pierden lo escrito.']],
 test:[
-['¿Qué guarda React entre dos ejecuciones de un componente?',['Sus variables normales','El estado de `useState`','Nada'],1,'Las variables se crean de nuevo cada vez.'],
-['¿Cómo avisa un hijo a su padre?',['Llamando a una función recibida por propiedades','Cambiando la propiedad','Buscando al padre en el DOM'],0,'Las propiedades son de solo lectura.'],
+['¿Qué guarda React entre dos ejecuciones de un componente?',['Las variables declaradas con `let`','El estado de `useState`','Las propiedades modificadas por el hijo'],1,'Las variables se crean de nuevo cada vez.'],
+['¿Cómo avisa un hijo a su padre?',['Llamando a una función recibida por propiedades','Asignando otro valor a la propiedad','Buscando al padre en el DOM'],0,'Las propiedades son de solo lectura.'],
 ['El número de elementos seleccionados se obtiene de la selección. ¿Cómo lo tratas?',['Como otro estado','Calculándolo al dibujar','En un `useEffect` que lo actualice'],1,'Así no puede quedar desincronizado.'],
-['Se inserta una fila al principio y las claves son posiciones. ¿Qué pasa?',['El estado se asocia a filas equivocadas','Nada','React lanza un error'],0,'Cada posición conserva el estado del elemento que la ocupaba antes.'],
-['¿Por qué debe ser pura la función del componente?',['Porque React puede ejecutarla varias veces','Porque JSX no admite variables','Para que ocupe menos'],0,'Si modificara algo de fuera, el efecto se repetiría sin control.']],
+['Se inserta una fila al principio y las claves son posiciones. ¿Qué pasa?',['El estado se asocia a filas equivocadas','React mueve cada estado con su fila','Se pierde el estado de las filas'],0,'Cada posición conserva el estado del elemento que la ocupaba antes.'],
+['¿Por qué debe ser pura la función del componente?',['Porque React puede ejecutarla varias veces','Porque JSX no admite variables externas','Porque así React no tiene que volver a llamarla'],0,'Si modificara algo de fuera, el efecto se repetiría sin control.']],
 fuentes:[['React · Quick Start (inglés)','https://react.dev/learn'],['React · Rendering Lists (inglés)','https://react.dev/learn/rendering-lists'],['React · Preserving and Resetting State (inglés)','https://react.dev/learn/preserving-and-resetting-state']]
 })
 ampliar('16.07',{
@@ -656,7 +658,8 @@ desarrollo:[
 {t:'Escribir las fases',p:[
 {tabla:{cab:['Desde','Ocurre','Pasa a'],filas:[['editando','Enviar con errores','editando, con mensajes'],['editando','Enviar correcto','enviando'],['enviando','El servidor acepta','terminado'],['enviando','El servidor rechaza un campo','editando, con mensajes'],['enviando','Falla la red','fallo'],['fallo','Reintentar','enviando']]}},
 'Lo que no está en la tabla se ignora. Pulsar «Enviar» en la fase `enviando` no hace nada. Es una máquina de estados como las de [[05.10]].',
-'Un solo valor `fase` sustituye a `cargando`, `hayError` y `enviado`. Con tres booleanos podrías tener los tres verdaderos a la vez.']},
+'Un solo valor `fase` sustituye a `cargando`, `hayError` y `enviado`. Con tres booleanos podrías tener los tres verdaderos a la vez.',
+{figura:'<svg viewBox="0 0 560 206" role="img" aria-label="Fases del formulario: de editando a enviando, y de ahí a terminado, a fallo o de vuelta a editando"><rect x="20" y="44" width="110" height="32" rx="7" fill="#b4edcf"/><text x="75" y="65" text-anchor="middle" fill="#10312b">editando</text><rect x="230" y="44" width="110" height="32" rx="7" fill="#b4edcf"/><text x="285" y="65" text-anchor="middle" fill="#10312b">enviando</text><rect x="435" y="44" width="110" height="32" rx="7" fill="#103b34"/><text x="490" y="65" text-anchor="middle" fill="#ffffff">terminado</text><rect x="230" y="159" width="110" height="32" rx="7" fill="#f6ddcf"/><text x="285" y="180" text-anchor="middle" fill="#10312b">fallo</text><path d="M130 52L221 52" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M230 52L219 57L219 47Z" fill="#0e6e62"/><text x="180" y="43" text-anchor="middle" fill="#0e6e62">correcto</text><path d="M230 68L139 68" stroke="#aa491d" stroke-width="2.5" fill="none"/><path d="M130 68L141 63L141 73Z" fill="#aa491d"/><text x="180" y="88" text-anchor="middle" fill="#aa491d">rechazado</text><path d="M340 60L426 60" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M435 60L424 65L424 55Z" fill="#0e6e62"/><text x="387" y="50" text-anchor="middle" fill="#0e6e62">aceptado</text><path d="M275 76L275 150" stroke="#aa491d" stroke-width="2.5" fill="none"/><path d="M275 159L270 148L280 148Z" fill="#aa491d"/><text x="266" y="122" text-anchor="end" fill="#aa491d">falla la red</text><path d="M295 159L295 85" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M295 76L300 87L290 87Z" fill="#0e6e62"/><text x="305" y="122" fill="#0e6e62">reintentar</text></svg>',pie:'Las mismas transiciones, dibujadas. De `terminado` no sale ninguna flecha, así que no se puede enviar otra vez.'}]},
 {t:'El estado es una foto',p:[
 'En React, cada ejecución del componente ve los valores de ese momento. Este código suma uno, no tres:',
 {codigo:String.raw`setCuenta(cuenta + 1)
@@ -746,11 +749,11 @@ errores:[
 ['Usar el estado justo después de cambiarlo','`setNombre("Ana"); console.log(nombre)` muestra el valor anterior. El nuevo existe en la siguiente ejecución.'],
 ['Mostrar «Error» sin más','Di qué campo es, qué ocurre y qué puede hacer. Si es un fallo tuyo, ofrece reintentar.']],
 test:[
-['¿Qué aporta una sola variable `fase` frente a varios booleanos?',['Impide combinaciones contradictorias','Ocupa menos memoria','Evita usar el servidor'],0,'Solo puede tener un valor de una lista cerrada.'],
+['¿Qué aporta una sola variable `fase` frente a varios booleanos?',['Impide combinaciones contradictorias','Evita que el componente se vuelva a dibujar','Guarda el valor al recargar la página'],0,'Solo puede tener un valor de una lista cerrada.'],
 ['`n` vale 0 y se llama dos veces a `setN(n + 1)` en el mismo clic. ¿Cuánto vale después?',['2','1','0'],1,'Las dos leen la misma foto y piden el valor 1.'],
-['Falla la red durante un pago. ¿Qué se sabe?',['Que no se ha cobrado','Que se ha cobrado','Nada seguro sobre el cobro'],2,'La petición pudo llegar y perderse solo la respuesta.'],
-['¿Cuándo conviene mostrar por primera vez el error de un campo?',['Al salir del campo o al enviar','Con la primera tecla','Al cargar la página'],0,'Avisar antes señala como error algo que está a medias.'],
-['¿Quién protege los datos guardados?',['La validación del navegador','La validación del servidor','El atributo `required`'],1,'Una petición puede llegar sin pasar por tu página.']],
+['Falla la red durante un pago. ¿Qué se sabe?',['Que no se ha cobrado','Que se ha cobrado una vez','Nada seguro sobre el cobro'],2,'La petición pudo llegar y perderse solo la respuesta.'],
+['¿Cuándo conviene mostrar por primera vez el error de un campo?',['Al salir del campo o al enviar','Con la primera tecla que se pulsa','Al cargar la página'],0,'Avisar antes señala como error algo que está a medias.'],
+['¿Quién protege los datos guardados?',['La validación del navegador','La validación del servidor','El atributo `required` del campo'],1,'Una petición puede llegar sin pasar por tu página.']],
 fuentes:[['React · State as a Snapshot (inglés)','https://react.dev/learn/state-as-a-snapshot'],['React · Reacting to Input with State (inglés)','https://react.dev/learn/reacting-to-input-with-state'],['React · Choosing the State Structure (inglés)','https://react.dev/learn/choosing-the-state-structure']]
 })
 ampliar('16.08',{
@@ -769,7 +772,8 @@ desarrollo:[
 {t:'Repetir sin miedo',p:[
 'Un método es **seguro** si no pide cambios: `GET`. Es **idempotente** si repetirlo deja el servidor igual que hacerlo una vez: `GET`, `PUT` y `DELETE`. Borrar dos veces la carrera 12 la deja borrada, aunque la segunda respuesta sea un 404.',
 '`POST` no lo es. Dos `POST /inscripciones` crean dos inscripciones. Como la red puede perder la respuesta y el cliente reintentar, hay que protegerlo: el cliente envía una cabecera `Idempotency-Key` con un valor único y el servidor guarda el resultado asociado. Si llega la misma clave, devuelve lo mismo sin repetir la operación.',
-'`PATCH` depende de su contenido. «Pon el precio a 20» se puede repetir. «Suma 5 al precio», no.']},
+'`PATCH` depende de su contenido. «Pon el precio a 20» se puede repetir. «Suma 5 al precio», no.',
+{figura:'<svg viewBox="0 0 560 270" role="img" aria-label="El cliente envía la clave k1, se pierde la respuesta, la repite y el servidor devuelve la misma inscripción"><rect x="60" y="8" width="100" height="32" rx="7" fill="#b4edcf"/><text x="110" y="29" text-anchor="middle" fill="#10312b">Cliente</text><rect x="400" y="8" width="100" height="32" rx="7" fill="#b4edcf"/><text x="450" y="29" text-anchor="middle" fill="#10312b">Servidor</text><path d="M110 42L110 262" stroke="#8fa8a0" stroke-width="2" fill="none"/><path d="M450 42L450 262" stroke="#8fa8a0" stroke-width="2" fill="none"/><path d="M110 72L441 72" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M450 72L439 77L439 67Z" fill="#0e6e62"/><text x="280" y="63" text-anchor="middle" fill="#10312b">POST, clave k1</text><text x="462" y="92" fill="#0e6e62">crea la 8</text><path d="M450 122L290 122" stroke="#aa491d" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/><path d="M272 114L288 130" stroke="#aa491d" stroke-width="3" fill="none"/><path d="M288 114L272 130" stroke="#aa491d" stroke-width="3" fill="none"/><text x="368" y="113" text-anchor="middle" fill="#10312b">201, inscripción 8</text><text x="262" y="127" text-anchor="end" fill="#aa491d">se pierde</text><path d="M110 182L441 182" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M450 182L439 187L439 177Z" fill="#0e6e62"/><text x="280" y="173" text-anchor="middle" fill="#10312b">POST, clave k1 otra vez</text><text x="462" y="202" fill="#0e6e62">ya la tiene</text><path d="M450 237L119 237" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M110 237L121 232L121 242Z" fill="#0e6e62"/><text x="280" y="228" text-anchor="middle" fill="#10312b">201, inscripción 8</text></svg>',pie:'La inscripción se crea una sola vez, aunque la petición llegue dos.'}]},
 {t:'El código de estado informa',p:[
 {lista:['**2xx, bien.** 200 con datos, 201 si se ha creado algo, 204 sin contenido.','**4xx, la petición no vale.** 400 mal escrita, 401 falta identificarse, 403 identificado pero sin permiso, 404 no existe, 409 choca con el estado actual, 422 datos que incumplen una regla, 429 demasiadas peticiones.','**5xx, fallo del servidor.** 500 inesperado, 503 no disponible por ahora.']},
 'La diferencia entre 4xx y 5xx decide si tiene sentido reintentar. Repetir un 422 dará otro 422. Un 503 puede arreglarse solo.',
@@ -839,10 +843,10 @@ errores:[
 ['Copiar las tablas tal cual','Quedas atado a la estructura interna y puedes publicar columnas privadas. Decide campo a campo qué expones.']],
 test:[
 ['¿Qué método es idempotente pero no seguro?',['`GET`','`DELETE`','`POST`'],1,'Cambia el servidor, pero repetirlo no añade más cambios.'],
-['Se ha creado un recurso. ¿Qué respuesta encaja?',['201 con su dirección','204 sin nada más','302'],0,'La cabecera `Location` indica dónde está.'],
+['Se ha creado un recurso. ¿Qué respuesta encaja?',['201 con su dirección','204 sin contenido','302 hacia la lista de recursos'],0,'La cabecera `Location` indica dónde está.'],
 ['El JSON es correcto, pero la fecha de fin es anterior a la de inicio. ¿Qué código usas?',['500','422','401'],1,'El servidor ha entendido la petición y los datos incumplen una regla. Algunas API usan 400 para esto.'],
 ['¿Qué cambio puede romper a los clientes actuales?',['Añadir un campo a la respuesta','Cambiar un campo de número a texto','Añadir un parámetro opcional'],1,'Quien hacía cuentas con él dejará de funcionar.'],
-['¿Qué ventaja tiene el cursor frente al número de página?',['Que no se repiten ni se saltan elementos si entran otros nuevos','Que permite ir directo a la página 37','Que no necesita orden'],0,'Se continúa a partir de un elemento, no de una posición.']],
+['¿Qué ventaja tiene el cursor frente al número de página?',['Que no repite ni salta elementos si entran otros','Que permite ir directo a la página 37','Que funciona sin ordenar los elementos'],0,'Se continúa a partir de un elemento, no de una posición.']],
 fuentes:[['IETF · RFC 9110, HTTP Semantics (inglés)','https://www.rfc-editor.org/rfc/rfc9110.html'],['IETF · RFC 9205, Building Protocols with HTTP (inglés)','https://datatracker.ietf.org/doc/html/rfc9205'],['Transferencia de estado representacional · Wikipedia','https://es.wikipedia.org/wiki/Transferencia_de_Estado_Representacional']]
 })
 ampliar('16.09',{
@@ -944,11 +948,11 @@ errores:[
 ['Editar una migración ya aplicada','Los entornos que la ejecutaron no la repetirán y quedarán distintos. Crea una nueva.'],
 ['Guardar secretos en el repositorio','Permanecen en el historial aunque los borres. Hay que considerarlos filtrados y cambiarlos.']],
 test:[
-['¿Qué impide `HttpOnly` en una cookie?',['Que se envíe por HTTP sin cifrar','Que JavaScript la lea','Que caduque'],1,'Limita el daño de un XSS. Para lo primero está `Secure`.'],
+['¿Qué impide `HttpOnly` en una cookie?',['Que se envíe por HTTP sin cifrar','Que JavaScript la lea','Que se envíe a otros dominios'],1,'Limita el daño de un XSS. Para lo primero está `Secure`.'],
 ['¿Dónde se decide si un usuario puede borrar un recurso?',['En el servidor, en cada petición','En el navegador, ocultando el botón','En el inicio de sesión, una vez'],0,'El permiso depende del usuario, de la acción y del recurso concreto.'],
-['Se listan 20 artículos y se hacen 21 consultas. ¿Cómo se llama?',['Interbloqueo','Problema N + 1','CSRF'],1,'Una consulta para la lista y otra por cada elemento.'],
-['Quieres renombrar una columna sin parar el servicio. ¿Qué haces?',['Un solo `ALTER TABLE` durante el despliegue','Añadir la nueva, escribir en las dos y retirar la antigua después','Renombrarla y avisar'],1,'El código anterior sigue funcionando mientras dura el cambio.'],
-['¿Por qué separar las reglas del transporte?',['Para probarlas y reutilizarlas sin HTTP','Porque HTTP es lento','Porque lo exige el estándar'],0,'La misma función sirve para la web, una tarea programada o una prueba.']],
+['Se listan 20 artículos y se hacen 21 consultas. ¿Cómo se llama?',['Interbloqueo','Problema N + 1','Condición de carrera'],1,'Una consulta para la lista y otra por cada elemento.'],
+['Quieres renombrar una columna sin parar el servicio. ¿Qué haces?',['Renombrarla en un solo paso durante el despliegue','Añadir la nueva, escribir en las dos y retirar la antigua','Desplegar el código nuevo y renombrarla después'],1,'El código anterior sigue funcionando mientras dura el cambio.'],
+['¿Por qué separar las reglas del transporte?',['Para probarlas y reutilizarlas sin HTTP','Para que cada petición tarde menos','Para no tener que validar los datos que llegan'],0,'La misma función sirve para la web, una tarea programada o una prueba.']],
 fuentes:[['OWASP · Session Management (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html'],['OWASP · Cross-Site Request Forgery Prevention (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html'],['The Twelve-Factor App · Config (inglés)','https://12factor.net/config']]
 })
 ampliar('16.10',{
@@ -971,7 +975,8 @@ desarrollo:[
 {t:'Dos personas cambian lo mismo',p:[
 'Marcas un avituallamiento como cerrado en tu teléfono y otra persona cambia su horario en el suyo. Al sincronizar hay un **conflicto**. Las reglas más usadas:',
 {lista:['**Gana el último.** Sencilla. Pierde uno de los dos cambios en silencio, y depende de unos relojes que pueden ir mal.','**Fusionar por campos.** Si uno cambió el estado y otro el horario, se conservan los dos.','**Preguntar.** Se enseñan las dos versiones. Adecuado para textos importantes, molesto para todo lo demás.']},
-'La regla depende del dato. Para la posición de un corredor vale la última. Para el stock de una tienda no: hay que sincronizar operaciones, como «vende 2», y no el resultado, «quedan 8».']},
+'La regla depende del dato. Para la posición de un corredor vale la última. Para el stock de una tienda no: hay que sincronizar operaciones, como «vende 2», y no el resultado, «quedan 8».',
+{figura:'<svg viewBox="0 0 560 250" role="img" aria-label="Fusión de tres versiones: se conserva el cambio de estado de una persona y el cambio de horario de la otra"><rect x="10" y="87" width="170" height="76" rx="7" fill="#ffffff" stroke="#8fa8a0" stroke-width="2"/><text x="95" y="108" text-anchor="middle" fill="#49645f">Partida</text><text x="95" y="130" text-anchor="middle" fill="#10312b">abierto</text><text x="95" y="151" text-anchor="middle" fill="#10312b">de 10 a 14</text><rect x="195" y="12" width="170" height="76" rx="7" fill="#ffffff" stroke="#8fa8a0" stroke-width="2"/><text x="280" y="33" text-anchor="middle" fill="#49645f">Tu teléfono</text><text x="280" y="55" text-anchor="middle" fill="#aa491d">cerrado</text><text x="280" y="76" text-anchor="middle" fill="#10312b">de 10 a 14</text><rect x="195" y="162" width="170" height="76" rx="7" fill="#ffffff" stroke="#8fa8a0" stroke-width="2"/><text x="280" y="183" text-anchor="middle" fill="#49645f">Otra persona</text><text x="280" y="205" text-anchor="middle" fill="#10312b">abierto</text><text x="280" y="226" text-anchor="middle" fill="#aa491d">de 10 a 15</text><rect x="380" y="87" width="170" height="76" rx="7" fill="#b4edcf"/><text x="465" y="108" text-anchor="middle" fill="#49645f">Resultado</text><text x="465" y="130" text-anchor="middle" fill="#aa491d">cerrado</text><text x="465" y="151" text-anchor="middle" fill="#aa491d">de 10 a 15</text><path d="M120 87L184.8 58.6" stroke="#8fa8a0" stroke-width="2.5" fill="none"/><path d="M193 55L184.9 64L180.9 54.8Z" fill="#8fa8a0"/><path d="M120 163L184.8 191.4" stroke="#8fa8a0" stroke-width="2.5" fill="none"/><path d="M193 195L180.9 195.2L184.9 186Z" fill="#8fa8a0"/><path d="M367 55L431.7 81.6" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M440 85L427.9 85.4L431.7 76.2Z" fill="#0e6e62"/><path d="M367 195L431.7 168.4" stroke="#0e6e62" stroke-width="2.5" fill="none"/><path d="M440 165L431.7 173.8L427.9 164.6Z" fill="#0e6e62"/></svg>',pie:'Fusión por campos. En naranja, lo que cambió respecto a la partida.'}]},
 {t:'Permisos, batería y versiones',p:[
 'Pide cada permiso cuando haga falta y explica para qué. Si se deniega, la aplicación debe seguir sirviendo para lo demás. Pide la ubicación aproximada si te basta.',
 'La radio y el GPS consumen mucha batería. Es mejor enviar un grupo de datos cada varios minutos que un dato por segundo.',
@@ -1030,10 +1035,10 @@ errores:[
 ['Fiarse del reloj del teléfono para decidir quién gana','Puede ir mal o cambiarse a mano. Combínalo con versiones asignadas por el servidor.'],
 ['Esconder una clave secreta en la aplicación','Cualquiera puede descargarla y mirar dentro. Las claves se quedan en el servidor.']],
 test:[
-['¿De dónde debe leer la pantalla en un diseño sin conexión primero?',['Del servidor','De la base local','De la cola de envío'],1,'Así responde igual con red y sin ella.'],
-['¿Cuándo sale una operación de la cola?',['Al enviarla','Cuando el servidor confirma','Al cerrar la aplicación'],1,'Si se pierde la respuesta, hay que poder repetir el envío.'],
-['¿Qué problema tiene «gana el último» con un stock?',['Descarta ventas de otro dispositivo','Es demasiado lento','No admite números'],0,'Se debe sincronizar la operación y no el resultado.'],
-['Una fusión de tres versiones necesita conocer…',['la versión de partida','la marca del teléfono','la contraseña del usuario'],0,'Sin ella no se sabe quién cambió cada campo.'],
-['¿Por qué el servidor debe aceptar versiones antiguas de la aplicación?',['Porque mucha gente tarda en actualizar','Porque las tiendas prohíben actualizar','Porque ocupan menos'],0,'A diferencia de una web, cada instalación puede tener una versión distinta.']],
+['¿De dónde debe leer la pantalla en un diseño sin conexión primero?',['Del servidor, si hay red','De la base local','De la cola de envío'],1,'Así responde igual con red y sin ella.'],
+['¿Cuándo sale una operación de la cola?',['En cuanto se envía por la red','Cuando el servidor la confirma','Cuando se muestra en la pantalla'],1,'Si se pierde la respuesta, hay que poder repetir el envío.'],
+['¿Qué problema tiene «gana el último» con un stock?',['Descarta ventas de otro dispositivo','Suma dos veces la misma venta','Bloquea el stock hasta que haya red'],0,'Se debe sincronizar la operación y no el resultado.'],
+['Una fusión de tres versiones necesita conocer…',['la versión de partida','la hora de cada teléfono','el número de cambios de cada una'],0,'Sin ella no se sabe quién cambió cada campo.'],
+['¿Por qué el servidor debe aceptar versiones antiguas de la aplicación?',['Porque mucha gente tarda en actualizar','Porque las tiendas no dejan retirar versiones','Porque la base local impide actualizar'],0,'A diferencia de una web, cada instalación puede tener una versión distinta.']],
 fuentes:[['Android · Build an offline-first app (inglés)','https://developer.android.com/topic/architecture/data-layer/offline-first'],['Android · Guide to app architecture (inglés)','https://developer.android.com/topic/architecture'],['Android · Save UI states (inglés)','https://developer.android.com/topic/libraries/architecture/saving-states']]
 })

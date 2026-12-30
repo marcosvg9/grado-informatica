@@ -76,11 +76,11 @@ errores:[
 ['Separar por igual todos los elementos','El espacio también informa. Usa menos dentro del grupo y más entre grupos.'],
 ['Esconder opciones para que haya menos','Si la persona las necesita, ahora además tiene que encontrarlas.']],
 test:[
-['¿Qué une una etiqueta con su campo de la forma más simple?',['Acercarlos más que al resto','Ponerles un icono','Escribirlos en mayúsculas'],0,'La proximidad crea el grupo sin añadir nada.'],
-['Según Fitts, ¿qué reduce el tiempo de llegar a un botón?',['Hacerlo más ancho o acercarlo','Cambiarlo de color','Añadir una sombra'],0,'Solo cuentan la distancia y el tamaño.'],
-['¿Cuándo se aplica bien la ley de Hick?',['Con opciones conocidas e igual de probables','Al leer una lista desordenada','Al escribir texto libre'],0,'Si hay que leer una a una, el tiempo crece de forma lineal.'],
-['¿Por qué no se ve un aviso grande en una esquina?',['La atención está en otra tarea y no se espera','El ojo no ve las esquinas','Los avisos se ven solo en rojo'],0,'Es la ceguera por falta de atención.'],
-['¿Qué exige más memoria?',['Copiar a mano un código de la pantalla anterior','Elegir en un menú visible','Leer un título'],0,'Obliga a retener el dato mientras cambia la pantalla.']],
+['¿Qué une una etiqueta con su campo de la forma más simple?',['Acercarlos más que al resto','Ponerles el mismo color','Separarlos con una línea'],0,'La proximidad crea el grupo sin añadir nada.'],
+['Según Fitts, ¿qué reduce el tiempo de llegar a un botón?',['Hacerlo más ancho o acercarlo','Darle más contraste','Quitar los botones vecinos'],0,'Solo cuentan la distancia y el tamaño.'],
+['¿Cuándo se aplica bien la ley de Hick?',['Con opciones conocidas e igual de probables','Al buscar en una lista desordenada','Al escribir texto libre'],0,'Si hay que leer una a una, el tiempo crece de forma lineal.'],
+['¿Por qué no se ve un aviso grande en una esquina?',['La atención está en otra tarea y no se espera','El ojo no percibe nada que quede lejos del centro','Los avisos solo se ven si son rojos'],0,'Es la ceguera por falta de atención.'],
+['¿Qué exige más memoria?',['Copiar a mano un código de la pantalla anterior','Reconocer una opción en un menú visible','Elegir entre dos botones con nombre'],0,'Obliga a retener el dato mientras cambia la pantalla.']],
 fuentes:[['Laws of UX · Catálogo de principios con sus referencias (inglés)','https://lawsofux.com/'],['Nielsen Norman Group · 10 Usability Heuristics for User Interface Design (inglés)','https://www.nngroup.com/articles/ten-usability-heuristics/']]
 })
 
@@ -152,11 +152,11 @@ errores:[
 ['Entrevistar solo a clientes contentos','Los problemas graves están en quienes se fueron.'],
 ['Defender el diseño durante la sesión','Si explicas cómo se usa, dejas de ver que no se entiende.']],
 test:[
-['Quieres saber por qué se abandona un formulario. ¿Qué método va primero?',['Observar y entrevistar a unas pocas personas','Una encuesta a miles','Un experimento A/B'],0,'Todavía no conoces las causas posibles.'],
-['¿Cuál de estas preguntas es mejor?',['Cuéntame la última vez que reservaste','¿Verdad que es fácil reservar?','¿Pagarías por reservar más rápido?'],0,'Pide un hecho reciente y no sugiere nada.'],
-['De 5 personas, ninguna tuvo un problema. ¿Qué concluyes?',['Que probablemente no es muy frecuente','Que no existe','Que afecta al 0 % de clientes'],0,'Un problema raro pasa inadvertido en muestras pequeñas.'],
-['¿Qué contiene un buen hallazgo?',['Conducta, evidencia y consecuencia','Una cita bonita','Una lista de funciones pedidas'],0,'Así se puede comprobar y priorizar.'],
-['¿Qué haces con las grabaciones?',['Pedir permiso antes y borrarlas cuando no hagan falta','Publicarlas en el chat de la empresa','Guardarlas siempre por si acaso'],0,'Son datos personales.']],
+['Quieres saber por qué se abandona un formulario. ¿Qué método va primero?',['Observar y entrevistar a unas pocas personas','Enviar una encuesta cerrada a miles','Hacer un experimento A/B'],0,'Todavía no conoces las causas posibles.'],
+['¿Cuál de estas preguntas es mejor?',['Cuéntame la última vez que reservaste','¿Verdad que reservar te resulta fácil?','¿Pagarías por reservar antes?'],0,'Pide un hecho reciente y no sugiere nada.'],
+['De 5 personas, ninguna tuvo un problema. ¿Qué concluyes?',['Que probablemente no es muy frecuente','Que el problema no existe en el producto','Que afecta a menos del 1 % de los clientes'],0,'Un problema raro pasa inadvertido en muestras pequeñas.'],
+['¿Qué contiene un buen hallazgo?',['Conducta, evidencia y consecuencia','Opinión, nota y propuesta de diseño','Las funciones más pedidas'],0,'Así se puede comprobar y priorizar.'],
+['¿Qué haces con las grabaciones?',['Pedir permiso antes y borrarlas cuando no hagan falta','Guardarlas por si sirven en otro estudio','Compartirlas con toda la empresa'],0,'Son datos personales.']],
 fuentes:[['GOV.UK Service Manual · Using in-depth interviews (inglés)','https://www.gov.uk/service-manual/user-research/using-in-depth-interviews'],['Nielsen Norman Group · When to Use Which User-Experience Research Methods (inglés)','https://www.nngroup.com/articles/which-ux-research-methods/']]
 })
 
@@ -241,11 +241,11 @@ errores:[
 ['Escribir la solución en el escenario','«Pulsa el botón azul» cierra las opciones antes de pensar.'],
 ['Mezclar dos personas en un mapa','La línea de emoción pierde sentido. Haz dos mapas.']],
 test:[
-['¿Por qué se agrupa a los usuarios en personas?',['Por objetivos y conductas parecidos','Por edad y ciudad','Por el dispositivo que venden más'],0,'Lo que hacen es lo que afecta al diseño.'],
-['¿Cuál es un buen escenario?',['Carmen tiene diez minutos y quiere saber si hay un ejemplar','Carmen pulsa el menú y elige Catálogo','El sistema muestra una tabla'],0,'Cuenta la situación sin fijar la interfaz.'],
-['¿Dónde suelen aparecer los problemas en un mapa?',['En el paso de un canal a otro','Siempre en la portada','Solo en el pago'],0,'Nadie se siente responsable de esos huecos.'],
-['No tienes datos y haces una persona. ¿Qué es?',['Una hipótesis que hay que comprobar','Un hallazgo','Una muestra representativa'],0,'Puede orientar, pero dilo con claridad.'],
-['¿Qué parte es el resultado en «Cuando salgo de clase, quiero ver si está el libro, para no hacer el viaje en balde»?',['No hacer el viaje en balde','Salir de clase','Ver si está el libro'],0,'Es el beneficio que busca.']],
+['¿Por qué se agrupa a los usuarios en personas?',['Por objetivos y conductas parecidos','Por edad, ciudad y nivel de estudios','Por el dispositivo que usan'],0,'Lo que hacen es lo que afecta al diseño.'],
+['¿Cuál es un buen escenario?',['Carmen tiene diez minutos y quiere saber si hay un ejemplar','Carmen pulsa el menú, elige Catálogo y escribe el título','Carmen ve una tabla con todos los ejemplares'],0,'Cuenta la situación sin fijar la interfaz.'],
+['¿Dónde suelen aparecer los problemas en un mapa?',['En el paso de un canal a otro','En la primera pantalla que se ve','En el paso que dura más'],0,'Nadie se siente responsable de esos huecos.'],
+['No tienes datos y haces una persona. ¿Qué es?',['Una hipótesis que hay que comprobar','Un hallazgo, si el equipo la acepta','Un perfil representativo'],0,'Puede orientar, pero dilo con claridad.'],
+['¿Qué parte es el resultado en «Cuando salgo de clase, quiero ver si está el libro, para no hacer el viaje en balde»?',['No hacer el viaje en balde','Salir de clase a tiempo','Ver si está el libro'],0,'Es el beneficio que busca.']],
 fuentes:[['Nielsen Norman Group · Journey Mapping 101 (inglés)','https://www.nngroup.com/articles/journey-mapping-101/'],['Nielsen Norman Group · Personas 101 (vídeo, inglés)','https://www.nngroup.com/videos/personas-101/']]
 })
 
@@ -328,11 +328,11 @@ errores:[
 ['Fiarlo todo al buscador','Mucha gente no sabe qué palabra poner hasta que ve las opciones.'],
 ['Aplicar una regla fija de tres clics','Importa que cada paso sea claro, no el número exacto.']],
 test:[
-['¿Qué método sirve para descubrir agrupaciones?',['La ordenación de tarjetas','La prueba de árbol','El experimento A/B'],0,'Genera propuestas a partir de cómo piensa la gente.'],
+['¿Qué método sirve para descubrir agrupaciones?',['La ordenación de tarjetas','La prueba de árbol','El análisis de los clics'],0,'Genera propuestas a partir de cómo piensa la gente.'],
 ['¿Y para comprobar un menú ya decidido?',['La prueba de árbol','La entrevista abierta','El mapa de recorrido'],0,'Mide si encuentran cosas usando solo los nombres.'],
-['Un contenido se reparte a medias entre dos grupos. ¿Qué haces?',['Elegir uno y enlazarlo desde el otro','Quitarlo','Crear un grupo llamado Varios'],0,'Así lo encuentra quien piense de cualquiera de las dos formas.'],
-['¿Qué problema tiene un menú muy profundo?',['Los errores de cada nivel se acumulan','Ocupa mucho disco','No se puede enlazar'],0,'Las probabilidades de acierto se multiplican.'],
-['¿De dónde sacas buenas etiquetas?',['De las palabras que usa la gente al buscar','Del nombre de cada departamento','De la competencia, tal cual'],0,'Deben ser predecibles para quien llega de fuera.']],
+['Un contenido se reparte a medias entre dos grupos. ¿Qué haces?',['Elegir uno y enlazarlo desde el otro','Crear un grupo llamado Varios','Dejarlo en el que tenga más votos'],0,'Así lo encuentra quien piense de cualquiera de las dos formas.'],
+['¿Qué problema tiene un menú muy profundo?',['Los errores de cada nivel se acumulan','Cada nivel muestra demasiadas opciones','No se puede volver atrás'],0,'Las probabilidades de acierto se multiplican.'],
+['¿De dónde sacas buenas etiquetas?',['De las palabras que usa la gente al buscar','De los nombres de cada departamento','De los menús de la competencia'],0,'Deben ser predecibles para quien llega de fuera.']],
 fuentes:[['Nielsen Norman Group · Tree Testing (inglés)','https://www.nngroup.com/articles/tree-testing/'],['Nielsen Norman Group · Card Sorting: How Many Users to Test (inglés)','https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/'],['Nielsen Norman Group · Information Architecture: Study Guide (inglés)','https://www.nngroup.com/articles/ia-study-guide/']]
 })
 
@@ -424,11 +424,11 @@ errores:[
 ['Subir el prototipo a producción','Aprender rápido y aguantar usuarios reales son objetivos distintos.'],
 ['Dibujar solo el camino feliz','Los errores y los estados vacíos son donde más ayuda necesita la persona.']],
 test:[
-['¿Qué decides primero al hacer un prototipo?',['Qué quieres aprender','Qué programa usar','Qué colores lleva'],0,'La pregunta fija el nivel de detalle.'],
-['¿Qué ventaja tiene un boceto feo en una prueba?',['La gente critica la idea y no el acabado','Carga más rápido','Es más accesible'],0,'Se percibe como algo que aún puede cambiar.'],
-['¿Qué es un callejón en un flujo?',['Una pantalla no final de la que no se puede seguir','Una pantalla con muchas opciones','Un botón desactivado'],0,'Es un vértice sin salida.'],
-['¿Cuándo aporta menos un prototipo?',['Cuando el patrón ya es conocido y funciona','Cuando hay muchas dudas','Cuando construir es caro'],0,'Hay poco que aprender.'],
-['¿Por qué usar textos reales en un wireframe?',['Muestran si el contenido cabe y se entiende','Son más bonitos','Mejoran el buscador'],0,'El texto es una parte del diseño.']],
+['¿Qué decides primero al hacer un prototipo?',['Qué quieres aprender','Qué programa usar','Qué pantallas dibujar'],0,'La pregunta fija el nivel de detalle.'],
+['¿Qué ventaja tiene un boceto feo en una prueba?',['La gente critica la idea y no el acabado','La gente termina las tareas en menos tiempo','Se mide mejor el tiempo de cada tarea'],0,'Se percibe como algo que aún puede cambiar.'],
+['¿Qué es un callejón en un flujo?',['Una pantalla no final de la que no se puede seguir','Una pantalla a la que no llega ningún camino','Una pantalla final que confirma la operación'],0,'Es un vértice sin salida.'],
+['¿Cuándo aporta menos un prototipo?',['Cuando el patrón ya es conocido y funciona','Cuando construir el producto es muy caro','Cuando hay varias ideas en duda'],0,'Hay poco que aprender.'],
+['¿Por qué usar textos reales en un wireframe?',['Muestran si el contenido cabe y se entiende','Hacen que el boceto parezca ya un producto real','Evitan tener que escribirlos después'],0,'El texto es una parte del diseño.']],
 fuentes:[['GOV.UK Service Manual · Making prototypes (inglés)','https://www.gov.uk/service-manual/design/making-prototypes'],['GOV.UK · Using prototypes in user research (inglés)','https://userresearch.blog.gov.uk/2014/08/27/using-prototypes-in-user-research/']]
 })
 
@@ -506,11 +506,11 @@ errores:[
 ['Centrar párrafos largos','El ojo no encuentra el inicio de cada línea. Alinea a la izquierda.'],
 ['Usar un tamaño distinto en cada pantalla','Sin escala, las diferencias parecen descuidos y no jerarquía.']],
 test:[
-['¿Qué contraste mínimo pide WCAG AA al texto normal?',['4,5:1','3:1','2:1'],0,'El 3:1 es para texto grande.'],
-['Tu texto da 4,48:1. ¿Cumple?',['No, el valor no se redondea','Sí, se redondea a 4,5','Depende del idioma'],0,'El umbral es estricto.'],
-['¿Qué ayuda más a ver dos grupos separados?',['Más espacio entre ellos que dentro','Cursiva en uno','Un título en mayúsculas'],0,'La proximidad actúa antes de leer.'],
+['¿Qué contraste mínimo pide WCAG AA al texto normal?',['4,5:1','3:1','7:1'],0,'El 3:1 es para texto grande.'],
+['Tu texto da 4,48:1. ¿Cumple?',['No, el valor no se redondea','Sí, porque se redondea a 4,5','Sí, si la letra es negra'],0,'El umbral es estricto.'],
+['¿Qué ayuda más a ver dos grupos separados?',['Más espacio entre ellos que dentro','El mismo espacio en toda la página','Una letra distinta en cada uno'],0,'La proximidad actúa antes de leer.'],
 ['¿Por qué pesa tanto el verde en la luminancia?',['El ojo es más sensible a él','Las pantallas tienen solo verde','Es el color de los enlaces'],0,'Aporta más del 70 % del valor.'],
-['¿Cómo marcas un campo erróneo?',['Con texto, icono y color','Solo con borde rojo','Con parpadeo'],0,'Dos señales que no dependan del color lo hacen accesible.']],
+['¿Cómo marcas un campo erróneo?',['Con texto, icono y color','Con borde rojo y fondo rosa','Con un aviso al enviar'],0,'Dos señales que no dependan del color lo hacen accesible.']],
 fuentes:[['W3C · Understanding SC 1.4.3: Contrast (Minimum) (inglés)','https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html'],['W3C · Web Content Accessibility Guidelines 2.2 (inglés)','https://www.w3.org/TR/WCAG22/']]
 })
 
@@ -602,10 +602,10 @@ errores:[
 ['Tratarlo como un proyecto con final','Sin mantenimiento, en un año cada equipo tendrá su copia y volverás a los 37 azules.']],
 test:[
 ['¿Qué debe usar el código de un botón?',['Tokens de función','Colores escritos a mano','Tokens básicos'],0,'Así cambia de tema sin tocar el componente.'],
-['¿Cuál es un patrón?',['Cómo pedir una dirección paso a paso','Un botón','El color de acción'],0,'Resuelve una tarea combinando componentes.'],
-['¿Cuándo conviene añadir un componente?',['Cuando ya se repite en varios sitios','En cuanto alguien lo imagina','Solo al rediseñar la marca'],0,'Al repetirse se ve qué es común.'],
-['El token A apunta a B y B a A. ¿Qué ocurre?',['Hay un ciclo y no se obtiene un valor','Se usa el más corto','Gana A'],0,'La herramienta debe detenerse y avisar.'],
-['Renombras una propiedad que usan otros equipos. ¿Qué versión subes?',['La mayor','La menor','El parche'],0,'Rompe el código que ya la usaba.']],
+['¿Cuál es un patrón?',['Cómo pedir una dirección paso a paso','Un botón con sus tamaños y estados','El color de la acción principal'],0,'Resuelve una tarea combinando componentes.'],
+['¿Cuándo conviene añadir un componente?',['Cuando ya se repite en varios sitios','En cuanto lo necesita una sola pantalla','Al empezar el sistema'],0,'Al repetirse se ve qué es común.'],
+['El token A apunta a B y B a A. ¿Qué ocurre?',['Hay un ciclo y no se obtiene un valor','Los dos toman el valor por defecto','Gana el que se definió primero'],0,'La herramienta debe detenerse y avisar.'],
+['Renombras una propiedad que usan otros equipos. ¿Qué versión subes?',['La mayor','La menor','La de parche'],0,'Rompe el código que ya la usaba.']],
 fuentes:[['Design Tokens Community Group · Format Module 2025.10 (inglés)','https://www.designtokens.org/tr/2025.10/format/'],['GOV.UK Design System · Ejemplo público de componentes y patrones (inglés)','https://design-system.service.gov.uk/patterns/validation/']]
 })
 
@@ -695,9 +695,9 @@ errores:[
 ['Desactivar el botón sin decir por qué','La persona ve algo gris y no sabe qué falta. Deja pulsar y explica.'],
 ['Culpar a la persona','«Has olvidado» o «prohibido» no arreglan nada. Di qué hacer y usa un tono neutro, sin bromas en mitad de un problema.']],
 test:[
-['¿Qué debe explicar una pantalla vacía?',['Qué habrá aquí y cómo empezar','Que no hay datos y ya está','El código del error'],0,'Es la primera impresión de quien llega.'],
-['¿Dónde se valida siempre?',['En el servidor','Solo en el navegador','En la base de datos de otro'],0,'El navegador ayuda, pero cualquiera puede saltárselo.'],
-['¿Qué mensaje es mejor?',['Escribe un correo con @, por ejemplo ana@correo.es','Correo inválido','Error en el formulario'],0,'Dice qué hacer.'],
+['¿Qué debe explicar una pantalla vacía?',['Qué habrá aquí y cómo empezar','Solo que no hay datos','Que ha habido un error al cargar'],0,'Es la primera impresión de quien llega.'],
+['¿Dónde se valida siempre?',['En el servidor','En el navegador','En la aplicación móvil'],0,'El navegador ayuda, pero cualquiera puede saltárselo.'],
+['¿Qué mensaje es mejor?',['Escribe un correo con @, por ejemplo ana@correo.es','El formato del campo correo no es válido','Se ha producido un error en el formulario'],0,'Dice qué hacer.'],
 ['¿Qué es preferible para archivar un mensaje?',['Hacerlo y ofrecer deshacer','Preguntar siempre si la persona está segura','Pedir la contraseña'],0,'Es reversible, así que no conviene interrumpir.'],
 ['Tras un error de envío, ¿qué haces con lo escrito?',['Conservarlo todo','Borrar los campos erróneos','Borrar el formulario por seguridad'],0,'Corregir es más fácil que repetir.']],
 fuentes:[['GOV.UK Design System · Recover from validation errors (inglés)','https://design-system.service.gov.uk/patterns/validation/'],['GOV.UK Design System · Error message (inglés)','https://design-system.service.gov.uk/components/error-message/'],['W3C · Understanding SC 2.5.8: Target Size (Minimum) (inglés)','https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html']]
@@ -778,11 +778,11 @@ errores:[
 ['Leer un SUS de 70 como un 70 % de satisfechos','Es una nota en su propia escala. Compárala con otras notas SUS.'],
 ['Ayudar demasiado pronto','El silencio incómodo es donde aparece el problema. Fuera de la sesión no estarás ahí para echar una mano.']],
 test:[
-['¿Cuál es una buena tarea?',['Consigue esta novela para el fin de semana','Pulsa el botón Reservar','Dime si te gusta la portada'],0,'Da un objetivo y no el camino.'],
-['¿Por qué evalúan por separado los expertos?',['Para no influirse y ver más problemas','Para acabar antes','Porque lo exige la ley'],0,'Luego se juntan las listas.'],
-['Una persona pregunta «¿tengo que pulsar aquí?». ¿Qué dices?',['¿Qué esperas que pase si lo haces?','Sí, ahí','No, más abajo'],0,'Devuelves la pregunta sin dar la respuesta.'],
-['Un SUS de 68 significa que el producto',['Está más o menos en la media','Suspende','Falla en el 32 % de las tareas'],0,'Es la media de cientos de estudios.'],
-['¿Qué es mejor con 15 participantes?',['Tres rondas de 5 con arreglos entre medias','Una ronda de 15','Quince encuestas'],0,'Cada ronda comprueba los arreglos y descubre lo que tapaban.']],
+['¿Cuál es una buena tarea?',['Consigue esta novela para el fin de semana','Pulsa Reservar y elige la novela para el viernes','Dime si te gusta la portada'],0,'Da un objetivo y no el camino.'],
+['¿Por qué evalúan por separado los expertos?',['Para no influirse y ver más problemas','Para repartirse las pantallas entre todos','Para tardar menos en la evaluación'],0,'Luego se juntan las listas.'],
+['Una persona pregunta «¿tengo que pulsar aquí?». ¿Qué dices?',['¿Qué esperas que pase si lo haces?','Sí, y después pulsa en Continuar','No, busca un poco más abajo'],0,'Devuelves la pregunta sin dar la respuesta.'],
+['Un SUS de 68 significa que el producto',['Está más o menos en la media','Suspende por poco','Gusta al 68 % de las personas'],0,'Es la media de cientos de estudios.'],
+['¿Qué es mejor con 15 participantes?',['Tres rondas de 5 con arreglos entre medias','Una ronda de 15 para tener más datos','Quince encuestas al terminar'],0,'Cada ronda comprueba los arreglos y descubre lo que tapaban.']],
 fuentes:[['Nielsen Norman Group · 10 Usability Heuristics (inglés)','https://www.nngroup.com/articles/ten-usability-heuristics/'],['Nielsen Norman Group · Why You Only Need to Test with 5 Users (inglés)','https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/'],['Nielsen Norman Group · Severity Ratings for Usability Problems (inglés)','https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/'],['MeasuringU · Measuring Usability with the SUS (inglés)','https://measuringu.com/sus/']]
 })
 
@@ -878,9 +878,9 @@ errores:[
 ['Optimizar clics engañando','Un diseño que confunde sube la métrica hoy y las bajas mañana. Para eso están las vigilantes.']],
 test:[
 ['¿Qué permite hablar de causa en un A/B?',['El reparto al azar','El número de visitas','Que dure un mes'],0,'Reparte por igual todo lo demás.'],
-['Quieres detectar un efecto tres veces menor. ¿Cuánta gente más?',['Nueve veces más','Tres veces más','La misma'],0,'El tamaño depende de 1/δ al cuadrado.'],
-['¿Qué se asigna a una versión?',['La persona','Cada visita','Cada clic'],0,'Así su experiencia es constante.'],
-['Pediste 50/50 y sale 52/48 con 10.000 personas. ¿Qué haces?',['Investigar el fallo antes de leer resultados','Seguir, es normal','Dar por ganadora a la mayor'],0,'El azar solo explicaría algo así muy rara vez.'],
+['Quieres detectar un efecto tres veces menor. ¿Cuánta gente más?',['Nueve veces más','Tres veces más','Seis veces más'],0,'El tamaño depende de 1/δ al cuadrado.'],
+['¿Qué se asigna a una versión?',['La persona','Cada visita','Cada página'],0,'Así su experiencia es constante.'],
+['Pediste 50/50 y sale 52/48 con 10.000 personas. ¿Qué haces?',['Investigar el fallo antes de leer resultados','Leer los resultados, porque el desvío es pequeño','Quitar gente al azar hasta igualar'],0,'El azar solo explicaría algo así muy rara vez.'],
 ['Tienes 200 visitas al mes. ¿Qué conviene?',['Pruebas de usabilidad','Un A/B del color de un botón','Diez A/B a la vez'],0,'No hay muestra para detectar cambios pequeños.']],
 fuentes:[['Evan Miller · How Not To Run an A/B Test (inglés)','https://www.evanmiller.org/how-not-to-run-an-ab-test.html'],['Rodden, Hutchinson y Fu · Measuring the User Experience on a Large Scale, Google Research (inglés)','https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/']]
 })

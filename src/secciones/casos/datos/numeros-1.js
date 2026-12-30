@@ -161,7 +161,7 @@ test:[
 ['¿Qué falló en la comunicación?',['Las dudas no entraron en el sistema formal de incidencias','Los equipos no tenían correo electrónico','Nadie notó ninguna diferencia'],0,'Había personas que veían la discrepancia. Faltó un cauce que obligara a resolverla.'],
 ['¿Cuál de estas medidas impide que el error se repita en el código?',['Un tipo de dato que exige y convierte la unidad','Guardar más decimales','Ejecutar el programa dos veces'],0,'La precisión no arregla un significado equivocado.']],
 fichas:['14.06','17.08','30.01','23.09'],
-fuentes:[['Informe de la junta de investigación, fase I (NASA, en inglés)','https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf'],['Resumen de seguridad de la NASA sobre el accidente','https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf']]
+fuentes:[['Informe de la junta de investigación, fase I (NASA, en inglés)','https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf'],['Resumen de seguridad de la NASA sobre el accidente','https://sma.nasa.gov/news/safety-messages/safety-message-item/lost-in-translation']]
 })
 
 dato('efecto-2000',{

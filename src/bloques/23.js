@@ -699,7 +699,7 @@ test:[
 ['La utilización sale 1,1. ¿Qué concluyes?',['No caben en ese procesador','Hay que subir una prioridad','Funcionará si hay suerte'],0,'Se pide más tiempo del que existe.'],
 ['¿Qué corrige la herencia de prioridad?',['Que una tarea alta espere a una media ajena','Que una tarea baja no llegue a ejecutarse','Que dos tareas se bloqueen entre sí'],0,'La tarea que tiene el cerrojo corre con prioridad alta hasta soltarlo.'],
 ['Una tarea tarda de media 1 ms y a veces 200. ¿Sirve para un plazo estricto de 10?',['Sí, la media cabe de sobra','No, el peor caso incumple','Sí, si tiene prioridad alta'],1,'El peor caso incumple.']],
-fuentes:[['FreeRTOS · Mastering the FreeRTOS Real Time Kernel (inglés, PDF)','https://en.freertos.org/Documentation/Mastering-the-FreeRTOS-Real-Time-Kernel.v1.0.pdf'],['AWS · Conceptos del núcleo de FreeRTOS (inglés)','https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html'],['Wikipedia · Rate-monotonic scheduling (inglés)','https://en.wikipedia.org/wiki/Rate-monotonic_scheduling']]
+fuentes:[['FreeRTOS · Libro del núcleo, por capítulos (inglés)','https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/toc.md'],['AWS · Conceptos del núcleo de FreeRTOS (inglés)','https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html'],['Wikipedia · Rate-monotonic scheduling (inglés)','https://en.wikipedia.org/wiki/Rate-monotonic_scheduling']]
 })
 
 ampliar('23.07',{

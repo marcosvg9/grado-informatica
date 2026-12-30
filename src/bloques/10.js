@@ -752,7 +752,7 @@ test:[
 ['¿Cómo se hace pura una función que consulta la hora?',['Usando una variable global','Consultándola dos veces','Recibiendo la hora como argumento'],2,'La dependencia oculta se convierte en un dato visible.'],
 ['¿Por qué se puede guardar en caché una función pura?',['Porque no recibe ningún dato que pueda cambiar','Porque con los mismos argumentos siempre da lo mismo','Porque siempre tarda menos que leer la caché'],1,'El valor guardado no puede quedar anticuado.'],
 ['¿Dónde conviene dejar los efectos de un programa?',['En el borde, separados del cálculo','Repartidos por todas las funciones','En ningún sitio'],0,'Así la parte compleja se prueba sin preparar el exterior.']],
-fuentes:[['Programación funcional · Guía de Python','https://docs.python.org/es/3/howto/functional.html'],['Función pura · Wikipedia','https://es.wikipedia.org/wiki/Funci%C3%B3n_pura']]
+fuentes:[['Programación funcional · Guía de Python','https://docs.python.org/es/3/howto/functional.html'],['Función pura · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Pure_function']]
 })
 
 ampliar('10.07',{

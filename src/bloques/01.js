@@ -412,7 +412,7 @@ test:[
 ['Ves «aÃ±o» en pantalla. ¿Qué ha pasado con más probabilidad?',['La fuente no tiene la ñ','Se han leído bytes UTF-8 como Latin-1','Se han leído bytes Latin-1 como UTF-8'],1,'Los dos bytes de la ñ se muestran como dos caracteres sueltos.'],
 ['Un byte empieza por 10. ¿Qué es en UTF-8?',['Una letra ASCII','El comienzo de un carácter de dos bytes','La continuación de un carácter'],2,'Los comienzos empiezan por 0, 110, 1110 o 11110.'],
 ['Dos textos muestran «é» y al compararlos dan distinto. ¿Qué harías?',['Normalizar los dos a la misma forma','Cambiar a una fuente que tenga la tilde','Quitar todas las tildes de los dos'],0,'Uno puede usar un punto de código y el otro dos. La normalización los iguala sin perder información.']],
-fuentes:[['Unicode · Preguntas sobre UTF-8 y otras formas (inglés)','https://www.unicode.org/faq/utf_bom.html'],['Unicode · Preguntas sobre normalización (inglés)','https://www.unicode.org/faq/normalization'],['Wikipedia · UTF-8','https://es.wikipedia.org/wiki/UTF-8'],['Python · Módulo unicodedata (inglés)','https://docs.python.org/3/library/unicodedata.html']]
+fuentes:[['Unicode · Preguntas sobre UTF-8 y otras formas (inglés)','https://www.unicode.org/faq/utf_bom.html'],['Unicode · Preguntas sobre normalización (inglés)','https://www.unicode.org/faq/normalization.html'],['Wikipedia · UTF-8','https://es.wikipedia.org/wiki/UTF-8'],['Python · Módulo unicodedata (inglés)','https://docs.python.org/3/library/unicodedata.html']]
 })
 
 ampliar('01.05',{

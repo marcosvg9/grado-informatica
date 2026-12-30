@@ -113,7 +113,7 @@ errores:[
 ['Olvidar el signo porque no afecta a la medida','Afecta a lo que ocurra después.'],
 ['Pensar que el ordenador cuántico sustituirá al tuyo','Es útil para tareas concretas y necesita un ordenador clásico al lado.']],
 test:[
-['¿Qué da la probabilidad de medir 1?',['La amplitud del 1','El cuadrado del tamaño de la amplitud del 1','La suma de amplitudes'],1,'Y los dos cuadrados suman 1.'],
+['¿Qué da la probabilidad de medir 1?',['La amplitud del 1, sin elevar','El cuadrado del tamaño de la amplitud del 1','La amplitud del 1 entre la suma de las dos'],1,'Y los dos cuadrados suman 1.'],
 ['Aplicas H dos veces a |0⟩ sin medir en medio. ¿Qué sale?',['0 siempre','Mitad y mitad','1 siempre'],0,'Los caminos hacia el 1 se cancelan.'],
 ['Mides y sale 1. ¿Qué da otra medida inmediata?',['1','Mitad y mitad','0'],0,'El estado ha quedado en |1⟩.'],
 ['¿Qué puede ocurrir con amplitudes y no con probabilidades?',['Que se cancelen','Que sumen 1','Que sean menores que 1'],0,'Pueden tener signos opuestos.'],
@@ -241,10 +241,10 @@ errores:[
 ['Creer que el entrelazamiento transmite información','Cada lado ve resultados al azar.']],
 test:[
 ['¿Cuántas amplitudes tiene un estado de 3 qubits?',['3','6','8'],2,'Una por resultado posible.'],
-['CNOT con control 1 y objetivo 0 da…',['El objetivo pasa a 1','No cambia nada','El control pasa a 0'],0,'El control en 1 invierte el objetivo.'],
-['En un estado de Bell, un qubit da 0. ¿Qué dará el otro?',['0','1','No se puede saber'],0,'Solo existen 00 y 11.'],
+['CNOT con control 1 y objetivo 0 da…',['el objetivo pasa a 1','el objetivo sigue en 0','el control pasa a 0'],0,'El control en 1 invierte el objetivo.'],
+['En un estado de Bell, un qubit da 0. ¿Qué dará el otro?',['0','1','0 o 1, al azar'],0,'Solo existen 00 y 11.'],
 ['¿Qué mejora ofrece Grover?',['De N a √N','De N a 1','De N a log N'],0,'Es cuadrática.'],
-['¿Por qué no existe un AND cuántico con una sola salida?',['Perdería información y no sería reversible','Es demasiado lento','Gasta demasiada energía'],0,'Las puertas cuánticas se pueden deshacer.']],
+['¿Por qué no existe un AND cuántico con una sola salida?',['Perdería información y no sería reversible','Necesitaría medir los dos qubits','Daría amplitudes mayores que 1'],0,'Las puertas cuánticas se pueden deshacer.']],
 fuentes:[['IBM Quantum Learning · Bits, puertas y circuitos (inglés)','https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/bits-gates-and-circuits'],['IBM Quantum Learning · Fundamentos de información cuántica (inglés)','https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information'],['Wikipedia · Algoritmo de Grover','https://es.wikipedia.org/wiki/Algoritmo_de_Grover']]
 })
 
@@ -360,11 +360,11 @@ errores:[
 ['Confundir mitigar con corregir','Mitigar limpia promedios a posteriori. Corregir mantiene vivo el qubit durante el cálculo.'],
 ['Tomar una hoja de ruta por un resultado','Es un plan. Mira qué partes se han demostrado.']],
 test:[
-['Añadir un qubit a una simulación exacta…',['Duplica la memoria','Suma 16 bytes','No cambia nada'],0,'Hay el doble de amplitudes.'],
-['Fidelidad 0,999 y 1.000 puertas. ¿Cuántas ejecuciones salen limpias?',['Alrededor del 37 %','El 99,9 %','Ninguna'],0,'0,999^{1.000} ≈ 0,368.'],
-['¿Qué es un qubit lógico?',['Información repartida entre varios físicos para corregir errores','Un qubit simulado','Un bit normal'],0,'Protege el dato aunque alguno falle.'],
-['¿Cuándo ayuda añadir más qubits físicos a un código?',['Cuando su error está por debajo del umbral','Siempre','Nunca'],0,'Por encima, empeora.'],
-['¿Qué uso encaja mejor con un ordenador cuántico?',['Simular moléculas','Editar vídeo','Servir páginas web'],0,'El propio problema es cuántico.']],
+['Añadir un qubit a una simulación exacta…',['duplica la memoria','añade 16 bytes','suma un 10 %'],0,'Hay el doble de amplitudes.'],
+['Fidelidad 0,999 y 1.000 puertas. ¿Cuántas ejecuciones salen limpias?',['El 37 %','El 99,9 %','El 0,1 %'],0,'0,999^{1.000} ≈ 0,368.'],
+['¿Qué es un qubit lógico?',['Información repartida entre varios físicos para corregir errores','Un qubit físico fabricado para que no falle nunca','Un qubit simulado en un ordenador normal'],0,'Protege el dato aunque alguno falle.'],
+['¿Cuándo ayuda añadir más qubits físicos a un código?',['Cuando su error está bajo el umbral','Siempre, porque corrigen más','Cuando el código es muy pequeño'],0,'Por encima, empeora.'],
+['¿Qué uso encaja mejor con un ordenador cuántico?',['Simular moléculas','Ordenar una lista','Entrenar cualquier red'],0,'El propio problema es cuántico.']],
 fuentes:[['IBM · Novedades de la Quantum Developer Conference 2026 (inglés)','https://www.ibm.com/quantum/blog/qdc-2026'],['IBM · Camino hacia la computación cuántica tolerante a fallos (inglés)','https://www.ibm.com/quantum/blog/large-scale-ftqc'],['Preskill · Quantum Computing in the NISQ era and beyond (inglés)','https://arxiv.org/abs/1801.00862']]
 })
 
@@ -503,11 +503,11 @@ errores:[
 ['Guardar datos personales','No se pueden borrar.'],
 ['Elegir la tecnología antes que el problema','Responde primero a las cuatro preguntas.']],
 test:[
-['¿Qué detecta el enlace entre bloques?',['Cambios en bloques anteriores','Datos falsos desde el origen','Errores de red'],0,'Cambia el resumen y el siguiente no coincide.'],
-['¿Qué resuelve el consenso?',['Qué bloque se añade a continuación','Cómo cifrar los datos','El tamaño del disco'],0,'Acuerda un único orden entre copias.'],
-['Solo escribe tu empresa. ¿Qué usas?',['Una base de datos','Una cadena pública','Prueba de trabajo'],0,'No hay desconfianza entre quienes escriben.'],
-['¿Qué efecto tuvo la prueba de participación en Ethereum?',['Una caída enorme del consumo eléctrico','La desaparición de los validadores','Bloques sin enlace'],0,'Más de un 99,9 %, según la estimación de Cambridge de junio de 2026.'],
-['Un árbol de Merkle permite…',['Probar que un dato está incluido con pocos resúmenes','Descifrar mensajes','Minar más deprisa'],0,'La prueba crece con el logaritmo.']],
+['¿Qué detecta el enlace entre bloques?',['Cambios en bloques anteriores','Datos falsos desde el origen','Bloques que tardan en llegar'],0,'Cambia el resumen y el siguiente no coincide.'],
+['¿Qué resuelve el consenso?',['Qué bloque se añade a continuación','Qué datos de la cadena son verdaderos','Quién puede leer cada bloque'],0,'Acuerda un único orden entre copias.'],
+['Solo escribe tu empresa. ¿Qué usas?',['Una base de datos','Una cadena pública','Una cadena privada'],0,'No hay desconfianza entre quienes escriben.'],
+['¿Qué efecto tuvo la prueba de participación en Ethereum?',['Una caída enorme del consumo eléctrico','Muchas más transacciones por segundo','El fin de las comisiones por operación'],0,'Más de un 99,9 %, según la estimación de Cambridge de junio de 2026.'],
+['Un árbol de Merkle permite…',['probar con pocos resúmenes que un dato está incluido','recuperar los datos a partir de la raíz','añadir datos sin cambiar la raíz'],0,'La prueba crece con el logaritmo.']],
 fuentes:[['NIST · Blockchain Technology Overview, NISTIR 8202 (inglés)','https://csrc.nist.gov/pubs/ir/8202/final'],['Universidad de Cambridge · Ethereum after the Merge, junio de 2026 (inglés, PDF)','https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/ccaf-2026-ethereum-after-the-merge-report.pdf'],['Ethereum · Introducción','https://ethereum.org/es/developers/docs/intro-to-ethereum/']]
 })
 
@@ -629,10 +629,10 @@ errores:[
 ['Fiarse de un único oráculo','Si se equivoca o lo manipulan, el contrato obedece igual.']],
 test:[
 ['¿Qué orden evita la reentrada?',['Comprobar, anotar, interactuar','Interactuar, anotar, comprobar','Anotar solo al final'],0,'Al volver a entrar, el saldo ya está a cero.'],
-['¿Para qué sirve el gas?',['Para pagar y limitar la ejecución','Para cifrar','Para elegir idioma'],0,'Un bucle infinito se queda sin gas y se deshace.'],
-['¿Cómo conoce un contrato el resultado de un partido?',['Lo consulta en la web','Se lo escribe un oráculo','Lo adivina'],1,'No puede acceder al exterior.'],
-['Encuentras un fallo en un contrato publicado. ¿Qué haces?',['Editar el código','Publicar otro y migrar','Reiniciar la cadena'],1,'El código no se puede modificar en su sitio.'],
-['¿Qué es un invariante?',['Una condición que debe cumplirse siempre','Una variable pública','Un tipo de moneda'],0,'Comprobarlo descubre fallos que no habías imaginado.']],
+['¿Para qué sirve el gas?',['Para pagar y limitar la ejecución','Para demostrar que es correcto','Para guardar datos fuera'],0,'Un bucle infinito se queda sin gas y se deshace.'],
+['¿Cómo conoce un contrato el resultado de un partido?',['Lo consulta en una API','Se lo escribe un oráculo','Lo calculan los validadores'],1,'No puede acceder al exterior.'],
+['Encuentras un fallo en un contrato publicado. ¿Qué haces?',['Corregirlo en su dirección','Publicar otro y migrar','Borrar el bloque'],1,'El código no se puede modificar en su sitio.'],
+['¿Qué es un invariante?',['Una condición que debe cumplirse siempre','Una variable que no cambia tras publicar','Una función reservada al dueño'],0,'Comprobarlo descubre fallos que no habías imaginado.']],
 fuentes:[['Solidity · Consideraciones de seguridad (inglés)','https://docs.soliditylang.org/en/latest/security-considerations.html'],['Ethereum · Introducción','https://ethereum.org/es/developers/docs/intro-to-ethereum/'],['NIST · Blockchain Technology Overview, NISTIR 8202 (inglés)','https://csrc.nist.gov/pubs/ir/8202/final']]
 })
 
@@ -748,11 +748,11 @@ errores:[
 ['Suponer que siempre gasta menos','Con mucha actividad desaparece la ventaja.'],
 ['Olvidar el coste de convertir los datos','Si el sensor entrega imágenes completas, hay que gastar energía en calcular los cambios.']],
 test:[
-['¿Cuándo dispara una neurona LIF?',['Cuando su nivel alcanza el umbral','En cada paso','Al azar'],0,'Después descarga y vuelve a acumular.'],
-['¿Qué hace la pérdida β?',['Olvida poco a poco las entradas antiguas','Aumenta el umbral','Cifra los impulsos'],0,'Así importa la cercanía en el tiempo.'],
-['¿Por qué no se entrena directamente con retropropagación?',['El disparo es un escalón y su derivada es casi siempre cero','No tiene pesos','No hay datos'],0,'Se usa una curva suave como sustituta.'],
-['¿Dónde encaja mejor?',['Un sensor siempre encendido con pocos sucesos','Una hoja de cálculo','Un vídeo con cambios en toda la imagen'],0,'El ahorro depende de que casi todo esté quieto.'],
-['¿Qué viaje intenta reducir el hardware neuromórfico?',['El de los datos entre memoria y procesador','El de los usuarios','El de la luz en la fibra'],0,'Ese movimiento gasta mucha energía.']],
+['¿Cuándo dispara una neurona LIF?',['Cuando su nivel alcanza el umbral','En cada paso, con distinta fuerza','Cuando deja de recibir entradas'],0,'Después descarga y vuelve a acumular.'],
+['¿Qué hace la pérdida β?',['Olvida poco a poco las entradas antiguas','Reduce el umbral después de cada disparo','Resta un valor fijo a los pesos'],0,'Así importa la cercanía en el tiempo.'],
+['¿Por qué no se entrena directamente con retropropagación?',['El disparo es un escalón y su derivada es casi siempre cero','Los pesos solo pueden valer 0 o 1 y no admiten cambios','La red no tiene una salida que comparar'],0,'Se usa una curva suave como sustituta.'],
+['¿Dónde encaja mejor?',['Un sensor siempre encendido con pocos sucesos','Un modelo de lenguaje con textos largos','Un vídeo con cambios en toda la imagen'],0,'El ahorro depende de que casi todo esté quieto.'],
+['¿Qué viaje intenta reducir el hardware neuromórfico?',['El de los datos entre memoria y procesador','El de los datos hasta la nube','El de los impulsos entre neuronas vecinas'],0,'Ese movimiento gasta mucha energía.']],
 fuentes:[['snnTorch · La neurona LIF (inglés)','https://snntorch.readthedocs.io/en/latest/tutorials/tutorial_2.html'],['Intel · Hala Point, abril de 2024 (inglés)','https://intel.com/content/www/us/en/newsroom/news/intel-builds-worlds-largest-neuromorphic-system.html'],['Eficiencia en Loihi 2, artículo (inglés)','https://arxiv.org/pdf/2111.03746']]
 })
 
@@ -855,10 +855,10 @@ errores:[
 ['Dejar los equipos sin actualizar','Son ordenadores conectados y accesibles físicamente.']],
 test:[
 ['¿Qué parte del retraso no mejora con un servidor más rápido?',['El viaje','El cálculo','La espera en su cola'],0,'La impone la distancia.'],
-['Una función de seguridad debe funcionar sin red. ¿Dónde va?',['En el dispositivo','En la nube','En otro país'],0,'No puede depender de una conexión.'],
+['Una función de seguridad debe funcionar sin red. ¿Dónde va?',['En el dispositivo','En un centro de datos cercano','En la nube, con dos copias'],0,'No puede depender de una conexión.'],
 ['¿Dónde conviene entrenar un modelo con datos de todas las sedes?',['En la nube','En cada cámara','En el router'],0,'No hay prisa y hace falta mucha capacidad.'],
-['¿Qué hace la cuantización?',['Guarda los pesos con menos bits','Añade capas','Cifra el modelo'],0,'Reduce tamaño y acelera, con una posible pérdida de acierto.'],
-['¿Qué ventaja de privacidad tiene analizar en el local?',['Las imágenes no tienen que salir','Nadie necesita permiso','No hay cámaras'],0,'Se envía la conclusión. Siguen haciendo falta base legal e información.']],
+['¿Qué hace la cuantización?',['Guarda los pesos con menos bits','Elimina las capas menos útiles','Entrena un modelo más pequeño'],0,'Reduce tamaño y acelera, con una posible pérdida de acierto.'],
+['¿Qué ventaja de privacidad tiene analizar en el local?',['Las imágenes no tienen que salir','No hace falta informar a las personas','Las imágenes dejan de ser datos'],0,'Se envía la conclusión. Siguen haciendo falta base legal e información.']],
 fuentes:[['NIST · Modelo conceptual de computación en la niebla, SP 500-325 (inglés, PDF)','https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.500-325.pdf'],['NIST · Computación en la niebla para dispositivos conectados (inglés)','https://csrc.nist.gov/news/2018/fog-computing-for-internet-of-things-devices'],['Wikipedia · Edge computing (inglés)','https://en.wikipedia.org/wiki/Edge_computing']]
 })
 
@@ -978,11 +978,11 @@ errores:[
 ['Mirar solo el acierto global','Puede haber una sede con un resultado pésimo.'],
 ['Dar por conectados a todos los participantes','Los móviles se apagan. Cada ronda debe terminar con los que contesten.']],
 test:[
-['¿Qué viaja en el aprendizaje federado?',['Los pesos o sus cambios','Las historias clínicas','Nada'],0,'Los datos se quedan donde están.'],
-['¿Cómo pondera FedAvg?',['Por número de ejemplos','Por orden de llegada','Por antigüedad'],0,'Quien ha visto más datos influye más.'],
-['Una sede tiene datos muy distintos al resto. ¿Qué haces?',['Medir su resultado aparte y valorar personalizar','Ignorarla','Borrar sus datos'],0,'La media puede no servirle.'],
-['¿Qué consigue la agregación segura?',['Que el servidor solo vea la suma','Que el modelo acierte más','Que no haga falta red'],0,'Las máscaras se anulan al sumar.'],
-['¿Cuál suele ser el cuello de botella con móviles?',['La comunicación','El tamaño de la pantalla','El idioma'],0,'Por eso se dan varios pasos locales por ronda.']],
+['¿Qué viaja en el aprendizaje federado?',['Los pesos o sus cambios','Los datos cifrados de cada sede','Una muestra anónima'],0,'Los datos se quedan donde están.'],
+['¿Cómo pondera FedAvg?',['Por número de ejemplos','Por el acierto de cada sede','A todas las sedes por igual'],0,'Quien ha visto más datos influye más.'],
+['Una sede tiene datos muy distintos al resto. ¿Qué haces?',['Medir su resultado aparte y valorar personalizar','Darle más peso en la media de cada ronda','Dejarla fuera de todas las rondas'],0,'La media puede no servirle.'],
+['¿Qué consigue la agregación segura?',['Que el servidor solo vea la suma','Que se detecten los datos falsos','Que cada sede vea lo de las demás'],0,'Las máscaras se anulan al sumar.'],
+['¿Cuál suele ser el cuello de botella con móviles?',['La comunicación','La memoria del servidor','El cálculo de la media'],0,'Por eso se dan varios pasos locales por ronda.']],
 fuentes:[['McMahan y otros · Artículo original de FedAvg (inglés)','https://arxiv.org/pdf/1602.05629'],['Flower · ¿Qué es el aprendizaje federado? (inglés)','https://flower.ai/docs/tutorial/Flower-0-What-is-FL.html'],['Bonawitz y otros · Agregación segura para aprendizaje federado (inglés)','https://arxiv.org/abs/1611.04482']]
 })
 
@@ -1083,10 +1083,10 @@ errores:[
 ['Optimizar una función que se ejecuta una vez al día','Mira primero dónde se va el consumo.']],
 test:[
 ['¿Qué mide un kWh?',['Potencia','Energía','Emisiones'],1,'Un kilovatio mantenido durante una hora.'],
-['Diez servidores al 10 % frente a uno al 100 %. ¿Qué gasta más?',['Los diez','El uno','Igual'],0,'El gasto en reposo se multiplica por diez.'],
+['Diez servidores al 10 % frente a uno al 100 %. ¿Qué gasta más?',['Los diez','El que está al 100 %','Lo mismo'],0,'El gasto en reposo se multiplica por diez.'],
 ['Mueves una tarea a la hora con más sol. ¿Qué baja?',['Las emisiones','La energía de la tarea','La fabricación'],0,'Gasta lo mismo con electricidad más limpia.'],
-['¿Qué indica un PUE de 1,5?',['Medio kWh extra por cada kWh de los equipos','Un 15 % de ahorro','Que hay 1,5 servidores'],0,'Se va sobre todo en refrigeración.'],
-['La huella por petición baja un 20 % y las peticiones se duplican. ¿Y el total?',['Sube','Baja','No cambia'],0,'0,8 × 2 = 1,6.']],
+['¿Qué indica un PUE de 1,5?',['Medio kWh extra por cada kWh de los equipos','Que los equipos reciben el 50 % de la energía','Que los equipos están al 50 %'],0,'Se va sobre todo en refrigeración.'],
+['La huella por petición baja un 20 % y las peticiones se duplican. ¿Y el total?',['Sube','Baja','Baja un 10 %'],0,'0,8 × 2 = 1,6.']],
 fuentes:[['Agencia Internacional de la Energía · Key Questions on Energy and AI, 2026 (inglés)','https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary'],['Oficina de Estadística de Irlanda · Consumo de los centros de datos en 2025 (inglés)','https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/'],['Our World in Data · Consumo de los centros de datos, julio de 2026 (inglés)','https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use'],['Green Software Foundation · Especificación SCI (inglés)','https://sci.greensoftware.foundation/']]
 })
 
@@ -1190,10 +1190,10 @@ errores:[
 ['Contar solo los casos de éxito','Los fracasos no se anuncian. Es un sesgo de supervivencia.'],
 ['Seguir porque ya se ha gastado mucho','Lo gastado no vuelve. Decide por lo que falta.']],
 test:[
-['Una herramienta acelera 10 veces una tarea que ocupa el 20 % del proceso. El proceso mejora…',['10 veces','Alrededor de 1,2 veces','2 veces'],1,'1 / (0,8 + 0,02) = 1,22.'],
-['¿Con qué se debe comparar?',['Con la mejor alternativa sencilla','Con no hacer nada','Con el peor sistema conocido'],0,'Es la opción que perderías.'],
-['¿Cuándo se fija el criterio de abandono?',['Antes de empezar','Al final','Si va mal'],0,'Después cuesta ser imparcial.'],
-['Una tecnología tiene TRL 4. ¿Qué indica?',['Funciona en laboratorio','Está lista para vender','Es solo una idea'],0,'Le falta demostrarse en un entorno real.'],
-['La media sale positiva. ¿Qué más miras?',['El peor caso y si lo puedes soportar','El color del logotipo','Nada más'],0,'Una media esconde resultados muy distintos.']],
+['Una herramienta acelera 10 veces una tarea que ocupa el 20 % del proceso. El proceso mejora…',['unas 10 veces','unas 1,2 veces','unas 2 veces'],1,'1 / (0,8 + 0,02) = 1,22.'],
+['¿Con qué se debe comparar?',['Con la mejor alternativa sencilla','Con seguir sin ninguna solución','Con la tecnología más avanzada'],0,'Es la opción que perderías.'],
+['¿Cuándo se fija el criterio de abandono?',['Antes de empezar','Al ver los primeros datos','Cuando se acaba el dinero'],0,'Después cuesta ser imparcial.'],
+['Una tecnología tiene TRL 4. ¿Qué indica?',['Funciona en laboratorio','Funciona ya con clientes reales','Es una idea sin probar'],0,'Le falta demostrarse en un entorno real.'],
+['La media sale positiva. ¿Qué más miras?',['El peor caso y si lo puedes soportar','El mejor caso, para saber hasta dónde llega','Cuánto tardó la simulación'],0,'Una media esconde resultados muy distintos.']],
 fuentes:[['NASA · Niveles de madurez tecnológica (inglés, PDF)','https://www.nasa.gov/wp-content/uploads/2017/12/458490main_trl_definitions.pdf'],['Wikipedia · Ciclo de sobreexpectación y sus críticas (inglés)','https://en.wikipedia.org/wiki/Gartner_hype_cycle'],['NIST · Blockchain Technology Overview, con preguntas para decidir (inglés)','https://csrc.nist.gov/pubs/ir/8202/final']]
 })

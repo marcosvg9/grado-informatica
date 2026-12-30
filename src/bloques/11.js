@@ -90,7 +90,7 @@ test:[
 ['¿Por qué v[1000000] cuesta lo mismo que v[0]?',['Porque Python guarda una copia de cada elemento','Porque la dirección se calcula con una fórmula','Porque la lista está ordenada'],1,'Base más índice por tamaño, sin recorrer nada.'],
 ['¿Qué política de crecimiento da inserciones O(1) amortizadas?',['Sumar 100 casillas cada vez','Ajustar siempre al tamaño exacto','Multiplicar la capacidad por un factor'],2,'Con una cantidad fija el total de copias es cuadrático.'],
 ['¿Qué operación mueve más elementos en una lista de n?',['Insertar al principio','Añadir al final','Leer el elemento central'],0,'Los n elementos se desplazan una casilla.'],
-['¿Qué ventaja da que los elementos estén seguidos?',['Se ordenan solos','El procesador trae varios de una vez a la caché','No pueden repetirse'],1,'Recorrerlos es muy rápido en la práctica.']],
+['¿Qué ventaja da que los elementos estén seguidos?',['Se mantienen ordenados sin hacer nada','El procesador trae varios de una vez a la caché','Insertar al principio sale igual de barato'],1,'Recorrerlos es muy rápido en la práctica.']],
 fuentes:[['Estructuras de datos y arrays dinámicos · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/'],['Coste de las operaciones · Python','https://docs.python.org/es/3/builtins/time-complexity.html']]
 })
 
@@ -195,7 +195,7 @@ test:[
 ['¿Qué copia `a[:]` si a es una lista de listas?',['Todos los niveles','Solo la lista exterior','Nada'],1,'Las listas interiores se comparten.'],
 ['Una función hace `v = [0]` con su parámetro. ¿Qué ve quien la llamó?',['Su lista vale [0]','Un error','Ningún cambio'],2,'Reasignar mueve la flecha local, no la de fuera.'],
 ['En C, ¿qué significa `*p`?',['El valor que hay en la dirección guardada en p','La dirección de p','p multiplicado por sí mismo'],0,'Seguir el puntero se llama desreferenciar.'],
-['¿Por qué hace falta un recolector además de contar referencias?',['Porque contar es imposible','Por los objetos que se apuntan entre sí','Para ordenar la memoria'],1,'En un ciclo, el contador nunca llega a cero aunque nadie más los use.']],
+['¿Por qué hace falta un recolector además de contar referencias?',['Por los objetos sin ninguna referencia','Por los objetos que se apuntan entre sí','Porque el contador solo cuenta variables'],1,'En un ciclo, el contador nunca llega a cero aunque nadie más los use.']],
 fuentes:[['Python · Modelo de datos','https://docs.python.org/es/3/reference/datamodel.html'],['Puntero (informática) · Wikipedia','https://es.wikipedia.org/wiki/Puntero_(inform%C3%A1tica)']]
 })
 
@@ -331,9 +331,9 @@ errores:[
 test:[
 ['Al insertar X entre A y C, ¿qué se hace primero?',['Que A apunte a X','Que X apunte a C','Borrar C'],1,'Así C sigue siendo accesible cuando A cambie su enlace.'],
 ['¿Qué coste tiene llegar al elemento de índice i?',['O(1)','O(log i)','O(i)'],2,'Hay que seguir los enlaces desde la cabeza.'],
-['¿Para qué sirve un nodo centinela?',['Para que el primer nodo no sea un caso especial','Para ordenar la lista','Para guardar la longitud'],0,'Todos los nodos reales tienen uno delante.'],
-['¿Qué permite una lista doblemente enlazada?',['Acceder a cualquier índice en O(1)','Quitar un nodo localizado sin buscar su anterior','Ocupar menos memoria'],1,'El propio nodo sabe cuál tiene delante. A cambio ocupa más.'],
-['¿Por qué recorrer un array suele ser más rápido que recorrer una lista enlazada?',['Porque tiene menos elementos','Porque el coste asintótico es menor','Porque sus elementos están seguidos y aprovechan la caché'],2,'Los dos recorridos son O(n), pero los nodos están dispersos.']],
+['¿Para qué sirve un nodo centinela?',['Para que el primer nodo no sea un caso especial','Para guardar la longitud y no contarla cada vez','Para mantener los nodos ordenados'],0,'Todos los nodos reales tienen uno delante.'],
+['¿Qué permite una lista doblemente enlazada?',['Acceder a cualquier índice sin recorrerla','Quitar un nodo localizado sin buscar su anterior','Ocupar menos memoria por nodo'],1,'El propio nodo sabe cuál tiene delante. A cambio ocupa más.'],
+['¿Por qué recorrer un array suele ser más rápido que recorrer una lista enlazada?',['Porque su recorrido es O(1) y el de la lista es O(n)','Porque la lista guarda más elementos que el array','Porque sus elementos están seguidos y aprovechan la caché'],2,'Los dos recorridos son O(n), pero los nodos están dispersos.']],
 fuentes:[['Estructuras de datos · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/'],['Lista enlazada · Wikipedia','https://es.wikipedia.org/wiki/Lista_enlazada']]
 })
 
@@ -664,10 +664,10 @@ errores:[
 ['Borrar en sondeo dejando un hueco vacío','La búsqueda se detendría ahí y no vería lo que hay detrás. Se deja una marca de borrado.']],
 test:[
 ['Con cinco cubetas y el resto como función, ¿qué clave cae también en la 2?',['17','18','20'],0,'17 = 3 × 5 + 2.'],
-['¿Por qué se guarda la clave completa en la cubeta?',['Para ordenarlas','Porque claves distintas pueden compartir cubeta','Para ahorrar memoria'],1,'Al buscar hay que comprobar que es la misma.'],
+['¿Por qué se guarda la clave completa en la cubeta?',['Para poder recorrer las claves en orden','Porque claves distintas pueden compartir cubeta','Para no calcular el hash al insertar'],1,'Al buscar hay que comprobar que es la misma.'],
 ['¿Qué pasa al aumentar el número de cubetas?',['Nada, las entradas se quedan donde están','Se borran las repetidas','Hay que recolocar todas las entradas'],2,'El resto depende del número de cubetas.'],
-['¿Por qué una lista no puede ser clave en Python?',['Porque puede cambiar, y con ella su hash','Porque es demasiado larga','Porque no tiene elementos'],0,'Quedaría guardada en una cubeta y se buscaría en otra.'],
-['¿Qué operación NO se hace bien con una tabla hash?',['Comprobar si una clave existe','Contar repeticiones','Encontrar la clave inmediatamente mayor que otra'],2,'La tabla no mantiene ningún orden entre claves. Un árbol de búsqueda, sí.']],
+['¿Por qué una lista no puede ser clave en Python?',['Porque puede cambiar, y con ella su hash','Porque su hash tarda demasiado en calcularse','Porque puede tener elementos repetidos'],0,'Quedaría guardada en una cubeta y se buscaría en otra.'],
+['¿Qué operación NO se hace bien con una tabla hash?',['Comprobar si una clave está entre un millón','Contar cuántas veces aparece cada palabra','Encontrar la clave inmediatamente mayor que otra'],2,'La tabla no mantiene ningún orden entre claves. Un árbol de búsqueda, sí.']],
 fuentes:[['Hashing · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/'],['Coste de las operaciones · Python','https://docs.python.org/es/3/builtins/time-complexity.html']]
 })
 
@@ -800,7 +800,7 @@ test:[
 ['Insertas 8, 3, 10 y 6. ¿Dónde queda el 6?',['Hijo izquierdo de 3','Hijo derecho de 3','Hijo izquierdo de 10'],1,'Es menor que 8 y mayor que 3.'],
 ['¿Qué recorrido devuelve las claves ordenadas?',['Preorden','Por niveles','En orden'],2,'Visita todo lo menor, después el nodo y después todo lo mayor.'],
 ['¿Qué forma tiene el árbol si insertas las claves ya ordenadas?',['Una cadena','Un árbol equilibrado','Un árbol lleno'],0,'Cada clave cuelga a la derecha de la anterior.'],
-['Al borrar un nodo con dos hijos, ¿qué clave puede ocupar su lugar?',['Cualquiera de una hoja','La menor de su subárbol derecho','La raíz'],1,'Es la siguiente en orden y respeta la propiedad.'],
+['Al borrar un nodo con dos hijos, ¿qué clave puede ocupar su lugar?',['La mayor de su subárbol derecho','La menor de su subárbol derecho','La clave de cualquier hoja'],1,'Es la siguiente en orden y respeta la propiedad.'],
 ['¿De qué depende el coste de buscar?',['De la altura del árbol','Del número de hojas','Del valor de las claves'],0,'En cada comparación se baja un nivel.']],
 fuentes:[['Árboles binarios · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec6/'],['Árbol binario de búsqueda · Wikipedia','https://es.wikipedia.org/wiki/%C3%81rbol_binario_de_b%C3%BAsqueda']]
 })
@@ -936,7 +936,7 @@ test:[
 ['¿Qué conserva una rotación?',['El recorrido en orden','La raíz','La altura de cada nodo'],0,'Cambian los padres, pero no el orden de las claves.'],
 ['¿Qué valores puede tener el factor de equilibrio en un AVL?',['Solo 0','Cualquiera positivo','−1, 0 y 1'],2,'La diferencia de alturas es como mucho uno.'],
 ['Llegan 3, 1, 2. ¿Qué se necesita?',['Ningún giro','Un giro simple','Un giro doble'],2,'Es un zigzag: izquierda y luego derecha.'],
-['¿Qué árbol se usa habitualmente en los índices de bases de datos?',['Árbol B o alguna variante','Una cadena','Montículo'],0,'Con muchas claves por nodo se leen muy pocos bloques de disco.']],
+['¿Qué árbol se usa habitualmente en los índices de bases de datos?',['Árbol B o alguna variante','Montículo binario','Árbol binario sin equilibrar'],0,'Con muchas claves por nodo se leen muy pocos bloques de disco.']],
 fuentes:[['Árboles binarios equilibrados, AVL · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/'],['Árbol AVL · Wikipedia','https://es.wikipedia.org/wiki/%C3%81rbol_AVL']]
 })
 
@@ -1053,7 +1053,7 @@ errores:[
 test:[
 ['En [2, 5, 3, 9, 7, 8], ¿qué hijos tiene el 5?',['3 y 9','9 y 7','7 y 8'],1,'Está en el índice 1 y sus hijos ocupan los índices 3 y 4.'],
 ['¿Dónde está el mínimo de un montículo mínimo?',['En la última posición','En cualquier hoja','En la raíz'],2,'Todo padre es menor o igual que sus hijos.'],
-['Al insertar un elemento, ¿dónde se coloca primero?',['Al final del array','En la raíz','En el centro'],0,'Así el árbol sigue completo. Después sube lo que haga falta.'],
+['Al insertar un elemento, ¿dónde se coloca primero?',['Al final del array','En la raíz, y después baja','En el centro'],0,'Así el árbol sigue completo. Después sube lo que haga falta.'],
 ['¿Cuánto cuesta convertir una lista de n elementos en montículo empezando por el último padre?',['O(n²)','O(n)','O(log n)'],1,'La mayoría de los nodos están abajo y apenas se mueven.'],
 ['Para quedarte con los 10 mayores de un millón, ¿qué montículo mantienes?',['Uno máximo con el millón entero','Uno de tamaño 100','Uno mínimo de tamaño 10'],2,'La raíz es el peor de los 10 y se compara con cada dato nuevo.']],
 fuentes:[['Montículos binarios · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/'],['Módulo heapq · Python','https://docs.python.org/3/library/heapq.html']]
@@ -1152,8 +1152,8 @@ errores:[
 test:[
 ['Un grafo no dirigido tiene las aristas A-B y B-C. ¿Cuántas entradas de vecino hay en total?',['4','2','9'],0,'Cada arista aparece en las listas de sus dos extremos.'],
 ['¿Qué se consulta más rápido en una matriz?',['Todos los vecinos de un vértice','El número de aristas','Si existe una arista concreta'],2,'Es mirar una casilla.'],
-['Una red de un millón de cruces con 4 tramos cada uno, ¿cómo se guarda?',['Con una matriz','Con listas de adyacencia','No se puede'],1,'Es muy dispersa. La matriz tendría un billón de casillas.'],
+['Una red de un millón de cruces con 4 tramos cada uno, ¿cómo se guarda?',['Con una matriz de adyacencia','Con listas de adyacencia','Con una matriz de bits'],1,'Es muy dispersa. La matriz tendría un billón de casillas.'],
 ['¿Cuándo es simétrica la matriz de adyacencia?',['Siempre','Cuando el grafo es dirigido','Cuando el grafo no es dirigido'],2,'La arista entre i y j aparece en (i, j) y en (j, i).'],
-['¿Qué es un grafo implícito?',['Uno cuyos vecinos se calculan cuando se necesitan','Uno sin aristas','Uno guardado en un archivo'],0,'Un tablero o un laberinto son ejemplos.']],
+['¿Qué es un grafo implícito?',['Uno cuyos vecinos se calculan cuando se necesitan','Uno cuyas aristas no tienen peso ni dirección','Uno que se guarda en un archivo aparte'],0,'Un tablero o un laberinto son ejemplos.']],
 fuentes:[['Grafos no dirigidos · Sedgewick y Wayne','https://algs4.cs.princeton.edu/41graph/'],['Recorrido en anchura · MIT 6.006','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/']]
 })

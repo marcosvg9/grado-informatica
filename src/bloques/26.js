@@ -74,10 +74,10 @@ errores:[
 ['Confundir información con utilidad','El ruido aleatorio tiene la entropía máxima y no sirve para nada.'],
 ['Usar otro logaritmo sin decirlo','Con logaritmo natural el resultado está en nats. Un nat son 1,44 bits.']],
 test:[
-['¿Qué suceso aporta más información?',['Uno de probabilidad 1/2','Uno de probabilidad 1/100','Uno seguro'],1,'Cuanto menos probable, más informa que ocurra.'],
-['¿Cuándo es máxima la entropía de una fuente con 8 símbolos?',['Cuando uno es muy frecuente','Cuando todos tienen probabilidad 1/8','Cuando están ordenados'],1,'Entonces vale log_{2} 8 = 3 bits.'],
-['Una fuente tiene entropía 1,75 bits. ¿Qué dice sobre la compresión sin pérdida?',['Que la media no puede bajar de 1,75 bits por símbolo','Que todos los símbolos gastan 1,75 bits','Que no se puede comprimir'],0,'Es un límite para la media, no para cada símbolo.'],
-['¿Qué mide la entropía cruzada?',['El gasto al usar un modelo q con datos que siguen p','La correlación entre dos textos','La velocidad del código'],0,'Es igual a la entropía solo si el modelo acierta.'],
+['¿Qué suceso aporta más información?',['Uno de probabilidad 1/2','Uno de probabilidad 1/100','Uno de probabilidad 99/100'],1,'Cuanto menos probable, más informa que ocurra.'],
+['¿Cuándo es máxima la entropía de una fuente con 8 símbolos?',['Cuando uno aparece casi siempre','Cuando todos tienen probabilidad 1/8','Cuando la mitad no aparece nunca'],1,'Entonces vale log_{2} 8 = 3 bits.'],
+['Una fuente tiene entropía 1,75 bits. ¿Qué dice sobre la compresión sin pérdida?',['Que la media no puede bajar de 1,75 bits por símbolo','Que cada símbolo necesita al menos 1,75 bits','Que el archivo se reduce a la parte 1/1,75'],0,'Es un límite para la media, no para cada símbolo.'],
+['¿Qué mide la entropía cruzada?',['El gasto al usar un modelo q con datos que siguen p','La diferencia entre las entropías de p y de q','La información que comparten dos textos'],0,'Es igual a la entropía solo si el modelo acierta.'],
 ['Un archivo tiene casi 8 bits de entropía por byte. ¿Qué esperas al comprimirlo?',['Que apenas se reduzca','Que quede en la octava parte','Que se corrompa'],0,'Sus bytes ya son casi imprevisibles.']],
 fuentes:[['Stanford EE274 · Apuntes de compresión de datos (inglés)','https://stanforddatacompressionclass.github.io/notes/lossless_iid/coverpage.html'],['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989']]
 })
@@ -188,11 +188,11 @@ errores:[
 ['Creer que hay un solo árbol correcto','Con empates salen árboles distintos. Todos tienen el mismo coste total.'],
 ['Dejar código vacío con un solo símbolo','Un texto como `aaaa` produce un árbol sin ramas. Hay que darle un bit o guardar solo la longitud.']],
 test:[
-['¿Qué propiedad evita los separadores?',['Que ningún código sea el comienzo de otro','Que todos midan igual','Que empiecen por 0'],0,'Al completar un código no hay duda de que ha terminado.'],
-['¿Qué dos árboles se unen en cada paso?',['Los dos de menor peso','Los dos de mayor peso','Los dos primeros en orden alfabético'],0,'Así los menos frecuentes acaban más profundos.'],
-['Una fuente tiene un símbolo con probabilidad 0,99. ¿Qué le pasa a Huffman?',['Gasta al menos 1 bit por símbolo, muy por encima de la entropía','Alcanza la entropía exacta','No se puede aplicar'],0,'Los códigos tienen un número entero de bits. La codificación aritmética evita ese límite.'],
-['¿Qué indica una suma de Kraft de 1,2?',['Que no hay código prefijo con esas longitudes','Que el código es óptimo','Que sobran códigos cortos por usar'],0,'La suma no puede pasar de 1.'],
-['Dos árboles de Huffman del mismo texto dan códigos distintos. ¿Qué comparten?',['El total de bits','La profundidad de cada símbolo','La forma'],0,'Los empates permiten varias soluciones óptimas.']],
+['¿Qué propiedad evita los separadores?',['Que ningún código sea el comienzo de otro','Que todos los códigos tengan la misma longitud','Que los más frecuentes sean los más cortos'],0,'Al completar un código no hay duda de que ha terminado.'],
+['¿Qué dos árboles se unen en cada paso?',['Los dos de menor peso','Los dos de mayor peso','El de mayor y el de menor peso'],0,'Así los menos frecuentes acaban más profundos.'],
+['Una fuente tiene un símbolo con probabilidad 0,99. ¿Qué le pasa a Huffman?',['Gasta al menos 1 bit por símbolo, muy por encima de la entropía','Le asigna un código de 0,014 bits, igual que la entropía','Le da el código más largo de todo el árbol'],0,'Los códigos tienen un número entero de bits. La codificación aritmética evita ese límite.'],
+['¿Qué indica una suma de Kraft de 1,2?',['Que no hay código prefijo con esas longitudes','Que el código es prefijo, pero no es óptimo','Que aún se pueden acortar algunos códigos'],0,'La suma no puede pasar de 1.'],
+['Dos árboles de Huffman del mismo texto dan códigos distintos. ¿Qué comparten?',['El total de bits','El código más largo','La forma del árbol'],0,'Los empates permiten varias soluciones óptimas.']],
 fuentes:[['Stanford EE274 · Apuntes de compresión sin pérdida (inglés)','https://stanforddatacompressionclass.github.io/notes/lossless_iid/coverpage.html'],['RFC 1951 · DEFLATE, con sus códigos de Huffman canónicos (inglés)','https://www.rfc-editor.org/info/rfc1951/']]
 })
 
@@ -300,10 +300,10 @@ errores:[
 ['Confiar en los tamaños del archivo','Quien lo creó pudo falsearlos. Cuenta lo que vas escribiendo y corta al llegar a tu límite.'],
 ['Comparar formatos en su nivel por defecto','Los niveles no son equivalentes. Compara a igual tiempo o a igual tamaño.']],
 test:[
-['¿Qué significa la referencia (4, 6)?',['Retrocede 4 y copia 6 símbolos','Copia 4 símbolos 6 veces','Salta de la posición 4 a la 6'],0,'Primero va la distancia y después la longitud.'],
-['¿Por qué no se envía un diccionario aparte?',['Porque es el texto ya descomprimido','Porque se instala con el programa','Porque se calcula con Huffman'],0,'Quien descomprime ha reconstruido ya todo lo anterior.'],
+['¿Qué significa la referencia (4, 6)?',['Retrocede 4 y copia 6 símbolos','Copia 4 símbolos desde 6 posiciones atrás','Repite 4 veces los 6 últimos'],0,'Primero va la distancia y después la longitud.'],
+['¿Por qué no se envía un diccionario aparte?',['Porque es el texto ya descomprimido','Porque va al final del archivo','Porque es siempre el mismo y viene con el programa'],0,'Quien descomprime ha reconstruido ya todo lo anterior.'],
 ['¿Qué hace DEFLATE después de buscar repeticiones?',['Aplica Huffman','Cifra el resultado','Elimina detalles'],0,'Las piezas más frecuentes reciben códigos más cortos.'],
-['¿Existe un compresor sin pérdida que reduzca cualquier archivo?',['No, porque hay menos textos cortos que largos','Sí, con una ventana infinita','Solo con archivos de texto'],0,'Dos archivos distintos acabarían siendo iguales.'],
+['¿Existe un compresor sin pérdida que reduzca cualquier archivo?',['No, porque hay menos textos cortos que largos','Sí, repitiendo el mismo compresor','Sí, pero solo si el archivo es grande'],0,'Dos archivos distintos acabarían siendo iguales.'],
 ['¿Qué orden conviene en una copia de seguridad?',['Comprimir y después cifrar','Cifrar y después comprimir','Da igual'],0,'El cifrado elimina las repeticiones que el compresor necesita.']],
 fuentes:[['RFC 1951 · DEFLATE Compressed Data Format (inglés)','https://www.rfc-editor.org/info/rfc1951/'],['Stanford EE274 · Apuntes de compresión de datos (inglés)','https://stanforddatacompressionclass.github.io/notes/lossless_iid/coverpage.html']]
 })
@@ -397,11 +397,11 @@ errores:[
 ['Leer el teorema como una receta','Garantiza que existen buenos códigos con bloques largos. No dice cómo construirlos ni que decodificarlos sea rápido.'],
 ['Olvidar que los errores pueden venir juntos','El modelo supone fallos independientes. Un rayón en un disco o una interferencia producen ráfagas, y se combaten mezclando el orden de los bits.']],
 test:[
-['¿Qué ocurre por debajo de la capacidad del canal?',['Se puede reducir el error tanto como se quiera con códigos adecuados','No hay errores','Solo sirve la repetición'],0,'Es lo que afirma el teorema de Shannon, con bloques suficientemente largos.'],
+['¿Qué ocurre por debajo de la capacidad del canal?',['Se puede reducir el error tanto como se quiera','El canal deja de alterar los bits que envías','El error no baja de un mínimo fijo'],0,'Es lo que afirma el teorema de Shannon, con bloques suficientemente largos.'],
 ['¿Cuándo es nula la capacidad de un canal binario simétrico?',['Con p = 0,5','Con p = 1','Con p = 0,1'],0,'Lo que llega no guarda ninguna relación con lo enviado.'],
 ['¿Qué efecto tiene doblar el ancho de banda, con la misma relación señal ruido?',['Dobla la capacidad','Suma 1 bit por segundo','No cambia nada'],0,'B multiplica directamente al logaritmo.'],
-['¿Por qué un borrado es menos grave que un error?',['Porque sabes qué posición falta','Porque ocurre menos','Porque se corrige solo'],0,'Con la posición conocida, la misma redundancia recupera el doble de fallos.'],
-['Una relación de 30 dB, ¿qué proporción es?',['1.000','30','300'],0,'10 elevado a 30/10.']],
+['¿Por qué un borrado es menos grave que un error?',['Porque sabes qué posición falta','Porque el dato llega, aunque sea dudoso','Porque altera menos bits'],0,'Con la posición conocida, la misma redundancia recupera el doble de fallos.'],
+['Una relación de 30 dB, ¿qué proporción es?',['1.000','30','10.000'],0,'10 elevado a 30/10.']],
 fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Curso Information Theory (inglés)','https://www.inf.ed.ac.uk/teaching/courses/it/2014']]
 })
 
@@ -499,10 +499,10 @@ errores:[
 ['Contar corrección y detección a la vez','Un código de distancia 3 corrige uno o detecta dos. No puede hacer las dos cosas con la misma palabra.'],
 ['Olvidar los errores en los bits de control','También viajan por el canal y pueden fallar. En Hamming, el síndrome señala entonces su propia posición.']],
 test:[
-['¿Qué detecta un bit de paridad?',['Un número impar de errores','Cualquier error','La posición del error'],0,'Un número par de cambios conserva la paridad.'],
-['Un código tiene distancia 4. ¿Qué puede hacer?',['Corregir uno y detectar dos','Corregir dos','Solo detectar uno'],0,'Es lo que hacen las memorias ECC.'],
+['¿Qué detecta un bit de paridad?',['Un número impar de errores','Cualquier número de errores','Un error y su posición'],0,'Un número par de cambios conserva la paridad.'],
+['Un código tiene distancia 4. ¿Qué puede hacer?',['Corregir uno y detectar dos','Corregir dos y detectar uno','Corregir hasta tres'],0,'Es lo que hacen las memorias ECC.'],
 ['En Hamming (7,4), el síndrome vale 6. ¿Qué haces?',['Inviertes la posición 6','Pides el mensaje de nuevo','Inviertes las posiciones 2 y 4'],0,'Fallan las paridades 2 y 4, y la única posición vigilada solo por esas dos es la 6.'],
-['¿Por qué usa Ethernet un CRC y no un código corrector?',['Porque es barato volver a enviar la trama','Porque no hay errores','Porque cifra los datos'],0,'Detectar cuesta 4 bytes. La trama dañada se descarta y otra capa la repite si hace falta.'],
+['¿Por qué usa Ethernet un CRC y no un código corrector?',['Porque es barato volver a enviar la trama','Porque no se pueden corregir tramas','Porque el cable no produce errores'],0,'Detectar cuesta 4 bytes. La trama dañada se descarta y otra capa la repite si hace falta.'],
 ['Reed-Solomon añade 4 bytes. ¿Cuántos bytes perdidos en posiciones conocidas recupera?',['4','2','8'],0,'Si no se conocen las posiciones, solo la mitad.']],
 fuentes:[['David MacKay · Information Theory, Inference and Learning Algorithms (inglés)','https://www.cambridge.org/9780521642989'],['Universidad de Edimburgo · Curso Information Theory (inglés)','https://www.inf.ed.ac.uk/teaching/courses/it/2014']]
 })
@@ -595,8 +595,8 @@ errores:[
 test:[
 ['¿Qué paso de AES es no lineal?',['SubBytes','ShiftRows','AddRoundKey'],0,'Sin la caja S, todo el cifrado sería un sistema de ecuaciones lineales fácil de resolver.'],
 ['¿Cuánto mide un bloque de AES-256?',['128 bits','256 bits','192 bits'],0,'El 256 es el tamaño de la clave. El bloque es siempre de 128 bits.'],
-['¿Qué dice el principio de Kerckhoffs?',['Que la seguridad depende solo de la clave','Que el algoritmo debe ser secreto','Que hay que cambiar de método cada año'],0,'Se debe suponer que el atacante conoce el método.'],
-['¿Para qué sirve ShiftRows?',['Para repartir los bytes de una columna entre todas','Para acortar el bloque','Para generar claves'],0,'Junto con MixColumns extiende cualquier cambio a todo el bloque.'],
+['¿Qué dice el principio de Kerckhoffs?',['Que la seguridad depende solo de la clave','Que el método y la clave deben ser secretos','Que la clave debe medir como el mensaje'],0,'Se debe suponer que el atacante conoce el método.'],
+['¿Para qué sirve ShiftRows?',['Para repartir los bytes de una columna entre todas','Para que cada byte dependa de la clave','Para sustituir cada byte por otro de la caja S'],0,'Junto con MixColumns extiende cualquier cambio a todo el bloque.'],
 ['En el cuerpo de AES, ¿cuánto es 0x57 + 0x57?',['0','0xAE','0x57'],0,'Sumar es XOR, y todo valor con XOR consigo mismo da cero.']],
 fuentes:[['NIST · FIPS 197, Advanced Encryption Standard (inglés)','https://csrc.nist.gov/pubs/fips/197/final'],['Boneh y Shoup · A Graduate Course in Applied Cryptography, libro gratuito (inglés)','https://cryptobook.us']]
 })
@@ -688,9 +688,9 @@ errores:[
 ['Reiniciar el contador al encender','Un dispositivo que guarda el contador solo en memoria repite nonces después de un corte de luz.']],
 test:[
 ['¿Qué revela ECB?',['Qué bloques se repiten','La clave','La longitud de la clave'],0,'El mismo bloque produce siempre el mismo cifrado.'],
-['¿Debe ser secreto el nonce?',['No, pero no se puede repetir con la misma clave','Sí, como la clave','Solo en GCM'],0,'Se envía junto al mensaje.'],
-['Con CTR sin autenticación, un atacante invierte un bit del cifrado. ¿Qué ocurre?',['Se invierte ese mismo bit del mensaje','El descifrado falla','Cambia todo el mensaje'],0,'El XOR traslada el cambio de forma exacta. Por eso hace falta una etiqueta.'],
-['¿Qué usarías en Python para crear una clave?',['`secrets.token_bytes(32)`','`random.randbytes(32)`','La fecha y la hora'],0,'`secrets` usa el generador criptográfico del sistema.'],
+['¿Debe ser secreto el nonce?',['No, pero no se puede repetir con la misma clave','Sí, y se guarda junto a la clave para que nadie lo vea','No, y puede repetirse si cambia el mensaje'],0,'Se envía junto al mensaje.'],
+['Con CTR sin autenticación, un atacante invierte un bit del cifrado. ¿Qué ocurre?',['Se invierte ese mismo bit del mensaje','Se altera solo ese bloque entero','El descifrado falla y avisa'],0,'El XOR traslada el cambio de forma exacta. Por eso hace falta una etiqueta.'],
+['¿Qué usarías en Python para crear una clave?',['`secrets.token_bytes(32)`','`random.getrandbits(256)`','`hashlib.sha256(b"clave")`'],0,'`secrets` usa el generador criptográfico del sistema.'],
 ['La etiqueta de GCM no coincide. ¿Qué haces con el mensaje?',['Descartarlo','Mostrarlo con un aviso','Descifrarlo con ECB'],0,'No se puede confiar en ningún byte.']],
 fuentes:[['RFC 8439 · ChaCha20 and Poly1305 (inglés)','https://www.rfc-editor.org/info/rfc8439/'],['OWASP · Cryptographic Storage Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html'],['NIST · Técnicas de cifrado por bloques y sus publicaciones (inglés)','https://csrc.nist.gov/Projects/block-cipher-techniques/publications']]
 })
@@ -801,11 +801,11 @@ errores:[
 ['Aplicar SHA-256 mil veces por tu cuenta','Las tarjetas gráficas lo hacen muy rápido. Las funciones como Argon2id gastan memoria, que es más cara de multiplicar.'],
 ['Confundir una huella publicada con una firma','Quien puede cambiar el archivo en el servidor puede cambiar también la huella que está al lado.']],
 test:[
-['¿Por qué una huella de 64 bits es corta para evitar colisiones?',['Porque bastan unos 2^{32} intentos','Porque se tarda mucho en calcular','Porque solo admite textos cortos'],0,'Es la paradoja del cumpleaños: la raíz cuadrada del número de huellas.'],
-['¿Para qué sirve la sal?',['Para que contraseñas iguales den huellas distintas','Para descifrar la contraseña','Para acelerar la comprobación'],0,'Obliga a atacar a cada usuario por separado.'],
-['¿Qué añade un MAC a una función hash?',['Una clave secreta compartida','Más bits','Compresión'],0,'Sin la clave no se puede crear una etiqueta válida.'],
-['¿Qué función elegirías para guardar contraseñas?',['Argon2id','SHA-256','CRC-32'],0,'Es lenta y consume memoria a propósito.'],
-['¿Por qué comparar etiquetas en tiempo constante?',['Para no revelar cuántos bytes coinciden','Para gastar menos memoria','Porque `==` no funciona con bytes'],0,'Una comparación que para en la primera diferencia da información con su duración.']],
+['¿Por qué una huella de 64 bits es corta para evitar colisiones?',['Porque bastan unos 2^{32} intentos','Porque se puede invertir','Porque hacen falta 2^{64} intentos'],0,'Es la paradoja del cumpleaños: la raíz cuadrada del número de huellas.'],
+['¿Para qué sirve la sal?',['Para que contraseñas iguales den huellas distintas','Para que nadie lea la huella sin conocer la sal','Para que la huella sea mucho más larga'],0,'Obliga a atacar a cada usuario por separado.'],
+['¿Qué añade un MAC a una función hash?',['Una clave secreta compartida','Una sal distinta en cada mensaje','El cifrado del mensaje'],0,'Sin la clave no se puede crear una etiqueta válida.'],
+['¿Qué función elegirías para guardar contraseñas?',['Argon2id','SHA-256','HMAC-SHA-256'],0,'Es lenta y consume memoria a propósito.'],
+['¿Por qué comparar etiquetas en tiempo constante?',['Para no revelar cuántos bytes coinciden','Para que todas tarden lo menos posible','Para detectar etiquetas repetidas'],0,'Una comparación que para en la primera diferencia da información con su duración.']],
 fuentes:[['OWASP · Password Storage Cheat Sheet (inglés)','https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html'],['Boneh y Shoup · A Graduate Course in Applied Cryptography, libro gratuito (inglés)','https://cryptobook.us']]
 })
 
@@ -897,10 +897,10 @@ errores:[
 ['Creer que la clave pública sirve para descifrar','Lo cifrado con la pública solo se abre con la privada. Para firmar se usa la privada y se comprueba con la pública.']],
 test:[
 ['¿Qué ve quien escucha un intercambio Diffie-Hellman?',['g^{a} y g^{b}','Los secretos a y b','La clave común'],0,'Para obtener la clave tendría que resolver un logaritmo discreto.'],
-['¿Qué permitiría calcular la clave privada de RSA?',['Factorizar n','Conocer e','Tener muchos mensajes cifrados'],0,'Con p y q se calculan φ y d.'],
-['¿Qué aporta el secreto hacia delante?',['Que robar una clave después no abre conversaciones pasadas','Que las claves duran más','Que no hacen falta certificados'],0,'Cada sesión usa secretos nuevos que se borran.'],
-['¿Cuándo no tiene inverso un número e módulo m?',['Cuando comparten algún factor','Cuando e es primo','Cuando e es menor que m'],0,'El máximo común divisor tiene que ser 1.'],
-['¿Por qué se combina RSA con AES?',['Porque RSA es lento y solo admite mensajes cortos','Porque AES no es seguro solo','Por compatibilidad con ECB'],0,'La parte asimétrica protege la clave y la simétrica, los datos.']],
+['¿Qué permitiría calcular la clave privada de RSA?',['Factorizar n en p y q','Conocer e','Tener muchos cifrados'],0,'Con p y q se calculan φ y d.'],
+['¿Qué aporta el secreto hacia delante?',['Que robar una clave después no abre conversaciones pasadas','Que quien robe la clave no pueda suplantar al servidor','Que los mensajes futuros sigan a salvo tras un robo'],0,'Cada sesión usa secretos nuevos que se borran.'],
+['¿Cuándo no tiene inverso un número e módulo m?',['Cuando comparten algún factor','Cuando e es un número primo','Cuando m no es primo'],0,'El máximo común divisor tiene que ser 1.'],
+['¿Por qué se combina RSA con AES?',['Porque RSA es lento y solo admite mensajes cortos','Porque AES necesita una clave pública','Porque así la clave de AES puede ser más corta'],0,'La parte asimétrica protege la clave y la simétrica, los datos.']],
 fuentes:[['RFC 8446 · TLS 1.3 (inglés)','https://www.rfc-editor.org/info/rfc8446/'],['Boneh y Shoup · A Graduate Course in Applied Cryptography, libro gratuito (inglés)','https://cryptobook.us']]
 })
 
@@ -1008,10 +1008,10 @@ errores:[
 ['Repetir el número aleatorio de ECDSA','Dos firmas con el mismo valor revelan la clave privada. Así se rompió la firma de una consola famosa en 2010.'],
 ['Programar curvas para producción','Las fórmulas tienen casos especiales y tiempos que delatan la clave. Usa una biblioteca.']],
 test:[
-['¿Qué tamaño de RSA equivale a una curva de 256 bits?',['3.072 bits','256 bits','512 bits'],0,'Ambas ofrecen unos 128 bits de seguridad clásica.'],
-['¿Qué hace el algoritmo de Shor?',['Factoriza y resuelve logaritmos discretos','Prueba claves de AES','Corrige errores de los cúbits'],0,'Afecta a RSA, Diffie-Hellman y las curvas elípticas.'],
-['¿Por qué preocupa hoy un ordenador que aún no existe?',['Porque se puede guardar tráfico cifrado y abrirlo después','Porque AES dejará de funcionar mañana','Porque las claves caducan'],0,'Importa sobre todo en datos que deben ser secretos muchos años.'],
-['¿Por qué se combina X25519 con ML-KEM?',['Para que haga falta romper los dos','Para ocupar menos','Porque ML-KEM no funciona solo'],0,'Protege si aparece un fallo en el método nuevo o un ordenador cuántico.'],
-['¿Qué es kP en una curva?',['P sumado consigo mismo k veces','Las coordenadas de P por k','P elevado a k'],0,'Se calcula rápido doblando y sumando.']],
+['¿Qué tamaño de RSA equivale a una curva de 256 bits?',['3.072 bits','256 bits','1.024 bits'],0,'Ambas ofrecen unos 128 bits de seguridad clásica.'],
+['¿Qué hace el algoritmo de Shor?',['Factoriza y resuelve logaritmos discretos','Busca la clave de AES en la mitad de tiempo','Encuentra colisiones en SHA-256'],0,'Afecta a RSA, Diffie-Hellman y las curvas elípticas.'],
+['¿Por qué preocupa hoy un ordenador que aún no existe?',['Porque se puede guardar tráfico cifrado y abrirlo después','Porque ya se pueden falsificar los certificados','Porque las claves actuales caducan antes'],0,'Importa sobre todo en datos que deben ser secretos muchos años.'],
+['¿Por qué se combina X25519 con ML-KEM?',['Para que haga falta romper los dos','Para que el intercambio tarde menos','Para que baste uno'],0,'Protege si aparece un fallo en el método nuevo o un ordenador cuántico.'],
+['¿Qué es kP en una curva?',['P sumado consigo mismo k veces','P con sus dos coordenadas multiplicadas por k','El punto número k de la curva'],0,'Se calcula rápido doblando y sumando.']],
 fuentes:[['NIST · FIPS 203, ML-KEM (inglés)','https://csrc.nist.gov/pubs/fips/203/final'],['Wikipedia · NIST Post-Quantum Cryptography Standardization (inglés)','https://en.wikipedia.org/wiki/NIST_Post-Quantum_Cryptography_Standardization'],['Boneh y Shoup · A Graduate Course in Applied Cryptography, libro gratuito (inglés)','https://cryptobook.us']]
 })

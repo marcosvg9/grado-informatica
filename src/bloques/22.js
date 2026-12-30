@@ -100,9 +100,9 @@ errores:[
 test:[
 ['El producto escalar de la mirada y la dirección al jugador es −0,3. ¿Dónde está?',['Delante','Detrás','Justo al lado'],1,'Un valor negativo indica más de 90 grados.'],
 ['¿Qué da B − A?',['El punto medio','La flecha de A a B','La flecha de B a A'],1,'Destino menos origen.'],
-['¿Por qué comparar distancias al cuadrado?',['Porque da el mismo orden sin calcular la raíz','Porque es más exacto','Porque funciona con ángulos'],0,'Las distancias son positivas y elevar al cuadrado conserva el orden.'],
-['Caminas pulsando arriba y derecha a la vez y vas más rápido. ¿Qué falta?',['Restar la velocidad','Normalizar la dirección','Cambiar el eje Y'],1,'(1, 1) mide 1,41 y no 1.'],
-['¿Qué obtienes con el producto vectorial de dos aristas de un triángulo en 3D?',['Su perímetro','Un vector perpendicular a la cara','El centro'],1,'Es la normal, sin normalizar todavía.']],
+['¿Por qué comparar distancias al cuadrado?',['Porque da el mismo orden sin calcular la raíz','Porque el resultado es más exacto','Porque así se tiene en cuenta el ángulo'],0,'Las distancias son positivas y elevar al cuadrado conserva el orden.'],
+['Caminas pulsando arriba y derecha a la vez y vas más rápido. ¿Qué falta?',['Multiplicar por el tiempo','Normalizar la dirección','Sumar las dos velocidades'],1,'(1, 1) mide 1,41 y no 1.'],
+['¿Qué obtienes con el producto vectorial de dos aristas de un triángulo en 3D?',['Un vector contenido en la cara','Un vector perpendicular a la cara','La proyección de una sobre otra'],1,'Es la normal, sin normalizar todavía.']],
 fuentes:[['Godot · Matemáticas vectoriales','https://docs.godotengine.org/es/4.x/tutorials/math/vector_math.html'],['3Blue1Brown · Esencia del álgebra lineal (inglés)','https://www.3blue1brown.com/topics/linear-algebra'],['LearnOpenGL · Transformaciones (inglés)','https://learnopengl.com/Getting-started/Transformations']]
 })
 
@@ -200,9 +200,9 @@ errores:[
 ['Sumar pequeños giros durante horas','Los errores de redondeo se acumulan y la matriz se deforma. Normaliza de vez en cuando o recalcula desde el ángulo.']],
 test:[
 ['En M = T · R · S con vectores columna, ¿qué se aplica primero?',['La traslación','El giro','La escala'],2,'La matriz más cercana al punto actúa antes.'],
-['¿Para qué se añade la cuarta coordenada?',['Para guardar el color','Para expresar la traslación como multiplicación','Para representar el tiempo'],1,'Permite reunir todas las transformaciones en una sola matriz.'],
+['¿Para qué se añade la cuarta coordenada?',['Para guardar la distancia a la cámara','Para expresar la traslación como multiplicación','Para girar alrededor de cualquier eje'],1,'Permite reunir todas las transformaciones en una sola matriz.'],
 ['¿Qué valor de w lleva una dirección?',['0','1','−1'],0,'Así la traslación no le afecta.'],
-['Una puerta gira por su centro. ¿Qué corriges?',['La luz','El origen del modelo','La escala'],1,'El giro ocurre alrededor del origen local.'],
+['Una puerta gira por su centro. ¿Qué corriges?',['El eje de giro','El origen del modelo','La escala del modelo'],1,'El giro ocurre alrededor del origen local.'],
 ['¿Cómo deshaces mover y después girar?',['Desgirar y después desmover','Desmover y después desgirar','Repetir las dos'],0,'Se invierte el orden: primero se deshace lo último.']],
 fuentes:[['LearnOpenGL · Transformaciones (inglés)','https://learnopengl.com/Getting-started/Transformations'],['Godot · Matrices y transformaciones','https://docs.godotengine.org/es/4.x/tutorials/math/matrices_and_transforms.html'],['3Blue1Brown · Esencia del álgebra lineal (inglés)','https://www.3blue1brown.com/topics/linear-algebra']]
 })
@@ -313,10 +313,10 @@ errores:[
 ['Acercar la cámara o reducir el campo como si fuera lo mismo','Al acercarte cambia la relación de tamaños entre lo próximo y lo lejano. Al reducir el campo solo se amplía.']],
 test:[
 ['Un objeto pasa de 5 a 15 metros. ¿Qué tamaño aparente tiene?',['La mitad','Un tercio','Un noveno'],1,'El tamaño lineal es inversamente proporcional a la distancia. El área sí baja a un noveno.'],
-['¿Qué es la matriz de vista?',['La inversa de la transformación de la cámara','La que coloca cada objeto','La que divide entre z'],0,'Lleva el mundo al sistema de la cámara.'],
+['¿Qué es la matriz de vista?',['La inversa de la transformación de la cámara','La que coloca cada objeto en el mundo','La que divide entre la distancia'],0,'Lleva el mundo al sistema de la cámara.'],
 ['¿Cuándo usas proyección ortográfica?',['En un plano o en una interfaz','En un juego en primera persona','En una carrera de coches'],0,'Conserva las medidas a cualquier distancia.'],
 ['Dos paredes lejanas parpadean entre sí. ¿Qué pruebas primero?',['Alejar el plano cercano','Subir el brillo','Ampliar el campo de visión'],0,'Recupera precisión en la zona lejana.'],
-['¿Qué parte de la perspectiva no puede hacer una matriz por sí sola?',['La división entre la distancia','El giro','La escala'],0,'Es una operación no lineal que se hace después, con w.']],
+['¿Qué parte de la perspectiva no puede hacer una matriz por sí sola?',['La división entre la distancia','La traslación de la cámara','El giro en tres ejes'],0,'Es una operación no lineal que se hace después, con w.']],
 fuentes:[['LearnOpenGL · Sistemas de coordenadas (inglés)','https://learnopengl.com/Getting-started/Coordinate-Systems'],['LearnOpenGL · Cámara (inglés)','https://learnopengl.com/Getting-started/Camera'],['MDN · Modelo, vista y proyección en WebGL (inglés)','https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection']]
 })
 
@@ -433,11 +433,11 @@ errores:[
 ['Interpolar texturas sin corregir la perspectiva','Las líneas rectas se quiebran en el lado común de los triángulos.'],
 ['Esperar que la profundidad resuelva las transparencias','Un cristal dibujado antes tapa lo que hay detrás. Hay que ordenarlos.']],
 test:[
-['¿Qué hace el búfer de profundidad?',['Guarda la distancia de lo más cercano en cada píxel','Suaviza los bordes','Ordena los triángulos'],0,'Permite decidir qué se ve sin ordenar los objetos.'],
-['Un punto tiene un peso baricéntrico negativo. ¿Dónde está?',['En un vértice','Fuera del triángulo','En el centro'],1,'Dentro, los tres pesos están entre 0 y 1.'],
-['¿Qué es el aliasing?',['El aspecto escalonado de los bordes','Un retraso en la imagen','Un error de color'],0,'Se debe a representar con una rejilla algo más fino que un píxel.'],
-['¿En qué orden se dibujan los objetos transparentes?',['Da igual','De lejos a cerca, tras los opacos','De cerca a lejos'],1,'Cada uno se mezcla con lo que ya hay detrás.'],
-['¿Qué hace el trazado de rayos de forma distinta?',['Parte de cada píxel y busca qué objeto toca','Usa cuadrados','No necesita cámara'],0,'La rasterización parte de cada triángulo y busca qué píxeles cubre.']],
+['¿Qué hace el búfer de profundidad?',['Guarda la distancia de lo más cercano en cada píxel','Ordena los triángulos de lejos a cerca','Descarta los triángulos que miran hacia atrás'],0,'Permite decidir qué se ve sin ordenar los objetos.'],
+['Un punto tiene un peso baricéntrico negativo. ¿Dónde está?',['Sobre un vértice','Fuera del triángulo','En una arista'],1,'Dentro, los tres pesos están entre 0 y 1.'],
+['¿Qué es el aliasing?',['El aspecto escalonado de los bordes','El parpadeo de caras muy juntas','El corte entre dos fotogramas'],0,'Se debe a representar con una rejilla algo más fino que un píxel.'],
+['¿En qué orden se dibujan los objetos transparentes?',['De cerca a lejos, antes que los opacos','De lejos a cerca, tras los opacos','En cualquier orden, con profundidad'],1,'Cada uno se mezcla con lo que ya hay detrás.'],
+['¿Qué hace el trazado de rayos de forma distinta?',['Parte de cada píxel y busca qué objeto toca','Parte de cada triángulo y pinta sus píxeles','No necesita calcular la profundidad'],0,'La rasterización parte de cada triángulo y busca qué píxeles cubre.']],
 fuentes:[['LearnOpenGL · Prueba de profundidad (inglés)','https://learnopengl.com/Advanced-OpenGL/Depth-testing'],['LearnOpenGL · Suavizado de bordes (inglés)','https://learnopengl.com/Advanced-OpenGL/Anti-Aliasing'],['Sokolov · Tinyrenderer, un rasterizador desde cero (inglés)','https://github.com/ssloy/tinyrenderer']]
 })
 
@@ -536,11 +536,11 @@ errores:[
 ['Confundir texel con píxel','Coinciden solo si la imagen se ve a escala 1:1.'],
 ['Marcar un mapa de normales como imagen de color','Se le aplica una curva que altera las direcciones.']],
 test:[
-['¿Qué indican las coordenadas UV de un vértice?',['Su posición en el mundo','El punto de la imagen que le corresponde','El color'],1,'Van normalmente de 0 a 1 y no dependen del tamaño de la imagen.'],
-['¿Qué lectura conserva los bordes duros del arte de píxeles?',['Vecino más cercano','Bilineal','Trilineal'],0,'No mezcla colores.'],
-['¿Qué problema resuelven los mipmaps?',['El parpadeo de texturas lejanas','Las sombras','El tamaño del archivo'],0,'Leen una versión reducida con la media ya calculada.'],
-['¿Cuánta memoria añaden, aproximadamente?',['Un tercio','El doble','Nada'],0,'1/4 + 1/16 + 1/64 + … suma 1/3.'],
-['Un suelo se ve borroso solo donde la vista es muy rasante. ¿Qué ayuda?',['El filtrado anisótropo','Más triángulos','Quitar la repetición'],0,'Toma más muestras en la dirección en que la textura se comprime.']],
+['¿Qué indican las coordenadas UV de un vértice?',['Su posición dentro del modelo en 3D','El punto de la imagen que le corresponde','El color que se mezcla con la imagen'],1,'Van normalmente de 0 a 1 y no dependen del tamaño de la imagen.'],
+['¿Qué lectura conserva los bordes duros del arte de píxeles?',['Vecino más cercano','Bilineal','Trilineal con mipmaps'],0,'No mezcla colores.'],
+['¿Qué problema resuelven los mipmaps?',['El parpadeo de texturas lejanas','Los píxeles gruesos de cerca','Las costuras entre dos texturas'],0,'Leen una versión reducida con la media ya calculada.'],
+['¿Cuánta memoria añaden, aproximadamente?',['Un tercio','La mitad','Otro tanto'],0,'1/4 + 1/16 + 1/64 + … suma 1/3.'],
+['Un suelo se ve borroso solo donde la vista es muy rasante. ¿Qué ayuda?',['El filtrado anisótropo','El filtrado bilineal','Una textura mayor'],0,'Toma más muestras en la dirección en que la textura se comprime.']],
 fuentes:[['LearnOpenGL · Texturas (inglés)','https://learnopengl.com/Getting-started/Textures'],['LearnOpenGL · Mapas de normales (inglés)','https://learnopengl.com/Advanced-Lighting/Normal-Mapping'],['MDN · Texturas en WebGL (inglés)','https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL']]
 })
 
@@ -654,8 +654,8 @@ errores:[
 test:[
 ['¿Qué parte cambia al moverte tú con la luz quieta?',['La difusa','La especular','La ambiental'],1,'Depende de la dirección hacia el observador.'],
 ['N · L vale −0,4. ¿Qué difusa recibe?',['0','0,4','−0,4'],0,'La luz está detrás de la superficie.'],
-['¿Qué guarda un mapa de sombras?',['El color visto por la cámara','La profundidad vista desde la luz','La normal'],1,'Se compara con la distancia del punto a la luz.'],
-['Un exponente mayor en Blinn-Phong produce un brillo…',['Más pequeño y concentrado','Más grande','De otro color'],0,'La potencia cae más deprisa al alejarse de la dirección ideal.'],
+['¿Qué guarda un mapa de sombras?',['El color de la escena desde la luz','La profundidad vista desde la luz','Los puntos en sombra de la cámara'],1,'Se compara con la distancia del punto a la luz.'],
+['Un exponente mayor en Blinn-Phong produce un brillo…',['Más pequeño y concentrado','Más grande y suave','Igual de grande y más intenso'],0,'La potencia cae más deprisa al alejarse de la dirección ideal.'],
 ['¿Por qué el lago refleja más a lo lejos?',['Porque está más frío','Por el efecto Fresnel','Porque hay más luz ambiental'],1,'La reflexión crece al mirar la superficie de refilón.']],
 fuentes:[['LearnOpenGL · Iluminación básica (inglés)','https://learnopengl.com/Lighting/Basic-Lighting'],['LearnOpenGL · Teoría del renderizado basado en física (inglés)','https://learnopengl.com/PBR/Theory'],['MDN · Iluminación en WebGL (inglés)','https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial/Lighting_in_WebGL']]
 })
@@ -758,11 +758,11 @@ errores:[
 ['Olvidar la proporción de la pantalla','Las distancias se deforman y los círculos salen ovalados.'],
 ['Compilar los shaders la primera vez que se usan','El juego da un tirón al aparecer cada efecto. Prepáralos durante la carga.']],
 test:[
-['¿Cuántas veces se ejecuta el shader de vértice de un modelo?',['Una por vértice, aproximadamente','Una por píxel','Una por fotograma'],0,'El de fragmento es el que va por píxel.'],
+['¿Cuántas veces se ejecuta el shader de vértice de un modelo?',['Una por vértice, aproximadamente','Una por píxel que ocupa','Una por triángulo'],0,'El de fragmento es el que va por píxel.'],
 ['El tiempo transcurrido se envía como…',['Atributo','Uniforme','Textura de color'],1,'Es igual para todos los vértices y fragmentos del dibujo.'],
-['¿Qué ventaja da que un fragmento no vea a sus vecinos?',['Se pueden calcular miles a la vez','El color es más exacto','Gasta menos memoria de disco'],0,'Sin dependencias, el orden no importa.'],
+['¿Qué ventaja da que un fragmento no vea a sus vecinos?',['Se pueden calcular miles a la vez','Se pueden leer texturas más grandes','El color sale más exacto'],0,'Sin dependencias, el orden no importa.'],
 ['El mínimo de dos distancias con signo representa…',['La unión','La intersección','La resta'],0,'Basta con estar dentro de una de las dos.'],
-['¿Para qué se usa smoothstep en un borde?',['Para suavizar la transición','Para moverlo','Para calcular la normal'],0,'Sustituye el corte brusco por un cambio gradual.']],
+['¿Para qué se usa smoothstep en un borde?',['Para suavizar la transición','Para calcular la distancia al borde','Para que quede más nítido'],0,'Sustituye el corte brusco por un cambio gradual.']],
 fuentes:[['The Book of Shaders','https://thebookofshaders.com/?lan=es'],['LearnOpenGL · Shaders (inglés)','https://learnopengl.com/Getting-started/Shaders'],['Quilez · Funciones de distancia en 2D (inglés)','https://iquilezles.org/articles/distfunctions2d/']]
 })
 
@@ -877,11 +877,11 @@ errores:[
 ['Meter toda la lógica en el paso fijo','La cámara tiembla y los menús responden a saltos.'],
 ['Optimizar mirando solo la media','El jugador nota los picos. Busca los fotogramas más lentos y qué ocurre en ellos.']],
 test:[
-['Un juego va más rápido en una pantalla de 144 que en una de 60. ¿Qué falta?',['Usar el tiempo transcurrido','Más memoria','Un fondo más simple'],0,'Se avanza una cantidad fija por fotograma.'],
-['¿Qué guarda el acumulador?',['El tiempo real que aún no se ha simulado','Los puntos','Las teclas pulsadas'],0,'Se consume en pasos del mismo tamaño.'],
-['¿Para qué se interpola al dibujar?',['Para que el movimiento se vea fluido entre pasos','Para acelerar la física','Para ahorrar batería'],0,'El dibujo y la simulación van a ritmos distintos.'],
-['¿Cómo se evita la espiral de la muerte?',['Limitando los pasos por fotograma','Bajando el paso a la mitad','Quitando la interpolación'],0,'Se acepta perder algo de tiempo simulado.'],
-['¿Cuánto tiempo hay por fotograma a 60 por segundo?',['60 ms','16,7 ms','1 ms'],1,'1000 / 60 = 16,7.']],
+['Un juego va más rápido en una pantalla de 144 que en una de 60. ¿Qué falta?',['Usar el tiempo transcurrido','Dibujar menos fotogramas','Limitar la resolución'],0,'Se avanza una cantidad fija por fotograma.'],
+['¿Qué guarda el acumulador?',['El tiempo real que aún no se ha simulado','El tiempo total de la partida','Los fotogramas que se han perdido'],0,'Se consume en pasos del mismo tamaño.'],
+['¿Para qué se interpola al dibujar?',['Para que el movimiento se vea fluido entre pasos','Para que la física dé pasos más pequeños','Para adelantar la posición futura'],0,'El dibujo y la simulación van a ritmos distintos.'],
+['¿Cómo se evita la espiral de la muerte?',['Limitando los pasos por fotograma','Bajando el paso a la mitad','Quitando el límite de fotogramas'],0,'Se acepta perder algo de tiempo simulado.'],
+['¿Cuánto tiempo hay por fotograma a 60 por segundo?',['60 ms','16,7 ms','6 ms'],1,'1000 / 60 = 16,7.']],
 fuentes:[['Fiedler · Fix Your Timestep! (inglés)','https://gafferongames.com/post/fix_your_timestep/'],['Nystrom · Game Programming Patterns, bucle de juego (inglés)','https://gameprogrammingpatterns.com/game-loop.html'],['MDN · Anatomía de un videojuego (inglés)','https://developer.mozilla.org/en-US/docs/Games/Anatomy']]
 })
 
@@ -1008,10 +1008,10 @@ errores:[
 ['Escalas irreales','Una caja de 100 metros cae a cámara lenta. Los motores están ajustados para metros y objetos de tamaño humano.']],
 test:[
 ['Dos rectángulos se solapan en X y no en Y. ¿Chocan?',['Sí','No','Depende de su masa'],1,'Tienen que solaparse en los dos ejes.'],
-['¿Qué hace la fase amplia?',['Descarta parejas lejanas','Calcula el impulso','Suaviza el dibujo'],0,'Deja pocas candidatas para la prueba exacta.'],
-['Una bala rápida atraviesa una pared fina. ¿Qué usas?',['Detección continua o un rayo','Más gravedad','Una pared más pesada'],0,'Se comprueba el trayecto completo.'],
-['¿Qué se conserva siempre en el choque de dos cuerpos libres?',['La energía cinética','La cantidad de movimiento','La velocidad de cada uno'],1,'La energía cinética solo se conserva con restitución 1.'],
-['Caes sobre una plataforma. ¿Por qué el empuje es hacia arriba?',['El solape vertical es el menor','La gravedad cambia de signo','La plataforma pesa más'],0,'Se elige la salida más corta.']],
+['¿Qué hace la fase amplia?',['Descarta parejas lejanas','Calcula el punto de choque','Separa los cuerpos'],0,'Deja pocas candidatas para la prueba exacta.'],
+['Una bala rápida atraviesa una pared fina. ¿Qué usas?',['Detección continua o un rayo','Círculos en lugar de rectángulos','Un rozamiento mayor'],0,'Se comprueba el trayecto completo.'],
+['¿Qué se conserva siempre en el choque de dos cuerpos libres?',['La energía cinética de los dos cuerpos','La cantidad de movimiento','La velocidad de cada uno'],1,'La energía cinética solo se conserva con restitución 1.'],
+['Caes sobre una plataforma. ¿Por qué el empuje es hacia arriba?',['El solape vertical es el menor','La velocidad de caída es la mayor','La plataforma no se mueve'],0,'Se elige la salida más corta.']],
 fuentes:[['MDN · Detección de colisiones en 2D (inglés)','https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection'],['Box2D · Documentación de simulación (inglés)','https://box2d.org/documentation/'],['Nystrom · Game Programming Patterns, partición espacial (inglés)','https://gameprogrammingpatterns.com/spatial-partition.html']]
 })
 
@@ -1126,8 +1126,8 @@ errores:[
 ['Dejar la prueba en el visor para el final','Escala, textos y ritmo se perciben de otra forma que en el monitor.']],
 test:[
 ['Bajas la resolución y los fotogramas no cambian. ¿Qué limita?',['La CPU','La GPU','La pantalla táctil'],0,'La GPU tenía menos píxeles que pintar y no ha servido de nada.'],
-['¿Qué ventaja tiene la composición sobre la herencia en un juego?',['Combinar capacidades libremente','Usar menos memoria siempre','No necesitar código'],0,'Volar y disparar son piezas independientes.'],
-['¿Por qué se dibuja dos veces en realidad virtual?',['Para dar a cada ojo su punto de vista','Para suavizar los bordes','Para guardar una copia'],0,'La diferencia entre las dos imágenes da sensación de profundidad.'],
+['¿Qué ventaja tiene la composición sobre la herencia en un juego?',['Combinar capacidades libremente','Heredar de varias clases a la vez','Evitar los objetos con estado'],0,'Volar y disparar son piezas independientes.'],
+['¿Por qué se dibuja dos veces en realidad virtual?',['Para dar a cada ojo su punto de vista','Para duplicar los fotogramas','Para compensar la distorsión de la lente'],0,'La diferencia entre las dos imágenes da sensación de profundidad.'],
 ['¿Qué forma de desplazarse marea menos en general?',['Una montaña rusa','El teletransporte','Giros continuos con el mando'],1,'Evita el conflicto entre lo que se ve y lo que siente el cuerpo.'],
 ['CPU 5 ms y GPU 9 ms en paralelo. ¿Cuánto dura el fotograma?',['14 ms','9 ms','5 ms'],1,'Manda la más lenta.']],
 fuentes:[['Godot · Consejos generales de optimización','https://docs.godotengine.org/es/4.x/tutorials/performance/general_optimization.html'],['Meta · Comodidad al desplazarse en realidad virtual (inglés)','https://developers.meta.com/horizon/resources/locomotion-comfort-usability/'],['MDN · Fundamentos de WebXR (inglés)','https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Fundamentals']]

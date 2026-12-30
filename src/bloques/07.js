@@ -124,8 +124,8 @@ test:[
 ['¿Quién impide que un programa corriente acceda directamente a un dispositivo?',['El procesador, mediante el modo usuario','El teclado','El propio programa, por educación'],0,'Las instrucciones y direcciones necesarias están prohibidas en ese modo.'],
 ['¿Cuál de estas operaciones necesita al núcleo?',['Sumar dos números','Abrir un archivo','Recorrer una lista ya cargada'],1,'Acceder a archivos es un servicio del sistema. Lo demás se hace en modo usuario.'],
 ['¿Qué indica que `read` devuelva 0 en un archivo?',['Un error de permisos','El final del archivo','Que hay que esperar'],1,'Los errores se comunican de otra forma.'],
-['¿Para qué usan búferes las bibliotecas?',['Para reducir el número de llamadas al sistema','Para cifrar los datos','Para evitar abrir el archivo'],0,'Cada cruce tiene un coste fijo que se reparte entre más bytes.'],
-['¿Qué diferencia a un micronúcleo?',['Que no permite archivos','Que lleva controladores y servicios a procesos de usuario','Que solo ejecuta un programa'],1,'Un fallo en uno de esos servicios afecta menos al resto.']],
+['¿Para qué usan búferes las bibliotecas?',['Para reducir el número de llamadas al sistema','Para cifrar los datos antes de escribirlos en disco','Para no tener que abrir el archivo'],0,'Cada cruce tiene un coste fijo que se reparte entre más bytes.'],
+['¿Qué diferencia a un micronúcleo?',['Que mete todos los controladores dentro del núcleo por velocidad','Que lleva controladores y servicios a procesos de usuario','Que solo puede ejecutar un programa a la vez'],1,'Un fallo en uno de esos servicios afecta menos al resto.']],
 fuentes:[['Núcleo (informática) · Wikipedia','https://es.wikipedia.org/wiki/N%C3%BAcleo_(inform%C3%A1tica)'],['Llamada al sistema · Wikipedia','https://es.wikipedia.org/wiki/Llamada_al_sistema'],['Protection ring · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Protection_ring']]
 })
 
@@ -233,9 +233,9 @@ errores:[
 ['Usar `uniq` sin ordenar','Solo elimina repetidas seguidas. Ordena antes si quieres contarlas todas.'],
 ['Resolver los permisos con `sudo` por costumbre','Los archivos creados así pertenecen al administrador y darán más problemas. Averigua antes por qué falta el permiso.']],
 test:[
-['¿Quién convierte `*.txt` en una lista de archivos?',['El intérprete, antes de lanzar el programa','El núcleo','El disco'],0,'El programa recibe ya los nombres.'],
+['¿Quién convierte `*.txt` en una lista de archivos?',['El intérprete, antes de lanzar el programa','El propio programa, al leer sus argumentos','El núcleo, al crear el proceso'],0,'El programa recibe ya los nombres.'],
 ['¿Qué hace `orden > datos.txt` si el archivo ya existe?',['Añade al final','Lo sobrescribe','Pide confirmación siempre'],1,'Para añadir se usa `>>`.'],
-['¿Qué conecta la barra `|`?',['La salida de un programa con la entrada del siguiente','Dos ordenadores','Un archivo con su copia'],0,'El canal de errores va aparte.'],
+['¿Qué conecta la barra `|`?',['La salida de un programa con la entrada del siguiente','La salida de errores de un programa con un archivo del disco','La entrada de los dos programas'],0,'El canal de errores va aparte.'],
 ['Una orden termina con código 0. ¿Qué significa?',['Que ha fallado','Que ha ido bien','Que no ha escrito nada'],1,'Cualquier otro valor indica algún problema.'],
 ['¿Qué comprobación conviene hacer antes de `rm *.log`?',['Ejecutar `ls *.log`','Apagar el equipo','Cambiar de terminal'],0,'Muestra exactamente los archivos que se borrarían.']],
 fuentes:[['GNU Bash · Wikipedia','https://es.wikipedia.org/wiki/Bash'],['Tubería (informática) · Wikipedia','https://es.wikipedia.org/wiki/Tuber%C3%ADa_(inform%C3%A1tica)'],['Unix philosophy · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Unix_philosophy'],['Glob (programming) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Glob_(programming)']]
@@ -346,8 +346,8 @@ test:[
 ['¿Qué recibe el proceso hijo como resultado de `fork`?',['Su propio PID','0','El PID del padre'],1,'Así cada uno sabe qué papel tiene. El padre recibe el PID del hijo.'],
 ['¿Qué cambia `exec`?',['El programa que ejecuta el proceso','El PID','El usuario propietario del equipo'],0,'El proceso es el mismo y pasa a ejecutar otro código.'],
 ['Llega el dato del disco que esperaba un proceso. ¿A qué estado pasa?',['A ejecución','A listo','A terminado'],1,'Ya puede avanzar, pero tiene que esperar turno de CPU.'],
-['¿Qué es un proceso zombi?',['Uno terminado cuyo padre no ha recogido el resultado','Uno que gasta toda la CPU','Un virus'],0,'Solo queda su entrada en la tabla.'],
-['¿Por qué `fork` no copia toda la memoria de inmediato?',['Porque el hijo no tiene memoria','Porque comparte páginas hasta que alguien escribe','Porque la copia la hace el disco'],1,'Con la copia al escribir se duplica solo lo que cambia.']],
+['¿Qué es un proceso zombi?',['Uno terminado cuyo padre no ha recogido el resultado','Uno que sigue en marcha después de morir su padre','Uno que gasta CPU y no responde a las señales'],0,'Solo queda su entrada en la tabla.'],
+['¿Por qué `fork` no copia toda la memoria de inmediato?',['Porque el hijo empieza sin memoria y la va pidiendo','Porque comparte páginas hasta que alguien escribe','Porque la copia la hace el disco más tarde'],1,'Con la copia al escribir se duplica solo lo que cambia.']],
 fuentes:[['Proceso (informática) · Wikipedia','https://es.wikipedia.org/wiki/Proceso_(inform%C3%A1tica)'],['Fork (system call) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Fork_(system_call)'],['Zombie process · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Zombie_process']]
 })
 
@@ -452,10 +452,10 @@ errores:[
 ['Suponer un orden de ejecución','Que hoy salga primero el hilo 1 no obliga a nada. El planificador puede cambiarlo.']],
 test:[
 ['¿Qué tiene cada hilo para él solo?',['El montículo','Su pila y sus registros','Los archivos abiertos'],1,'Necesita su propia posición y sus llamadas pendientes. Lo demás se comparte.'],
-['¿Ayudan los hilos con un solo núcleo?',['Sí, si las tareas pasan tiempo esperando','No, nunca','Solo si son más de cien'],0,'Mientras uno espera, otro calcula.'],
+['¿Ayudan los hilos con un solo núcleo?',['Sí, si las tareas pasan tiempo esperando','No, porque nunca se ejecutan dos a la vez','Sí, siempre que haya más de cien'],0,'Mientras uno espera, otro calcula.'],
 ['Un trabajo es cálculo puro y hay 8 núcleos. ¿Qué número de hilos es razonable?',['1.000','Alrededor de 8','El mayor posible'],1,'Más hilos no crean más núcleos.'],
-['¿Cuál es una ventaja de usar procesos separados?',['Comparten variables sin esfuerzo','Un fallo en uno no destruye la memoria de los otros','No necesitan CPU'],1,'El aislamiento limita los daños.'],
-['¿Qué impide el GIL en la versión habitual de CPython?',['Que dos hilos ejecuten código Python a la vez','Que se abran archivos','Que haya más de un proceso'],0,'Se libera durante las esperas de entrada y salida.']],
+['¿Cuál es una ventaja de usar procesos separados?',['Comparten variables sin tener que copiar ningún dato','Un fallo en uno no destruye la memoria de los otros','Se crean más deprisa que los hilos'],1,'El aislamiento limita los daños.'],
+['¿Qué impide el GIL en la versión habitual de CPython?',['Que dos hilos ejecuten código Python a la vez','Que un programa Python abra más de un proceso a la vez','Que dos hilos esperen datos a la vez'],0,'Se libera durante las esperas de entrada y salida.']],
 fuentes:[['Hilo (informática) · Wikipedia','https://es.wikipedia.org/wiki/Hilo_(inform%C3%A1tica)'],['Thread pool · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Thread_pool'],['Global interpreter lock · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Global_interpreter_lock']]
 })
 
@@ -568,11 +568,11 @@ errores:[
 ['Confundir respuesta y retorno','Un proceso puede empezar enseguida y tardar mucho en terminar.'],
 ['Olvidar los instantes de llegada','El retorno se cuenta desde que el trabajo llega, no desde cero.']],
 test:[
-['¿Qué es la inanición?',['Que un proceso no recibe nunca la CPU porque otros pasan antes','Que falta memoria','Que un proceso termina demasiado pronto'],0,'Se evita subiendo la prioridad a quien lleva mucho tiempo esperando.'],
+['¿Qué es la inanición?',['Que un proceso no recibe nunca la CPU porque otros pasan antes','Que un proceso termina antes de tiempo porque le falta memoria libre','Que dos procesos se esperan el uno al otro'],0,'Se evita subiendo la prioridad a quien lleva mucho tiempo esperando.'],
 ['¿Qué ocurre con un cuanto muy largo en turno rotatorio?',['Se parece a FCFS','Se parece a SJF','Nadie termina'],0,'Casi todos acaban dentro de su primer turno.'],
 ['Un trabajo llega en 3 y termina en 11, con 5 de CPU y sin bloqueos. ¿Cuánto esperó?',['8','3','6'],1,'El retorno es 8 y se restan las 5 de CPU.'],
 ['¿Para qué interesa un tiempo de respuesta bajo?',['Para programas interactivos','Para que el disco dure más','Solo para cálculos nocturnos'],0,'Quien teclea nota la espera inicial.'],
-['¿Qué permite un planificador expropiativo?',['Quitar la CPU a un proceso antes de que la deje','Aumentar el número de núcleos','Adivinar cuánto durará un trabajo'],0,'Una interrupción del temporizador devuelve el control al núcleo.']],
+['¿Qué permite un planificador expropiativo?',['Quitar la CPU a un proceso antes de que la deje','Saber de antemano cuánto va a durar cada trabajo','Usar más núcleos de los que tiene el equipo'],0,'Una interrupción del temporizador devuelve el control al núcleo.']],
 fuentes:[['Planificador · Wikipedia','https://es.wikipedia.org/wiki/Planificador'],['Scheduling (computing) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Scheduling_(computing)'],['Earliest eligible virtual deadline first scheduling · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Earliest_eligible_virtual_deadline_first_scheduling'],['Multilevel feedback queue · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Multilevel_feedback_queue']]
 })
 
@@ -710,9 +710,9 @@ errores:[
 ['Usar `if` al esperar una condición','Al despertar puede que ya no se cumpla. Hay que comprobarla otra vez con `while`.'],
 ['Usar cerrojos distintos para el mismo dato','Cada hilo cierra su puerta y los dos entran. Un dato, un cerrojo acordado.']],
 test:[
-['¿Qué es una condición de carrera?',['Un resultado que depende del orden de ejecución de los hilos','Un bucle muy rápido','Un error de sintaxis'],0,'Alguna mezcla de pasos produce un resultado incorrecto.'],
+['¿Qué es una condición de carrera?',['Un resultado que depende del orden de ejecución de los hilos','Dos hilos que se esperan mutuamente y no avanzan nunca','Un bucle que se repite más veces de las previstas'],0,'Alguna mezcla de pasos produce un resultado incorrecto.'],
 ['¿Qué garantiza un mutex bien usado?',['Que solo un hilo a la vez está en la sección crítica','Que el programa va más rápido','Que los hilos entran por orden alfabético'],0,'Los demás esperan hasta que se libera.'],
-['¿Cuándo conviene un semáforo con 5 permisos?',['Para limitar a cinco los usos simultáneos de un recurso','Para ordenar cinco datos','Para crear cinco procesos'],0,'Por ejemplo, con cinco conexiones a una base de datos.'],
+['¿Cuándo conviene un semáforo con 5 permisos?',['Para limitar a cinco los usos simultáneos de un recurso','Para que cinco hilos entren siempre en el mismo orden de llegada','Para repartir un cálculo entre cinco núcleos'],0,'Por ejemplo, con cinco conexiones a una base de datos.'],
 ['¿Qué hace especial a una operación atómica?',['Que gasta poca energía','Que nadie puede ver un paso intermedio','Que solo funciona con un núcleo'],1,'Ocurre entera o no ocurre, desde el punto de vista de los demás.'],
 ['¿Cuál de estos diseños evita la carrera sin cerrojos propios?',['Que cada hilo sume su parte y se combinen los totales al final','Que todos escriban en la misma variable muy deprisa','Poner una pausa antes de escribir'],0,'Sin datos compartidos durante el cálculo no hay nada que se pueda pisar.']],
 fuentes:[['Condición de carrera · Wikipedia','https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera'],['Semáforo (informática) · Wikipedia','https://es.wikipedia.org/wiki/Sem%C3%A1foro_(inform%C3%A1tica)'],['Compare-and-swap · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Compare-and-swap']]
@@ -926,10 +926,10 @@ errores:[
 ['Creer que todo fallo de página es un error','La mayoría son normales: páginas que se cargan la primera vez que se usan.'],
 ['Resolver la hiperpaginación con más procesos','Añadir trabajo aumenta la demanda de páginas y lo empeora.']],
 test:[
-['Dos procesos usan la dirección virtual 5.000. ¿Leen lo mismo?',['Sí, siempre','No necesariamente, porque cada uno tiene su tabla de páginas','Solo si tienen el mismo nombre'],1,'Suelen corresponder a marcos distintos, salvo que compartan memoria de forma expresa.'],
-['¿Qué guarda el TLB?',['Traducciones recientes de página a marco','Archivos borrados','Contraseñas'],0,'Evita consultar la tabla de páginas en cada acceso.'],
-['¿Qué ocurre si se accede a una página válida que no está en RAM?',['El proceso termina','El núcleo la trae y repite la instrucción','Se lee un cero y se sigue'],1,'El proceso solo nota el retraso.'],
-['¿Qué página expulsa LRU?',['La que entró primero','La que lleva más tiempo sin usarse','La más grande'],1,'La que entró primero es la que escoge FIFO.'],
+['Dos procesos usan la dirección virtual 5.000. ¿Leen lo mismo?',['Sí, porque una dirección señala siempre la misma casilla de la RAM','No necesariamente, porque cada uno tiene su tabla de páginas','Solo si los dos se han creado a la vez'],1,'Suelen corresponder a marcos distintos, salvo que compartan memoria de forma expresa.'],
+['¿Qué guarda el TLB?',['Traducciones recientes de página a marco','Las páginas que se han enviado al disco','Copias de los datos más usados'],0,'Evita consultar la tabla de páginas en cada acceso.'],
+['¿Qué ocurre si se accede a una página válida que no está en RAM?',['El proceso termina con un fallo de segmentación','El núcleo la trae y repite la instrucción','Se lee un cero y el programa sigue'],1,'El proceso solo nota el retraso.'],
+['¿Qué página expulsa LRU?',['La que lleva más tiempo cargada en memoria','La que lleva más tiempo sin usarse','La que se ha usado menos veces'],1,'La que entró primero es la que escoge FIFO.'],
 ['El disco trabaja sin parar, la CPU casi no y falta memoria. ¿Qué es probable?',['Hiperpaginación','Una condición de carrera','Un TLB demasiado grande'],0,'Los procesos se quitan las páginas unos a otros.']],
 fuentes:[['Memoria virtual · Wikipedia','https://es.wikipedia.org/wiki/Memoria_virtual'],['Page replacement algorithm · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Page_replacement_algorithm'],['Bélády’s anomaly · Wikipedia (inglés)','https://en.wikipedia.org/wiki/B%C3%A9l%C3%A1dy%27s_anomaly'],['Translation lookaside buffer · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Translation_lookaside_buffer']]
 })
@@ -1047,10 +1047,10 @@ errores:[
 ['Confundir un sistema con diario con una copia de seguridad','El diario evita incoherencias tras un corte. No recupera lo que borras por error ni protege si el disco se rompe.']],
 test:[
 ['En un sistema de tipo Unix, ¿dónde está el nombre de un archivo?',['En su inodo','En el directorio que lo contiene','En el primer bloque de datos'],1,'Por eso un inodo puede tener varios nombres.'],
-['¿Cuándo se libera el espacio de un archivo?',['Al borrar cualquiera de sus nombres','Cuando no le quedan nombres ni procesos que lo usen','Al apagar la pantalla'],1,'El contador de enlaces y los descriptores abiertos lo mantienen vivo.'],
+['¿Cuándo se libera el espacio de un archivo?',['En cuanto se borra cualquiera de los nombres que tenga','Cuando no le quedan nombres ni procesos que lo usen','Cuando se vacía la caché de disco del sistema'],1,'El contador de enlaces y los descriptores abiertos lo mantienen vivo.'],
 ['¿Qué pasa con un enlace simbólico si se borra su destino?',['Queda roto','Pasa a ser el original','Se borra también'],0,'Solo guardaba una ruta, que ya no existe.'],
 ['¿Para qué sirve el diario?',['Para volver a un estado coherente tras un corte','Para guardar versiones antiguas de tus textos','Para acelerar la CPU'],0,'Permite completar o descartar una operación a medias.'],
-['¿Por qué renombrar un archivo grande en el mismo disco es inmediato?',['Porque se comprime','Porque solo cambia una entrada de directorio','Porque se copia en segundo plano'],1,'Los bloques de datos no se tocan.']],
+['¿Por qué renombrar un archivo grande en el mismo disco es inmediato?',['Porque los bloques se copian después, en segundo plano','Porque solo cambia una entrada de directorio','Porque el archivo se comprime al moverlo'],1,'Los bloques de datos no se tocan.']],
 fuentes:[['Sistema de archivos · Wikipedia','https://es.wikipedia.org/wiki/Sistema_de_archivos'],['Inodo · Wikipedia','https://es.wikipedia.org/wiki/Inodo'],['Journaling file system · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Journaling_file_system'],['Comparison of file systems · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Comparison_of_file_systems']]
 })
 
@@ -1158,7 +1158,7 @@ errores:[
 ['Sumar los permisos de varias clases','Se aplica una sola. Ser dueño puede dar menos que ser cualquiera.'],
 ['Restar la umask como un número','Es una máscara de bits. 666 con umask 027 da 640, y la resta daría otra cosa.']],
 test:[
-['¿Qué significa 640?',['El dueño lee y escribe, el grupo lee y los demás nada','Todos leen','El dueño ejecuta y el grupo escribe'],0,'6 es rw-, 4 es r-- y 0 es ---.'],
+['¿Qué significa 640?',['El dueño lee y escribe, el grupo lee y los demás nada','El dueño lee y ejecuta, el grupo escribe y los demás leen','El dueño lee y escribe, y los demás solo leen'],0,'6 es rw-, 4 es r-- y 0 es ---.'],
 ['¿Qué permiso hace falta para atravesar una carpeta?',['r','x','w'],1,'El permiso r solo deja ver los nombres.'],
 ['Quieres borrar un archivo que no es tuyo. ¿Qué permisos se comprueban, sin bit pegajoso?',['Los de escritura y paso de la carpeta','Los de escritura del archivo','Los de lectura del disco'],0,'Borrar modifica el directorio.'],
 ['Eres dueño de un archivo con permisos 044 y no eres root. ¿Puedes leerlo?',['Sí, porque los demás pueden','No, se aplican los del dueño','Solo los días laborables'],1,'La clase del dueño no tiene ningún permiso. Antes tendrías que cambiarlos.'],

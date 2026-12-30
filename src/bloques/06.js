@@ -93,7 +93,7 @@ errores:[
 test:[
 ['¿Qué permite el programa almacenado?',['Cambiar de tarea escribiendo en memoria','Calcular sin energía','Prescindir de la unidad de control'],0,'El circuito no cambia. Cambian los números que interpreta.'],
 ['¿Cuándo se trata una casilla como instrucción?',['Cuando su valor es mayor que 100','Cuando el contador de programa apunta a ella','Cuando está al principio de la memoria'],1,'Lo decide el uso, no el contenido ni la posición.'],
-['¿Qué es el cuello de botella de Von Neumann?',['El límite del camino entre procesador y memoria','El tamaño de la pantalla','La falta de registros en la ALU'],0,'Instrucciones y datos comparten ese camino, y el procesador espera.'],
+['¿Qué es el cuello de botella de Von Neumann?',['El límite del camino entre procesador y memoria','El límite de instrucciones que caben en un programa','La falta de registros dentro de la ALU'],0,'Instrucciones y datos comparten ese camino, y el procesador espera.'],
 ['¿Qué distingue a la arquitectura Harvard?',['No usa memoria','Tiene caminos separados para instrucciones y datos','Solo ejecuta un programa en toda su vida'],1,'Así puede leer una instrucción y un dato a la vez.'],
 ['La casilla 20 contiene un 8. ¿Qué devuelve leer la dirección 20?',['20','8','28'],1,'La dirección indica dónde mirar. Se obtiene el contenido.']],
 fuentes:[['Arquitectura de Von Neumann · Wikipedia','https://es.wikipedia.org/wiki/Arquitectura_de_Von_Neumann'],['Arquitectura Harvard · Wikipedia','https://es.wikipedia.org/wiki/Arquitectura_Harvard'],['Stored-program computer · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Stored-program_computer']]
@@ -207,10 +207,10 @@ errores:[
 ['Usar siempre la misma tolerancia absoluta','Una diferencia de 0,001 es enorme al medir micras y mínima al medir distancias entre ciudades.']],
 test:[
 ['¿Cuál es el rango de 8 bits en complemento a dos?',['De −127 a 127','De −128 a 127','De −128 a 128'],1,'El cero ocupa una de las combinaciones que empiezan por 0.'],
-['¿Cuándo es imposible el desbordamiento al sumar con signo?',['Cuando los números tienen signos distintos','Cuando los dos son positivos','Cuando los dos son pares'],0,'El resultado queda entre ambos o cerca de cero, siempre dentro del rango.'],
+['¿Cuándo es imposible el desbordamiento al sumar con signo?',['Cuando los números tienen signos distintos','Cuando los dos números son positivos y pares','Cuando el resultado es un número par'],0,'El resultado queda entre ambos o cerca de cero, siempre dentro del rango.'],
 ['¿Cuál de estos números se guarda exactamente en binario?',['0,1','0,625','0,3'],1,'0,625 = 5/8 y 8 es potencia de dos.'],
 ['¿Qué guarda el exponente de un número en coma flotante?',['El signo','La escala','Las cifras después de la coma'],1,'Indica por qué potencia de dos hay que multiplicar. Las cifras están en la fracción.'],
-['¿Cómo conviene comparar dos cálculos con `float`?',['Con `==`','Comprobando que su diferencia es pequeña respecto a su tamaño','Convirtiéndolos a texto'],1,'Los redondeos pueden ser distintos aunque las fórmulas sean equivalentes.']],
+['¿Cómo conviene comparar dos cálculos con `float`?',['Con `==`, porque los redondeos son siempre los mismos en los dos','Comprobando que su diferencia es pequeña respecto a su tamaño','Convirtiéndolos a texto y comparando las cifras'],1,'Los redondeos pueden ser distintos aunque las fórmulas sean equivalentes.']],
 fuentes:[['Complemento a dos · Wikipedia','https://es.wikipedia.org/wiki/Complemento_a_dos'],['IEEE 754 · Wikipedia','https://es.wikipedia.org/wiki/IEEE_754'],['Double-precision floating-point format · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Double-precision_floating-point_format'],['Year 2038 problem · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Year_2038_problem']]
 })
 
@@ -309,10 +309,10 @@ errores:[
 ['Mirar solo N para comparar','Falla cuando la resta desborda. Hay que combinarlo con V.'],
 ['Desplazar un negativo con ceros','Se pierde el signo y −8 pasa a ser 124. Hace falta el desplazamiento aritmético.']],
 test:[
-['¿Cómo elige una ALU qué resultado entrega?',['Con un multiplexor controlado por el código de operación','Apagando los circuitos que sobran','Al azar entre los que terminan antes'],0,'Las operaciones se calculan a la vez y se selecciona una.'],
+['¿Cómo elige una ALU qué resultado entrega?',['Con un multiplexor controlado por el código de operación','Apagando los circuitos de las operaciones que no se han pedido','Tomando el resultado que termina antes'],0,'Las operaciones se calculan a la vez y se selecciona una.'],
 ['¿Qué indica Z = 1 después de una resta?',['Que A y B son iguales','Que A es negativo','Que ha habido acarreo'],0,'Si A − B da cero, eran iguales.'],
 ['¿Qué indicador avisa de un desbordamiento con signo?',['Z','V','N'],1,'V se activa cuando el resultado no cabe en el rango con signo.'],
-['¿Para qué sirve el desplazamiento aritmético a la derecha?',['Para dividir números con signo entre potencias de dos','Para invertir todos los bits','Para multiplicar por dos'],0,'Repite el bit de signo y el número sigue siendo negativo si lo era.'],
+['¿Para qué sirve el desplazamiento aritmético a la derecha?',['Para dividir números con signo entre potencias de dos','Para dividir solo números sin signo, porque mete ceros','Para multiplicar por potencias de dos'],0,'Repite el bit de signo y el número sigue siendo negativo si lo era.'],
 ['¿Dónde se guardan los operandos entre una operación y otra?',['En la propia ALU','En los registros','En los indicadores'],1,'La ALU es combinacional y no conserva valores.']],
 fuentes:[['Unidad aritmética lógica · Wikipedia','https://es.wikipedia.org/wiki/Unidad_aritm%C3%A9tica_l%C3%B3gica'],['Status register · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Status_register'],['Arithmetic shift · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Arithmetic_shift']]
 })
@@ -434,7 +434,7 @@ test:[
 ['En una arquitectura de carga y almacenamiento, ¿con qué opera la ALU?',['Con registros','Directamente con el disco','Con cualquier casilla de memoria'],0,'Los datos de memoria se cargan antes con instrucciones propias.'],
 ['¿Qué guarda el contador de programa?',['Cuántos programas hay abiertos','La dirección de la instrucción que toca','El resultado de la última suma'],1,'Avanza con cada instrucción y cambia con los saltos.'],
 ['Se guardan A, B y C en la pila, en ese orden. ¿Cuál se recupera primero?',['A','B','C'],2,'La pila devuelve primero lo último que entró.'],
-['¿Qué es un volcado de registros a la pila?',['Un fallo del procesador','Mandar valores a memoria porque no caben en los registros','Apagar los registros que no se usan'],1,'Lo decide el compilador cuando hay demasiados valores activos.'],
+['¿Qué es un volcado de registros a la pila?',['Borrar los registros cuando el programa deja de usarlos','Mandar valores a memoria porque no caben en los registros','Guardar el contenido de la pila en el disco'],1,'Lo decide el compilador cuando hay demasiados valores activos.'],
 ['¿Qué debe hacer el sistema antes de pasar a otro proceso?',['Borrar la memoria principal','Guardar el contexto del actual','Reiniciar el contador de programa a cero'],1,'Sin sus registros, el proceso no podría continuar donde estaba.']],
 fuentes:[['Registro (hardware) · Wikipedia','https://es.wikipedia.org/wiki/Registro_(hardware)'],['RISC-V Instruction Set Manual (inglés, código abierto)','https://github.com/riscv/riscv-isa-manual'],['Calling convention · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Calling_convention']]
 })
@@ -547,8 +547,8 @@ errores:[
 test:[
 ['¿Qué fase lee la instrucción de la memoria?',['Búsqueda','Decodificación','Escritura'],0,'Usa la dirección que hay en el contador de programa.'],
 ['¿Cómo realiza la CPU un bucle?',['Copiando el código tantas veces como vueltas','Con un salto que lleva el PC a una dirección anterior','Con un registro especial de bucles'],1,'Mientras se cumple la condición, el PC vuelve atrás.'],
-['Se duplica la frecuencia, y las instrucciones y el CPI no cambian. ¿Qué pasa con el tiempo?',['Baja a la mitad','Se duplica','No cambia'],0,'T es inversamente proporcional a la frecuencia.'],
-['¿Qué hace la CPU al atender una interrupción?',['Borra los registros','Guarda dónde estaba y salta a una rutina del sistema','Reinicia el programa'],1,'Al terminar recupera la posición y continúa.'],
+['Se duplica la frecuencia, y las instrucciones y el CPI no cambian. ¿Qué pasa con el tiempo?',['Baja a la mitad','Se duplica también','No cambia, porque el CPI es igual'],0,'T es inversamente proporcional a la frecuencia.'],
+['¿Qué hace la CPU al atender una interrupción?',['Espera a que acabe el programa y después la atiende','Guarda dónde estaba y salta a una rutina del sistema','Borra los registros y reinicia el programa'],1,'Al terminar recupera la posición y continúa.'],
 ['¿Qué significa un CPI de 0,5?',['Que termina dos instrucciones por ciclo de media','Que tarda medio segundo por instrucción','Que falla la mitad de las veces'],0,'IPC = 1 / 0,5 = 2. Es posible con varias unidades en paralelo.']],
 fuentes:[['Ciclo de instrucción · Wikipedia','https://es.wikipedia.org/wiki/Ciclo_de_instrucci%C3%B3n'],['Cycles per instruction · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Cycles_per_instruction'],['Interrupción · Wikipedia','https://es.wikipedia.org/wiki/Interrupci%C3%B3n']]
 })
@@ -669,11 +669,11 @@ errores:[
 ['Confundir `lw` y `sw`','`lw` lleva de memoria a registro y `sw` al revés. En las dos, el registro aparece primero.'],
 ['Perder la dirección de retorno','Una función que llama a otra tiene que guardar `ra` antes.']],
 test:[
-['¿Qué hace `lw x5, 8(x2)`?',['Suma 8 a x2','Carga en x5 el contenido de la dirección x2 + 8','Guarda x5 en la dirección 8'],1,'El valor de x2 se usa como dirección base.'],
-['¿Qué genera una etiqueta en el programa final?',['Una instrucción de salto','Ninguna instrucción, solo da nombre a una dirección','Un registro nuevo'],1,'El ensamblador la sustituye por la distancia o la dirección correspondiente.'],
+['¿Qué hace `lw x5, 8(x2)`?',['Guarda x5 en la dirección que resulta de x2 + 8','Carga en x5 el contenido de la dirección x2 + 8','Suma 8 a x2 y deja el resultado en x5'],1,'El valor de x2 se usa como dirección base.'],
+['¿Qué genera una etiqueta en el programa final?',['Una instrucción de salto a la línea siguiente del código','Ninguna instrucción, solo da nombre a una dirección','Un registro nuevo que guarda la dirección'],1,'El ensamblador la sustituye por la distancia o la dirección correspondiente.'],
 ['Para traducir `if x1 == x2:` ¿qué salto evita el bloque?',['beq','bne','jal'],1,'Se salta el bloque cuando son distintos.'],
-['¿Por qué un programa para ARM no funciona en x86?',['Porque cada ISA codifica sus propias instrucciones','Porque ARM no tiene memoria','Porque x86 no admite saltos'],0,'Los mismos bytes significan cosas distintas o no significan nada.'],
-['¿Dónde guarda `jal ra, f` la dirección de vuelta?',['En el registro ra','En el disco','En x0'],0,'La instrucción de retorno la usa después.']],
+['¿Por qué un programa para ARM no funciona en x86?',['Porque cada ISA codifica sus propias instrucciones','Porque los registros de ARM son más pequeños que los de x86','Porque x86 no admite saltos condicionales'],0,'Los mismos bytes significan cosas distintas o no significan nada.'],
+['¿Dónde guarda `jal ra, f` la dirección de vuelta?',['En el registro ra','En la cima de la pila','En el registro x0'],0,'La instrucción de retorno la usa después.']],
 fuentes:[['RISC-V Instruction Set Manual (inglés, código abierto)','https://github.com/riscv/riscv-isa-manual'],['RISC-V Assembly Programmer Manual (inglés)','https://github.com/riscv-non-isa/riscv-asm-manual'],['Lenguaje ensamblador · Wikipedia','https://es.wikipedia.org/wiki/Lenguaje_ensamblador']]
 })
 
@@ -781,11 +781,11 @@ errores:[
 ['Pensar que el adelantamiento elimina todas las esperas','Tras una carga queda un ciclo, porque el dato todavía no ha salido de la memoria.'],
 ['Suponer que un salto mal predicho da un resultado incorrecto','Las instrucciones equivocadas se descartan antes de cambiar los registros visibles. Se pierde tiempo, no exactitud.']],
 test:[
-['¿Qué mejora principalmente la segmentación?',['La latencia de cada instrucción','El número de instrucciones terminadas por unidad de tiempo','El tamaño de la memoria'],1,'Varias instrucciones avanzan a la vez en etapas distintas.'],
-['¿Qué hace el adelantamiento?',['Lleva un resultado a quien lo necesita antes de escribirlo en el registro','Ejecuta el programa dos veces','Predice el valor de las variables'],0,'El dato ya existe en la cadena y se envía por un camino directo.'],
-['¿Por qué queda una espera entre una carga y su uso inmediato?',['Porque la ALU está apagada','Porque el dato aparece al final de la etapa MEM','Porque los registros se borran'],1,'La siguiente instrucción lo necesitaría al comenzar EX en ese mismo ciclo.'],
-['Se predice mal un salto. ¿Qué ocurre?',['Se descartan las instrucciones empezadas por error','El programa termina con un fallo','Se guarda un resultado incorrecto'],0,'El procesador vuelve al camino correcto y pierde unos ciclos.'],
-['¿Qué ventaja tiene un predictor de dos bits en un bucle?',['Nunca falla','No cambia de opinión por un único resultado distinto','Evita ejecutar el salto'],1,'La salida del bucle causa un fallo, pero al volver a entrar sigue apostando bien.']],
+['¿Qué mejora principalmente la segmentación?',['La latencia de cada instrucción, que pasa a durar un solo ciclo','El número de instrucciones terminadas por unidad de tiempo','La cantidad de memoria que puede usar el programa'],1,'Varias instrucciones avanzan a la vez en etapas distintas.'],
+['¿Qué hace el adelantamiento?',['Lleva un resultado a quien lo necesita antes de escribirlo en el registro','Ejecuta antes las instrucciones que no dependen de ninguna otra anterior','Predice el valor que tendrá una variable'],0,'El dato ya existe en la cadena y se envía por un camino directo.'],
+['¿Por qué queda una espera entre una carga y su uso inmediato?',['Porque la ALU solo admite una operación cada dos ciclos','Porque el dato aparece al final de la etapa MEM','Porque la carga borra los registros'],1,'La siguiente instrucción lo necesitaría al comenzar EX en ese mismo ciclo.'],
+['Se predice mal un salto. ¿Qué ocurre?',['Se descartan las instrucciones empezadas por error','Se guardan los resultados y se corrigen al final del programa','El programa termina con un fallo'],0,'El procesador vuelve al camino correcto y pierde unos ciclos.'],
+['¿Qué ventaja tiene un predictor de dos bits en un bucle?',['Acierta siempre, incluida la última vuelta del bucle','No cambia de opinión por un único resultado distinto','Evita tener que ejecutar el salto'],1,'La salida del bucle causa un fallo, pero al volver a entrar sigue apostando bien.']],
 fuentes:[['Instruction pipelining · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Instruction_pipelining'],['Classic RISC pipeline · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Classic_RISC_pipeline'],['Branch predictor · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Branch_predictor'],['Spectre (security vulnerability) · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)']]
 })
 
@@ -892,10 +892,10 @@ errores:[
 ['Optimizar el orden de acceso sin medir','Si los datos caben en la caché, el cambio no se nota. Comprueba primero que ahí está el problema.']],
 test:[
 ['¿Qué es la localidad espacial?',['Se suele volver a usar lo reciente','Se suelen usar direcciones cercanas a la actual','Los datos están en el mismo edificio'],1,'Es la razón para traer líneas enteras.'],
-['¿Para qué sirve la etiqueta de una línea?',['Para saber qué bloque de memoria contiene','Para ordenar los datos','Para medir la temperatura'],0,'Varios bloques comparten el mismo índice y hay que distinguirlos.'],
+['¿Para qué sirve la etiqueta de una línea?',['Para saber qué bloque de memoria contiene','Para saber cuántas veces se ha usado la línea','Para ordenar las líneas por dirección'],0,'Varios bloques comparten el mismo índice y hay que distinguirlos.'],
 ['Dos bloques caen en el mismo índice y se expulsan entre sí con la caché medio vacía. ¿Qué fallo es?',['Obligatorio','De capacidad','De conflicto'],2,'Más huecos por conjunto lo evitarían.'],
-['¿Cuándo escribe en memoria una caché de postescritura?',['En cada escritura','Al expulsar una línea modificada','Nunca'],1,'Hasta entonces la línea queda marcada como sucia.'],
-['¿Por qué conviene recorrer por filas una matriz guardada por filas?',['Porque aprovecha las líneas ya cargadas','Porque hay menos elementos','Porque evita las sumas'],0,'Los elementos consecutivos están en la misma línea.']],
+['¿Cuándo escribe en memoria una caché de postescritura?',['En cada escritura, sin esperar','Al expulsar una línea modificada','Al cargar una línea por primera vez'],1,'Hasta entonces la línea queda marcada como sucia.'],
+['¿Por qué conviene recorrer por filas una matriz guardada por filas?',['Porque aprovecha las líneas ya cargadas','Porque así se leen menos elementos en total','Porque evita calcular direcciones'],0,'Los elementos consecutivos están en la misma línea.']],
 fuentes:[['Caché de CPU · Wikipedia (inglés)','https://en.wikipedia.org/wiki/CPU_cache'],['Locality of reference · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Locality_of_reference'],['Memoria de acceso aleatorio · Wikipedia','https://es.wikipedia.org/wiki/Memoria_de_acceso_aleatorio']]
 })
 
@@ -978,9 +978,9 @@ errores:[
 ['Juzgar un disco solo por sus MB/s','Para abrir programas y manejar archivos pequeños importan más la latencia y las operaciones por segundo.']],
 test:[
 ['¿Qué magnitud domina al leer muchos bloques pequeños de uno en uno?',['La latencia','El ancho de banda','La capacidad del disco'],0,'Se paga en cada petición, mientras que transferir cada bloque apenas tarda.'],
-['¿Qué hace el DMA?',['Copia datos entre dispositivo y memoria sin que la CPU mueva cada uno','Aumenta la frecuencia del reloj','Cifra las comunicaciones'],0,'La CPU solo configura la operación y recibe el aviso final.'],
-['¿Cuándo puede convenir el sondeo?',['Cuando el dispositivo tarda horas','Cuando responde antes de lo que cuesta una interrupción','Nunca'],1,'Con esperas muy cortas, preguntar sale más barato que cambiar de contexto.'],
-['¿Qué es la entrada y salida mapeada en memoria?',['Direcciones que corresponden a registros de un dispositivo','Un tipo de disco','Una copia de seguridad de la RAM'],0,'La CPU los maneja con las mismas instrucciones de carga y almacenamiento.'],
+['¿Qué hace el DMA?',['Copia datos entre dispositivo y memoria sin que la CPU mueva cada uno','Avisa a la CPU de cada byte que llega para que lo guarde en la memoria','Guarda en la caché los datos más usados del disco'],0,'La CPU solo configura la operación y recibe el aviso final.'],
+['¿Cuándo puede convenir el sondeo?',['Cuando el dispositivo tarda mucho y no se sabe cuánto','Cuando responde antes de lo que cuesta una interrupción','Cuando la CPU tiene otras tareas pendientes'],1,'Con esperas muy cortas, preguntar sale más barato que cambiar de contexto.'],
+['¿Qué es la entrada y salida mapeada en memoria?',['Direcciones que corresponden a registros de un dispositivo','Una zona del disco que se usa cuando falta memoria RAM libre','Una copia en RAM de los archivos más usados'],0,'La CPU los maneja con las mismas instrucciones de carga y almacenamiento.'],
 ['¿Cuál es el máximo teórico en MB/s de un enlace de 2 Gb/s?',['2.000','250','16.000'],1,'2.000 Mb/s entre 8 bits por byte son 250 MB/s.']],
 fuentes:[['Bus (informática) · Wikipedia','https://es.wikipedia.org/wiki/Bus_(inform%C3%A1tica)'],['Acceso directo a memoria · Wikipedia','https://es.wikipedia.org/wiki/Acceso_directo_a_memoria'],['Memory-mapped I/O and port-mapped I/O · Wikipedia (inglés)','https://en.wikipedia.org/wiki/Memory-mapped_I/O_and_port-mapped_I/O'],['PCI Express · Wikipedia','https://es.wikipedia.org/wiki/PCI_Express']]
 })

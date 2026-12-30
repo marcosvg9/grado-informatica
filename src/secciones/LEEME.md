@@ -12,7 +12,7 @@ Crea una carpeta `src/secciones/<nombre>/`. La construcción la incluye sin toca
 ```js
 seccion('examenes', {
   menu: 'Exámenes',          // texto del menú
-  orden: 10,                 // exámenes 10, proyectos 20, casos 30, tfg 40
+  orden: 10,                 // cómo funciona 5, exámenes 10, proyectos 20, casos 30, tfg 40
   pintar(resto) {            // #examenes -> '' y #examenes/12 -> '12'
     main.innerHTML = '…'
   },

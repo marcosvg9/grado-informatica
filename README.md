@@ -33,7 +33,7 @@ La [sección de TFG](https://marcosvg9.github.io/grado-informatica/#tfg) tiene u
 
 ## Uso local
 
-Descarga el archivo index.html y ábrelo en el navegador. El progreso y los borradores se guardan en el almacenamiento local del navegador. La copia descargada y la web pública mantienen datos independientes.
+Ejecuta `node build.mjs` para generar index.html y ábrelo en el navegador. También puedes guardar la página publicada como HTML. El progreso y los borradores se guardan en el almacenamiento local del navegador. La copia descargada y la web pública mantienen datos independientes.
 
 El editor utiliza Skulpt 1.2.0 y admite Python básico. Los ejemplos se ejecutan en un trabajador web con tiempo limitado. Consulta la [licencia incluida](vendor/LICENSE-skulpt).
 
